@@ -1,0 +1,33 @@
+<form action="{{ action }}" method="POST" class="space-y-4 rounded-lg border border-[#1b1b18]/10 p-5">
+    {{ csrf_field() }}
+    {% if method != "POST" %}
+        <input type="hidden" name="_method" value="{{ method }}">
+    {% endif %}
+
+    <div>
+        <label for="title" class="block text-sm font-medium">Title</label>
+        <input
+            id="title"
+            name="title"
+            value="{{ old("title", post.title if post is defined else "") }}"
+            class="mt-1 w-full rounded-md border border-[#1b1b18]/20 px-3 py-2 text-sm"
+        >
+        {% if error("title") %}<p class="mt-1 text-sm text-red-600">{{ error("title") }}</p>{% endif %}
+    </div>
+
+    <div>
+        <label for="body" class="block text-sm font-medium">Body</label>
+        <textarea
+            id="body"
+            name="body"
+            rows="4"
+            class="mt-1 w-full rounded-md border border-[#1b1b18]/20 px-3 py-2 text-sm"
+        >{{ old("body", post.body if post is defined else "") }}</textarea>
+        {% if error("body") %}<p class="mt-1 text-sm text-red-600">{{ error("body") }}</p>{% endif %}
+    </div>
+
+    <div class="flex items-center gap-4">
+        <button type="submit" class="rounded-md bg-[#1b1b18] px-4 py-2 text-sm font-medium text-white hover:bg-black">Save</button>
+        <a href="{{ cancel }}" class="text-sm underline underline-offset-4">Cancel</a>
+    </div>
+</form>

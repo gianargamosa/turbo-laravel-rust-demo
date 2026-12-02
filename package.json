@@ -1,0 +1,37 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "concurrently --kill-others --names server,queue,reverb,vite --prefix-colors blue,green,yellow,magenta \"npm run dev:server\" \"npm run dev:queue\" \"npm run dev:reverb\" \"npm run dev:vite\"",
+        "dev:server": "nodemon --watch src --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run\"",
+        "dev:queue": "nodemon --watch src --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run --quiet -- queue:work\"",
+        "dev:reverb": "nodemon --watch Cargo.toml --watch Cargo.lock --watch .env --ext toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run --quiet -- reverb:start\"",
+        "dev:vite": "vp dev",
+        "build": "vp build",
+        "check": "vp check",
+        "check:fix": "vp check --fix"
+    },
+    "dependencies": {
+        "@hotwired/turbo": "^8.0.23",
+        "@tailwindcss/vite": "^4.3.3",
+        "laravel-echo": "^2.6.3",
+        "pusher-js": "^8.6.0",
+        "tailwindcss": "^4.3.3",
+        "turbo-laravel-rust": "github:gianargamosa/turbo-laravel-rust#v0.1.1",
+        "vgpu": "^0.6.0",
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+    },
+    "devDependencies": {
+        "@vgpu/wgsl": "^0.6.0",
+        "concurrently": "^10.0.6",
+        "laravel-vite-plugin": "^3.2.0",
+        "nodemon": "3.1.11",
+        "vite-plus": "1.8.0"
+    },
+    "overrides": {
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+    },
+    "engines": {
+        "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+    }
+}

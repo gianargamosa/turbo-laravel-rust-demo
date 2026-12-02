@@ -1,0 +1,36 @@
+import tailwindcss from '@tailwindcss/vite';
+import { wgslVitePlugin } from '@vgpu/wgsl/loader-vite';
+import laravel from 'laravel-vite-plugin';
+import { defineConfig, lazyPlugins } from 'vite-plus';
+
+export default defineConfig({
+    lint: {
+        ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'storage/**', '**/target/**', '**/node_modules/**'],
+        options: { denyWarnings: true, typeAware: true, typeCheck: true },
+    },
+    fmt: {
+        printWidth: 120,
+        tabWidth: 4,
+        singleQuote: true,
+        ignorePatterns: ['**/*.md', '**/resources/views/**'],
+    },
+    plugins: lazyPlugins(() => [
+        laravel({
+            input: ['resources/css/app.css', 'resources/js/app.js'],
+            refresh: ['resources/views/**'],
+            // The Rust server uses HTTP by default.
+            detectTls: false,
+        }),
+        tailwindcss(),
+        wgslVitePlugin(),
+    ]),
+    resolve: {
+        // A linked turbo-laravel-rust has its own node_modules: one Turbo must drive the page.
+        dedupe: ['@hotwired/turbo', 'laravel-echo'],
+    },
+    server: {
+        host: 'localhost',
+        // The app writes to storage/ and Cargo to target/: neither is a change to the frontend.
+        watch: { ignored: ['**/storage/**', '**/target/**'] },
+    },
+});
