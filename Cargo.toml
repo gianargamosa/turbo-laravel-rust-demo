@@ -13,7 +13,7 @@ name = "app"
 laravel-rust = { version = "0.1", features = ["database-postgres", "redis", "sqs", "reverb"] }
 mimalloc = "0.1"
 serde = { version = "1", features = ["derive"] }
-turbo-laravel-rust = "0.1.1"
+turbo-laravel-rust = "0.1.2"
 serde_json = "1"
 thiserror = "2"
 tokio = { version = "1", features = ["fs", "io-util", "macros"] }

@@ -17,7 +17,7 @@
         "laravel-echo": "^2.6.3",
         "pusher-js": "^8.6.0",
         "tailwindcss": "^4.3.3",
-        "turbo-laravel-rust": "github:gianargamosa/turbo-laravel-rust#v0.1.1",
+        "turbo-laravel-rust": "github:gianargamosa/turbo-laravel-rust#v0.1.2",
         "vgpu": "^0.6.0",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
     },

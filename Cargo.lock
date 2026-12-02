@@ -4432,9 +4432,9 @@ dependencies = [
 
 [[package]]
 name = "turbo-laravel-rust"
-version = "0.1.1"
+version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6c284b776bc2a09b40ce9d657659319b669b28e458eed4c0c38ccafad0108ecc"
+checksum = "9b1175fa22dde4792978c57d2a963fb8a7eb7c2a3754d3eb9916283554651146"
 dependencies = [
  "laravel-rust",
  "serde_json",
