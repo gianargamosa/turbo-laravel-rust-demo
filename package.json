@@ -9,21 +9,24 @@
         "dev:vite": "vp dev",
         "build": "vp build",
         "check": "vp check",
-        "check:fix": "vp check --fix"
+        "check:fix": "vp check --fix",
+        "test": "vp test"
     },
     "dependencies": {
+        "@hotwired/stimulus": "^3.2.2",
         "@hotwired/turbo": "^8.0.23",
         "@tailwindcss/vite": "^4.3.3",
         "laravel-echo": "^2.6.3",
         "pusher-js": "^8.6.0",
         "tailwindcss": "^4.3.3",
-        "turbo-laravel-rust": "github:gianargamosa/turbo-laravel-rust#v0.1.1",
+        "turbo-laravel-rust": "github:gianargamosa/turbo-laravel-rust#v0.1.2",
         "vgpu": "^0.6.0",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
     },
     "devDependencies": {
         "@vgpu/wgsl": "^0.6.0",
         "concurrently": "^10.0.6",
+        "happy-dom": "^21.0.4",
         "laravel-vite-plugin": "^3.2.0",
         "nodemon": "3.1.11",
         "vite-plus": "1.8.0"

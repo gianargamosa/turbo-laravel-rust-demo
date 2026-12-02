@@ -16,7 +16,9 @@ This is a full-stack Laravel for Rust application with server-rendered Jinja tem
 - `database/migrations/` — SQL migrations.
 - `resources/views/` — Jinja page templates (`layouts/app.html` is the shared layout; `errors/` holds error pages).
 - Turbo template macros come from the crate: `{% import "turbo::macros" as turbo %}` (`frame`, `stream`, `stream_from`, `refreshes_with`, cache/reload meta tags).
-- `resources/js/` — Plain JavaScript: `app.js` loads Turbo and the Echo-backed `<turbo-echo-stream-source>` element; page behavior hooks into `turbo:load` rather than running once on script load.
+- `resources/js/` — Plain JavaScript: `app.js` loads Turbo, Stimulus, and the Echo-backed `<turbo-echo-stream-source>` element; page behavior hooks into `turbo:load` rather than running once on script load.
+- `resources/js/controllers/` — Stimulus controllers, registered automatically (`hello_world_controller.js` → `data-controller="hello-world"`). Create one with `laravel stimulus:make <name>`. Prefer a Stimulus controller over ad-hoc scripts for page behavior.
+- `resources/js/tests/` — JavaScript tests (`npm test`, Vitest with happy-dom).
 - `tests/` — Feature and direct component tests (`#[laravel::test]`).
 
 ## Commands

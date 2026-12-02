@@ -1,6 +1,12 @@
 {% import "turbo::macros" as turbo %}
 {% call turbo.frame("new_comment") %}
-    <form action="{{ route("posts::comments::store", post) }}" method="POST" class="space-y-2">
+    <form
+        action="{{ route("posts::comments::store", post) }}"
+        method="POST"
+        class="space-y-2"
+        data-controller="comment-form"
+        data-comment-form-max-value="2000"
+    >
         {{ csrf_field() }}
         <label for="comment_body" class="sr-only">Comment</label>
         <textarea
@@ -8,9 +14,18 @@
             name="body"
             rows="3"
             placeholder="Write a comment..."
-            class="w-full rounded-md border border-[#1b1b18]/20 px-3 py-2 text-sm"
+            aria-describedby="comment_count"
+            class="w-full resize-none overflow-hidden rounded-md border border-[#1b1b18]/20 px-3 py-2 text-sm"
+            data-comment-form-target="input"
+            data-action="input->comment-form#update keydown->comment-form#submitOnShortcut"
         >{{ old("body", "") }}</textarea>
         {% if error("body") %}<p class="text-sm text-red-600">{{ error("body") }}</p>{% endif %}
-        <button type="submit" class="rounded-md bg-[#1b1b18] px-4 py-2 text-sm font-medium text-white hover:bg-black">Comment</button>
+        <div class="flex items-center justify-between gap-4">
+            <button type="submit" class="rounded-md bg-[#1b1b18] px-4 py-2 text-sm font-medium text-white hover:bg-black">Comment</button>
+            <p class="text-xs text-[#706f6c]">
+                <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to post ·
+                <span id="comment_count" data-comment-form-target="count"></span>
+            </p>
+        </div>
     </form>
 {% endcall %}

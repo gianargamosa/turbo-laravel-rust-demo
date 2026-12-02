@@ -15,15 +15,24 @@ export default defineConfig({
         ignorePatterns: ['**/*.md', '**/resources/views/**'],
     },
     plugins: lazyPlugins(() => [
-        laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
-            refresh: ['resources/views/**'],
-            // The Rust server uses HTTP by default.
-            detectTls: false,
-        }),
+        // The Laravel plugin starts a dev server, which it refuses to do in CI; tests don't need it.
+        ...(process.env.VITEST
+            ? []
+            : [
+                  laravel({
+                      input: ['resources/css/app.css', 'resources/js/app.js'],
+                      refresh: ['resources/views/**'],
+                      // The Rust server uses HTTP by default.
+                      detectTls: false,
+                  }),
+              ]),
         tailwindcss(),
         wgslVitePlugin(),
     ]),
+    test: {
+        environment: 'happy-dom',
+        include: ['resources/js/**/*.test.js'],
+    },
     resolve: {
         // A linked turbo-laravel-rust has its own node_modules: one Turbo must drive the page.
         dedupe: ['@hotwired/turbo', 'laravel-echo'],

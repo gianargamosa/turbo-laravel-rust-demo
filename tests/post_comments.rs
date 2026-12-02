@@ -63,6 +63,33 @@ async fn blank_comments_re_render_the_form_with_errors(app: Application) -> lara
 }
 
 #[laravel::test]
+async fn the_comment_form_counts_up_to_the_validated_limit(app: Application) -> laravel::Result<()> {
+    let post = Post::factory().create().await?;
+
+    app.get(&route!(posts::show, &post)?)
+        .await
+        .assert_see_html(r#"data-controller="comment-form""#)
+        .assert_see_html(r#"data-comment-form-max-value="2000""#);
+
+    app.post(&route!(posts::comments::store, &post)?)
+        .turbo()
+        .in_turbo_frame("new_comment")
+        .form([("body", "a".repeat(2001))])
+        .await
+        .assert_status(422)
+        .assert_see_html(r#"data-comment-form-max-value="2000""#);
+
+    app.post(&route!(posts::comments::store, &post)?)
+        .turbo()
+        .in_turbo_frame("new_comment")
+        .form([("body", "a".repeat(2000))])
+        .await
+        .assert_ok();
+
+    Ok(())
+}
+
+#[laravel::test]
 async fn deleting_a_comment_removes_it_in_place(app: Application) -> laravel::Result<()> {
     let comment = Comment::factory().create().await?;
     let post = Post::find_or_fail(comment.post_id).await?;
