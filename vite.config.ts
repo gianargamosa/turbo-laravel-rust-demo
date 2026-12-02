@@ -15,12 +15,17 @@ export default defineConfig({
         ignorePatterns: ['**/*.md', '**/resources/views/**'],
     },
     plugins: lazyPlugins(() => [
-        laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
-            refresh: ['resources/views/**'],
-            // The Rust server uses HTTP by default.
-            detectTls: false,
-        }),
+        // The Laravel plugin starts a dev server, which it refuses to do in CI; tests don't need it.
+        ...(process.env.VITEST
+            ? []
+            : [
+                  laravel({
+                      input: ['resources/css/app.css', 'resources/js/app.js'],
+                      refresh: ['resources/views/**'],
+                      // The Rust server uses HTTP by default.
+                      detectTls: false,
+                  }),
+              ]),
         tailwindcss(),
         wgslVitePlugin(),
     ]),
