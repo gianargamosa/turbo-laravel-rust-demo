@@ -9,8 +9,9 @@ Everything is server-rendered from Jinja templates. Turbo still makes the app fe
 - **Comments without reloads:** adding or deleting a comment updates the page with Turbo Streams.
 - **Live updates:** posts and comments appear and disappear in every other open browser, broadcast over Laravel Reverb.
 - **Validation in place:** invalid forms re-render inside their frame with a `422` status.
+- **Stimulus:** the comment box grows as you type, counts characters against the limit, and posts on Ctrl+Enter or Cmd+Enter.
 
-There's no React, no Inertia, and no client-side state. The only JavaScript is Turbo, Echo, and the [turbo-laravel-rust companion](https://github.com/gianargamosa/turbo-laravel-rust#3-install-the-javascript).
+There's no React, no Inertia, and no client-side state. The only JavaScript is Turbo, [Stimulus](https://stimulus.hotwired.dev), Echo, and the [turbo-laravel-rust companion](https://github.com/gianargamosa/turbo-laravel-rust#3-install-the-javascript).
 
 ## Requirements
 
@@ -72,9 +73,28 @@ The commands below use the `laravel` CLI. Without it, run `cargo run -- <command
 | Comments with streams | `src/http/handlers/posts/comments.rs`, `resources/views/posts/comments/` |
 | Live updates | `src/listeners/mod.rs`, `turbo.stream_from(...)` in `resources/views/posts/show.html` |
 | Routes | `src/routes/web.rs` (`resource!(posts::comments).scope_bindings()`) |
-| Tests | `tests/posts.rs`, `tests/post_comments.rs` |
+| Stimulus controllers | `resources/js/controllers/`, registered by `resources/js/stimulus.js` |
+| The `stimulus:make` command | `src/console/stimulus.rs` |
+| Tests | `tests/posts.rs`, `tests/post_comments.rs`, `tests/stimulus.rs`, `resources/js/tests/` |
 
 For a walkthrough of the same code, see the [example in the turbo-laravel-rust README](https://github.com/gianargamosa/turbo-laravel-rust#example-posts-with-live-comments).
+
+## Stimulus
+
+[Stimulus](https://stimulus.hotwired.dev) adds small pieces of behavior to the server-rendered HTML. Controllers live in `resources/js/controllers/`, and `resources/js/app.js` registers every `*_controller.js` file automatically, using the same naming as stimulus-rails:
+
+| File | Identifier |
+| --- | --- |
+| `comment_form_controller.js` | `comment-form` |
+| `users/list_item_controller.js` | `users--list-item` |
+
+Create a controller with:
+
+```shell
+laravel stimulus:make clipboard
+```
+
+Then attach it in a template with `data-controller="clipboard"`. Stimulus connects controllers to elements whenever they appear, so they keep working inside Turbo Frames and on content that Turbo Streams swap in. For example, the comment form keeps working after each comment replaces it.
 
 ## Running the tests
 
@@ -83,6 +103,7 @@ The tests need a PostgreSQL database, read from `DATABASE_URL`:
 ```shell
 cargo test
 cargo clippy --all-targets
+npm test          # Stimulus controllers, with happy-dom
 npm run check
 ```
 

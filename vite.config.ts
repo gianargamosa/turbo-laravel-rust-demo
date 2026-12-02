@@ -24,6 +24,10 @@ export default defineConfig({
         tailwindcss(),
         wgslVitePlugin(),
     ]),
+    test: {
+        environment: 'happy-dom',
+        include: ['resources/js/**/*.test.js'],
+    },
     resolve: {
         // A linked turbo-laravel-rust has its own node_modules: one Turbo must drive the page.
         dedupe: ['@hotwired/turbo', 'laravel-echo'],
