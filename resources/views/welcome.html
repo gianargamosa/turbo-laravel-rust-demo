@@ -1,7 +1,7 @@
 {% extends "layouts.app" %}
 
 {% block content %}
-    <div class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-white text-[#706f6c]">
+    <div class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-background text-muted-foreground">
         <div id="sky" class="absolute inset-0 bg-[url(/images/sky.webp)] bg-cover bg-top bg-no-repeat opacity-20"></div>
         <canvas id="terrain" aria-hidden="true" class="pointer-events-none absolute inset-0 size-full"></canvas>
 
@@ -15,7 +15,7 @@
             <a
                 href="https://laravel.com/rust/docs"
                 target="_blank"
-                class="text-[11px] font-medium text-zinc-450 underline decoration-zinc-500/30 underline-offset-4 transition hover:decoration-zinc-500"
+                class="text-[11px] font-medium text-muted-foreground underline decoration-muted-foreground/30 underline-offset-4 transition hover:decoration-muted-foreground"
             >
                 {{ t("welcome.documentation") }}
             </a>

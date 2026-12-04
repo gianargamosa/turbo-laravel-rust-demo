@@ -68,7 +68,7 @@ async fn invalid_posts_re_render_the_form_in_place(app: Application) {
         .await
         .assert_status(422)
         .assert_see_html(r#"<turbo-frame id="new_post""#)
-        .assert_see_html("text-red-600");
+        .assert_see_html("text-destructive");
 
     app.assert_database_count("posts", 0).await;
 }

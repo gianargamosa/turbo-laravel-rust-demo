@@ -4,7 +4,7 @@
 {% block title %}{{ t("posts.create.title") }} - {{ app_name }}{% endblock %}
 
 {% block content %}
-    <main class="mx-auto max-w-2xl px-6 py-12 text-[#1b1b18]">
+    <main class="mx-auto max-w-2xl px-6 py-12 text-foreground">
         <h1 class="mb-6 text-2xl font-semibold">{{ t("posts.create.title") }}</h1>
 
         {% call turbo.frame("new_post", attrs={"class": "mb-8 block"}) %}

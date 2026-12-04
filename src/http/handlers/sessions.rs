@@ -2,7 +2,7 @@ use laravel::auth::Auth;
 use laravel::hash::Password;
 use laravel::prelude::*;
 use laravel::rate_limit::{self, Limit};
-use laravel::validation::ValidRequest;
+use laravel::validation::{InvalidInput, ValidRequest};
 use laravel::view::View;
 
 use crate::http::flash;
@@ -22,6 +22,9 @@ pub struct Login {
     remember: bool,
 }
 
+/// The email error for a wrong email or password, which the login page shows as an alert.
+const FAILED: &str = "auth.errors.failed";
+
 #[laravel::auth::page(login)]
 pub async fn create() -> View {
     view("auth.login", ())
@@ -34,18 +37,12 @@ pub async fn store(auth: Auth<User>, login: ValidRequest<Login>) -> laravel::Res
 
     rate_limit::check(&key, limit).await??;
 
-    let user = match auth
-        .attempt(&login.email, &login.password)
-        .remember(login.remember)
-        .await
-    {
-        Ok(user) => user,
-        Err(error) => {
-            rate_limit::hit(&key, limit).await?;
-            return Err(error);
-        }
+    let Some(user) = auth.validate(&login.email, &login.password).await? else {
+        rate_limit::hit(&key, limit).await?;
+        return Err(InvalidInput::new().with("email", FAILED).into());
     };
 
+    auth.login(&user).remember(login.remember).await?;
     rate_limit::clear(&key).await?;
 
     Ok(Redirect::intended(chats::index, ()).with(flash::NOTICE, t!("auth.flash.welcome_back", name = user.name)))

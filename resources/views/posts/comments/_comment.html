@@ -1,8 +1,8 @@
-<div id="{{ dom_id("comment", comment) }}" class="flex items-start justify-between gap-4 rounded-lg bg-[#1b1b18]/[0.03] px-4 py-3">
+<div id="{{ dom_id("comment", comment) }}" class="flex items-start justify-between gap-4 rounded-lg bg-accent px-4 py-3">
     <p class="whitespace-pre-line text-sm">{{ comment.body }}</p>
     <form action="{{ route("posts::comments::destroy", post, comment) }}" method="POST" data-turbo-confirm="{{ t("posts.comments.comment.delete_confirm.message") }}" data-confirm-title="{{ t("posts.comments.comment.delete_confirm.title") }}" data-confirm-button="{{ t("posts.comments.comment.delete") }}">
         {# Broadcast to other viewers, so no session token here: Turbo sends it from the csrf-token meta tag #}
         <input type="hidden" name="_method" value="DELETE">
-        <button type="submit" class="text-xs text-[#706f6c] hover:text-red-600">{{ t("posts.comments.comment.delete") }}</button>
+        <button type="submit" class="text-xs text-muted-foreground hover:text-destructive">{{ t("posts.comments.comment.delete") }}</button>
     </form>
 </div>

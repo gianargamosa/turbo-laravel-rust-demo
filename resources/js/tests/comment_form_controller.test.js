@@ -6,7 +6,7 @@ import CommentFormController from '../controllers/comment_form_controller';
 let application;
 
 async function render(body = '') {
-    document.body.innerHTML = `
+  document.body.innerHTML = `
         <form data-controller="comment-form" data-comment-form-max-value="10">
             <textarea
                 data-comment-form-target="input"
@@ -16,77 +16,77 @@ async function render(body = '') {
         </form>
     `;
 
-    await new Promise((resolve) => setTimeout(resolve));
+  await new Promise((resolve) => setTimeout(resolve));
 
-    return {
-        form: document.querySelector('form'),
-        input: document.querySelector('textarea'),
-        count: document.querySelector('span'),
-    };
+  return {
+    form: document.querySelector('form'),
+    input: document.querySelector('textarea'),
+    count: document.querySelector('span'),
+  };
 }
 
 function type(input, value) {
-    input.value = value;
-    input.dispatchEvent(new Event('input'));
+  input.value = value;
+  input.dispatchEvent(new Event('input'));
 }
 
 function press(input, options) {
-    const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, ...options });
-    input.dispatchEvent(event);
+  const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, ...options });
+  input.dispatchEvent(event);
 
-    return event;
+  return event;
 }
 
 beforeEach(async () => {
-    application = Application.start();
-    application.register('comment-form', CommentFormController);
+  application = Application.start();
+  application.register('comment-form', CommentFormController);
 });
 
 afterEach(() => {
-    application.stop();
-    document.body.innerHTML = '';
+  application.stop();
+  document.body.innerHTML = '';
 });
 
 describe('comment form', () => {
-    it('counts characters against the limit', async () => {
-        const { input, count } = await render('Hi');
+  it('counts characters against the limit', async () => {
+    const { input, count } = await render('Hi');
 
-        expect(count.textContent).toBe('2 / 10');
+    expect(count.textContent).toBe('2 / 10');
 
-        type(input, 'Hello there');
+    type(input, 'Hello there');
 
-        expect(count.textContent).toBe('11 / 10');
-        expect(count.classList.contains('text-red-600')).toBe(true);
+    expect(count.textContent).toBe('11 / 10');
+    expect(count.classList.contains('text-destructive')).toBe(true);
 
-        type(input, 'Hello');
+    type(input, 'Hello');
 
-        expect(count.classList.contains('text-red-600')).toBe(false);
-    });
+    expect(count.classList.contains('text-destructive')).toBe(false);
+  });
 
-    it('submits on Ctrl+Enter and Cmd+Enter', async () => {
-        const { form, input } = await render('First!');
-        const requestSubmit = vi.fn();
-        form.requestSubmit = requestSubmit;
+  it('submits on Ctrl+Enter and Cmd+Enter', async () => {
+    const { form, input } = await render('First!');
+    const requestSubmit = vi.fn();
+    form.requestSubmit = requestSubmit;
 
-        expect(press(input, { ctrlKey: true }).defaultPrevented).toBe(true);
-        press(input, { metaKey: true });
+    expect(press(input, { ctrlKey: true }).defaultPrevented).toBe(true);
+    press(input, { metaKey: true });
 
-        expect(requestSubmit).toHaveBeenCalledTimes(2);
-    });
+    expect(requestSubmit).toHaveBeenCalledTimes(2);
+  });
 
-    it('keeps plain Enter for new lines', async () => {
-        const { form, input } = await render();
-        const requestSubmit = vi.fn();
-        form.requestSubmit = requestSubmit;
+  it('keeps plain Enter for new lines', async () => {
+    const { form, input } = await render();
+    const requestSubmit = vi.fn();
+    form.requestSubmit = requestSubmit;
 
-        expect(press(input, {}).defaultPrevented).toBe(false);
-        expect(requestSubmit).not.toHaveBeenCalled();
-    });
+    expect(press(input, {}).defaultPrevented).toBe(false);
+    expect(requestSubmit).not.toHaveBeenCalled();
+  });
 
-    it('connects to forms that Turbo Streams swap in', async () => {
-        await render();
-        const { count } = await render('Replaced');
+  it('connects to forms that Turbo Streams swap in', async () => {
+    await render();
+    const { count } = await render('Replaced');
 
-        expect(count.textContent).toBe('8 / 10');
-    });
+    expect(count.textContent).toBe('8 / 10');
+  });
 });

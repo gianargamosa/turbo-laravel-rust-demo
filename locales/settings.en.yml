@@ -3,6 +3,24 @@ settings:
     title: 'Settings'
     profile:
         title: 'Profile'
-        description: "The account you're signed in with."
+        description: 'Update your name and email address'
         name: 'Name'
         email: 'Email'
+        submit: 'Save'
+        updated: 'Profile updated.'
+        confirm:
+            title: 'Confirm your password'
+            description: 'Enter your password to change your email address.'
+            password: 'Password'
+            cancel: 'Cancel'
+            submit: 'Confirm'
+    password:
+        title: 'Update password'
+        description: 'Ensure your account is using a long, random password to stay secure'
+        current: 'Current password'
+        new: 'New password'
+        confirmation: 'Confirm password'
+        submit: 'Save'
+        updated: 'Password updated.'
+    errors:
+        password_incorrect: 'The password is incorrect.'

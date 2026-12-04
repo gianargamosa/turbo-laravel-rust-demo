@@ -1,0 +1,38 @@
+{#- A labelled input, styled after the Laravel starter kits' Flux inputs. Include it inside a `with`
+    that sets `name` and `label`, and optionally:
+    type ("textarea" for a textarea), value, placeholder, autocomplete, rows, id (defaults to name),
+    hint, link ({"href": .., "text": ..} beside the label), form (the named form whose errors to
+    show), attrs (extra attributes, such as Stimulus targets), and the flags autofocus, readonly,
+    required, disabled, and quiet (mark the field invalid without repeating the message under it). -#}
+{%- set id = id|default(name) -%}
+{%- set invalid = error(name, form=form) if form is defined else error(name) -%}
+{%- set show_error = invalid and not quiet|default(false) -%}
+{%- set described_by = ([id ~ "_hint"] if hint is defined else []) + ([id ~ "_error"] if show_error else []) -%}
+{%- set control = "w-full rounded-lg border bg-background px-3 text-base text-foreground shadow-xs placeholder:text-muted-foreground focus:outline-2 focus:outline-offset-2 focus:outline-ring disabled:opacity-75 read-only:bg-muted sm:text-sm " ~ ("border-destructive" if invalid else "border-input") -%}
+<div class="flex flex-col gap-2">
+    <div class="flex items-center justify-between gap-4">
+        <label for="{{ id }}" class="text-sm font-medium text-foreground">{{ label }}</label>
+        {% if link is defined %}<a href="{{ link.href }}" class="text-sm text-muted-foreground underline decoration-foreground/20 underline-offset-[6px] hover:decoration-current">{{ link.text }}</a>{% endif %}
+    </div>
+    {% if hint is defined %}<p id="{{ id }}_hint" class="-mt-1 text-sm text-muted-foreground">{{ hint }}</p>{% endif %}
+    {%- set common -%}
+        id="{{ id }}" name="{{ name }}"
+        {%- if placeholder is defined %} placeholder="{{ placeholder }}"{% endif %}
+        {%- if autocomplete is defined %} autocomplete="{{ autocomplete }}"{% endif %}
+        {%- if autofocus|default(false) %} autofocus{% endif %}
+        {%- if readonly|default(false) %} readonly{% endif %}
+        {%- if required|default(false) %} required{% endif %}
+        {%- if disabled|default(false) %} disabled{% endif %}
+        {%- if invalid %} aria-invalid="true"{% endif %}
+        {%- if described_by %} aria-describedby="{{ described_by|join(" ") }}"{% endif %}
+        {%- if attrs is defined %} {{ attrs|safe }}{% endif %}
+    {%- endset %}
+    {% if type|default("text") == "textarea" %}
+        <textarea {{ common }} rows="{{ rows|default(6) }}" class="{{ control }} py-2">{{ old(name, value|default("")) }}</textarea>
+    {% else %}
+        <input {{ common }} type="{{ type|default("text") }}"
+               {%- if type|default("text") != "password" %} value="{{ old(name, value|default("")) }}"{% endif %}
+               class="h-10 {{ control }}">
+    {% endif %}
+    {% if show_error %}<p id="{{ id }}_error" class="text-sm font-medium text-destructive">{{ invalid|t }}</p>{% endif %}
+</div>

@@ -3,7 +3,7 @@
 {% block title %}{{ t("help.title") }} - {{ app_name }}{% endblock %}
 
 {% block main %}
-    <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-black/[0.06] px-6">
+    <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-border px-6">
         {% include "layouts._header" %}
         {{ icon("circle-help", class="size-[18px] shrink-0") }}
         <h1 class="font-medium">{{ t("help.title") }}</h1>
@@ -13,7 +13,7 @@
         <div class="mx-auto max-w-2xl space-y-10 px-8 py-12 leading-relaxed">
             <section>
                 <h2 class="font-medium">{{ t("help.abilities.title") }}</h2>
-                <p class="mt-1 text-[#706f6c]">{{ t("help.abilities.before") }}<a href="{{ route("knowledge::index") }}" class="text-[#1b1b18] underline underline-offset-4">{{ t("help.abilities.link") }}</a>{{ t("help.abilities.after") }}</p>
+                <p class="mt-1 text-muted-foreground">{{ t("help.abilities.before") }}<a href="{{ route("knowledge::index") }}" class="text-foreground underline underline-offset-4">{{ t("help.abilities.link") }}</a>{{ t("help.abilities.after") }}</p>
             </section>
 
             <section>
@@ -21,18 +21,18 @@
                 {% if starters %}
                     <ul class="mt-3 space-y-2">
                         {% for starter in starters %}
-                            <li class="rounded-xl bg-[#f4f4f3] px-4 py-3">{{ starter }}</li>
+                            <li class="rounded-xl bg-muted px-4 py-3">{{ starter }}</li>
                         {% endfor %}
                     </ul>
                 {% else %}
-                    <p class="mt-3 text-[#706f6c]">{{ t("help.examples.none") }}</p>
+                    <p class="mt-3 text-muted-foreground">{{ t("help.examples.none") }}</p>
                 {% endif %}
             </section>
 
             <section>
                 <h2 class="font-medium">{{ t("help.tips.title") }}</h2>
-                <ul class="mt-3 list-disc space-y-1 pl-5 text-[#706f6c]">
-                    <li><kbd class="text-[#1b1b18]">{{ t("help.tips.keys.enter") }}</kbd>{{ t("help.tips.keys.send") }}<kbd class="text-[#1b1b18]">{{ t("help.tips.keys.shift") }}</kbd> + <kbd class="text-[#1b1b18]">{{ t("help.tips.keys.enter") }}</kbd>{{ t("help.tips.keys.new_line") }}</li>
+                <ul class="mt-3 list-disc space-y-1 pl-5 text-muted-foreground">
+                    <li><kbd class="text-foreground">{{ t("help.tips.keys.enter") }}</kbd>{{ t("help.tips.keys.send") }}<kbd class="text-foreground">{{ t("help.tips.keys.shift") }}</kbd> + <kbd class="text-foreground">{{ t("help.tips.keys.enter") }}</kbd>{{ t("help.tips.keys.new_line") }}</li>
                     <li>{{ t("help.tips.memory") }}</li>
                     <li>{{ t("help.tips.delete") }}</li>
                 </ul>

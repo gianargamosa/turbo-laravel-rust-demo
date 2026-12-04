@@ -51,11 +51,18 @@ async fn signing_in_returns_to_the_page_asked_for(app: Application) -> laravel::
 async fn a_wrong_password_is_rejected(app: Application) -> laravel::Result<()> {
     let user = create!(User::factory() { password: "password" }).await?;
 
-    app.post("/login")
+    let failed = app
+        .post("/login")
         .form([("email", user.email.as_str()), ("password", "wrong")])
+        .await;
+
+    failed.assert_invalid(&["email"]).assert_guest();
+    app.get("/login")
+        .with_cookies_from(&failed)
         .await
-        .assert_invalid(&["email"])
-        .assert_guest();
+        .assert_see_html(r#"role="alert""#)
+        .assert_see("These credentials do not match our records.")
+        .assert_dont_see_html(r#"id="email_error""#);
 
     Ok(())
 }

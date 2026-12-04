@@ -55,7 +55,7 @@ async fn blank_comments_re_render_the_form_with_errors(app: Application) -> lara
         .await
         .assert_status(422)
         .assert_see_html(r#"<turbo-frame id="new_comment">"#)
-        .assert_see_html("text-red-600");
+        .assert_see_html("text-destructive");
 
     app.assert_database_count("comments", 0).await;
 

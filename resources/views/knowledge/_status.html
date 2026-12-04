@@ -4,11 +4,11 @@
         {{ icon("circle-check", class="size-3 shrink-0") }} {{ t("knowledge.status.ready") }}
     </span>
 {%- elif source.status == "failed" -%}
-    <span class="inline-flex shrink-0 items-center gap-1 rounded-md bg-red-50 px-1.5 py-0.5 text-xs text-red-700">
+    <span class="inline-flex shrink-0 items-center gap-1 rounded-md bg-destructive/10 px-1.5 py-0.5 text-xs text-destructive">
         {{ icon("triangle-alert", class="size-3 shrink-0") }} {{ t("knowledge.status.failed") }}
     </span>
 {%- else -%}
-    <span class="inline-flex shrink-0 items-center gap-1 rounded-md bg-black/[0.05] px-1.5 py-0.5 text-xs text-[#706f6c]">
+    <span class="inline-flex shrink-0 items-center gap-1 rounded-md bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">
         {{ icon("loader", class="size-3 animate-spin shrink-0") }} {{ t("knowledge.status." ~ source.status) }}
     </span>
 {%- endif -%}

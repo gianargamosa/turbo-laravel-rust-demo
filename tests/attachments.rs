@@ -75,7 +75,7 @@ async fn a_message_may_be_only_files_and_names_the_chat_after_the_first(app: App
         .attach("files[]", Upload::from_data("a,b\n1,2\n", "totals.csv"))
         .await
         .assert_ok()
-        .assert_dont_see_html("bg-[#f4f4f3] px-4 py-3");
+        .assert_dont_see_html("bg-muted px-4 py-3");
 
     let chat = Chat::find(chat.id).await?.expect("the chat");
     assert_eq!(chat.title.as_deref(), Some("totals.csv"));

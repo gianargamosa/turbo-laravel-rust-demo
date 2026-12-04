@@ -3,17 +3,17 @@
 {% block main %}
     {%- set generating = messages | selectattr("status", "in", ["pending", "streaming"]) | list | length > 0 -%}
     <div class="flex min-h-0 flex-1 flex-col" data-controller="chat">
-        <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-black/[0.06] px-6">
+        <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-border px-6">
             {% include "layouts._header" %}
             {{ icon("message-circle", class="size-[18px] shrink-0") }}
             <h1 id="chat_title" class="truncate font-medium">{{ chat.title or t("chats.show.untitled") }}</h1>
             {% if channel %}
-                <span class="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-black/[0.04] px-2 py-0.5 text-[#706f6c]">
+                <span class="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-2 py-0.5 text-muted-foreground">
                     {% with icon_class = "size-3.5 shrink-0" %}{% include "channels._platform" %}{% endwith %}
                     {{ t("channels.chat.on", platform=t("channels.platform." ~ channel.platform)) }} · {{ channel.name }}
                 </span>
             {% endif %}
-            <span {{ "" if generating else "hidden" }} class="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-black/[0.04] px-2 py-0.5 text-[#706f6c]" data-chat-target="status">
+            <span {{ "" if generating else "hidden" }} class="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-2 py-0.5 text-muted-foreground" data-chat-target="status">
                 {{ icon("loader", class="size-3.5 animate-spin shrink-0") }} {{ t("chats.show.generating") }}
             </span>
         </header>
@@ -26,7 +26,7 @@
                         <ul class="mt-6 flex flex-wrap justify-center gap-2" aria-label="{{ t("chats.show.suggestions") }}">
                             {% for starter in starters %}
                                 <li>
-                                    <button type="button" class="max-w-80 truncate rounded-full border border-black/[0.08] px-3.5 py-1.5 text-sm hover:bg-black/[0.04]"
+                                    <button type="button" class="max-w-80 truncate rounded-full border border-border px-3.5 py-1.5 text-sm hover:bg-accent"
                                             title="{{ starter }}" data-action="chat#ask" data-chat-question-param="{{ starter }}">{{ starter }}</button>
                                 </li>
                             {% endfor %}
@@ -41,7 +41,7 @@
 
         <div class="mx-auto w-full max-w-3xl px-8 pb-6">
             {% if channel %}
-                <p class="rounded-2xl border border-black/[0.08] px-5 py-4 text-center text-[#706f6c]">
+                <p class="rounded-2xl border border-border px-5 py-4 text-center text-muted-foreground">
                     {{ t("channels.chat.answered_there", platform=t("channels.platform." ~ channel.platform)) }}
                 </p>
             {% else %}

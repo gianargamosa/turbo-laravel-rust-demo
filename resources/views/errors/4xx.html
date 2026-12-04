@@ -3,9 +3,9 @@
 {% block title %}{{ status }} - {{ app_name }}{% endblock %}
 
 {% block content %}
-    <div class="flex min-h-screen items-center justify-center bg-white px-6 text-[#1b1b18]">
-        <main class="flex items-center gap-4 text-[#706f6c]">
-            <span class="border-r border-[#1b1b18]/10 pr-4 text-lg font-medium text-[#1b1b18]">{{ status }}</span>
+    <div class="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
+        <main class="flex items-center gap-4 text-muted-foreground">
+            <span class="border-r border-border pr-4 text-lg font-medium text-foreground">{{ status }}</span>
             <p class="text-sm">{{ message }}</p>
         </main>
     </div>

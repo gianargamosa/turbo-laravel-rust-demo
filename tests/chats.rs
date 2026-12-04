@@ -409,7 +409,7 @@ async fn tool_calls_show_as_steps_that_finish(app: Application) -> laravel::Resu
         ))
         .assert_see("Reading post #7")
         .assert_see("Read post #7")
-        .assert_see_html(r#"<span class="ml-2 text-[#706f6c]">Not found</span>"#)
+        .assert_see_html(r#"<span class="ml-2 text-muted-foreground">Not found</span>"#)
         .assert_see("no post 7.");
 
     Ok(())
@@ -437,7 +437,7 @@ async fn the_sidebar_starts_with_a_new_chat_and_marks_the_open_page(app: Applica
         .acting_as(&user)
         .await
         .assert_see_in_order(&["New Chat", "Knowledge", "Channels", "Chats"])
-        .assert_dont_see_html(r#"size-[18px] text-[#3f3f3c] shrink-0 lucide lucide-file-text"#)
+        .assert_dont_see_html(r#"size-[18px] text-foreground/80 shrink-0 lucide lucide-file-text"#)
         .assert_see_in_order(&["Help &amp; Support", r#"aria-current="page""#, "Settings"])
         .assert_see_html(r#"data-controller="sidebar""#)
         .assert_see("Sign out");

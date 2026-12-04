@@ -7,10 +7,10 @@
 {% block form %}
     <form action="{{ route("registrations::store") }}" method="POST" class="flex flex-col gap-6">
         {{ csrf_field() }}
-        {% with name = "name", label = t("auth.fields.name.label"), type = "text", placeholder = t("auth.fields.name.placeholder"), autocomplete = "name", autofocus = true %}{% include "auth._field" %}{% endwith %}
-        {% with name = "email", label = t("auth.fields.email.label"), type = "email", placeholder = "email@example.com", autocomplete = "email" %}{% include "auth._field" %}{% endwith %}
-        {% with name = "password", label = t("auth.fields.password.label"), type = "password", placeholder = t("auth.fields.password.placeholder"), autocomplete = "new-password" %}{% include "auth._field" %}{% endwith %}
-        {% with name = "password_confirmation", label = t("auth.fields.password_confirmation.label"), type = "password", placeholder = t("auth.fields.password_confirmation.placeholder"), autocomplete = "new-password" %}{% include "auth._field" %}{% endwith %}
+        {% with name = "name", label = t("auth.fields.name.label"), type = "text", placeholder = t("auth.fields.name.placeholder"), autocomplete = "name", autofocus = true, required = true %}{% include "_field" %}{% endwith %}
+        {% with name = "email", label = t("auth.fields.email.label"), type = "email", placeholder = "email@example.com", autocomplete = "email", required = true %}{% include "_field" %}{% endwith %}
+        {% with name = "password", label = t("auth.fields.password.label"), type = "password", placeholder = t("auth.fields.password.placeholder"), autocomplete = "new-password", required = true %}{% include "_field" %}{% endwith %}
+        {% with name = "password_confirmation", label = t("auth.fields.password_confirmation.label"), type = "password", placeholder = t("auth.fields.password_confirmation.placeholder"), autocomplete = "new-password", required = true %}{% include "_field" %}{% endwith %}
 
         {% with label = t("auth.register.submit") %}{% include "auth._button" %}{% endwith %}
     </form>
@@ -18,5 +18,5 @@
 
 {% block switch %}
     <span>{{ t("auth.register.have_account") }}</span>
-    <a href="{{ route("sessions::create") }}" class="font-medium text-zinc-800 underline decoration-zinc-800/20 underline-offset-[6px] hover:decoration-current">{{ t("auth.register.log_in") }}</a>
+    <a href="{{ route("sessions::create") }}" class="font-medium text-foreground underline decoration-foreground/20 underline-offset-[6px] hover:decoration-current">{{ t("auth.register.log_in") }}</a>
 {% endblock %}

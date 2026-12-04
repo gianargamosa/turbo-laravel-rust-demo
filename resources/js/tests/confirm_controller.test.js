@@ -7,7 +7,7 @@ import ConfirmController from '../controllers/confirm_controller';
 let application;
 
 beforeEach(async () => {
-    document.body.innerHTML = `
+  document.body.innerHTML = `
         <form data-turbo-confirm="It can't be undone." data-confirm-title="Delete chat?" data-confirm-button="Delete chat"></form>
         <form id="plain" data-turbo-confirm="Sure?"></form>
         <dialog data-controller="confirm" data-action="click->confirm#closeOnBackdrop">
@@ -17,59 +17,59 @@ beforeEach(async () => {
             <button type="button" data-confirm-target="button" data-action="confirm#accept"></button>
         </dialog>
     `;
-    application = Application.start();
-    application.register('confirm', ConfirmController);
-    await Promise.resolve();
+  application = Application.start();
+  application.register('confirm', ConfirmController);
+  await Promise.resolve();
 });
 
 afterEach(() => {
-    application.stop();
+  application.stop();
 });
 
 const dialog = () => document.querySelector('dialog');
 const ask = (form = document.querySelector('form')) => config.forms.confirm(form.dataset.turboConfirm, form);
 
 describe('confirm controller', () => {
-    it('asks in the dialog, with the form’s wording', () => {
-        ask();
+  it('asks in the dialog, with the form’s wording', () => {
+    ask();
 
-        expect(dialog().open).toBe(true);
-        expect(dialog().querySelector('h2').textContent).toBe('Delete chat?');
-        expect(dialog().querySelector('p').textContent).toBe("It can't be undone.");
-        expect(dialog().querySelector('[data-confirm-target="button"]').textContent).toBe('Delete chat');
-    });
+    expect(dialog().open).toBe(true);
+    expect(dialog().querySelector('h2').textContent).toBe('Delete chat?');
+    expect(dialog().querySelector('p').textContent).toBe("It can't be undone.");
+    expect(dialog().querySelector('[data-confirm-target="button"]').textContent).toBe('Delete chat');
+  });
 
-    it('falls back to general wording', () => {
-        ask(document.querySelector('#plain'));
+  it('falls back to general wording', () => {
+    ask(document.querySelector('#plain'));
 
-        expect(dialog().querySelector('h2').textContent).toBe('Are you sure?');
-        expect(dialog().querySelector('[data-confirm-target="button"]').textContent).toBe('Confirm');
-    });
+    expect(dialog().querySelector('h2').textContent).toBe('Are you sure?');
+    expect(dialog().querySelector('[data-confirm-target="button"]').textContent).toBe('Confirm');
+  });
 
-    it('submits when confirmed', async () => {
-        const answer = ask();
-        dialog().querySelector('[data-confirm-target="button"]').click();
+  it('submits when confirmed', async () => {
+    const answer = ask();
+    dialog().querySelector('[data-confirm-target="button"]').click();
 
-        await expect(answer).resolves.toBe(true);
-        expect(dialog().open).toBe(false);
-    });
+    await expect(answer).resolves.toBe(true);
+    expect(dialog().open).toBe(false);
+  });
 
-    it('doesn’t submit when cancelled, or when the backdrop is clicked', async () => {
-        let answer = ask();
-        document.querySelector('#cancel').click();
-        await expect(answer).resolves.toBe(false);
+  it('doesn’t submit when cancelled, or when the backdrop is clicked', async () => {
+    let answer = ask();
+    document.querySelector('#cancel').click();
+    await expect(answer).resolves.toBe(false);
 
-        answer = ask();
-        dialog().dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        await expect(answer).resolves.toBe(false);
-    });
+    answer = ask();
+    dialog().dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    await expect(answer).resolves.toBe(false);
+  });
 
-    it('goes back to the browser’s confirm when the dialog leaves the page', async () => {
-        const answer = ask();
-        dialog().remove();
-        await Promise.resolve();
+  it('goes back to the browser’s confirm when the dialog leaves the page', async () => {
+    const answer = ask();
+    dialog().remove();
+    await Promise.resolve();
 
-        await expect(answer).resolves.toBe(false);
-        expect(config.forms.confirm).toBeUndefined();
-    });
+    await expect(answer).resolves.toBe(false);
+    expect(config.forms.confirm).toBeUndefined();
+  });
 });

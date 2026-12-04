@@ -1,3 +1,6 @@
+pub mod password;
+pub mod profile;
+
 use laravel::prelude::*;
 use laravel::view::View;
 

@@ -15,14 +15,14 @@
             rows="3"
             placeholder="{{ t("posts.comments.form.placeholder") }}"
             aria-describedby="comment_count"
-            class="w-full resize-none overflow-hidden rounded-md border border-[#1b1b18]/20 px-3 py-2 text-sm"
+            class="w-full resize-none overflow-hidden rounded-md border border-input px-3 py-2 text-sm"
             data-comment-form-target="input"
             data-action="input->comment-form#update keydown->comment-form#submitOnShortcut"
         >{{ old("body", "") }}</textarea>
-        {% if error("body") %}<p class="text-sm text-red-600">{{ error("body")|t }}</p>{% endif %}
+        {% if error("body") %}<p class="text-sm text-destructive">{{ error("body")|t }}</p>{% endif %}
         <div class="flex items-center justify-between gap-4">
-            <button type="submit" class="rounded-md bg-[#1b1b18] px-4 py-2 text-sm font-medium text-white hover:bg-black">{{ t("posts.comments.form.submit") }}</button>
-            <p class="text-xs text-[#706f6c]">
+            <button type="submit" class="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">{{ t("posts.comments.form.submit") }}</button>
+            <p class="text-xs text-muted-foreground">
                 <kbd>{{ t("posts.comments.form.shortcut_ctrl") }}</kbd>+<kbd>{{ t("posts.comments.form.shortcut_enter") }}</kbd> {{ t("posts.comments.form.shortcut_hint") }} ·
                 <span id="comment_count" data-comment-form-target="count"></span>
             </p>

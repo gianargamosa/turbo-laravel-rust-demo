@@ -4,8 +4,9 @@ use laravel::prelude::*;
 use laravel::routing::resource;
 
 use crate::http::handlers::channels::callback;
+use crate::http::handlers::settings::{password, profile};
 use crate::http::handlers::{
-    attachments, channels, chats, help, knowledge, posts, registrations, sessions, settings, welcome,
+    attachments, channels, chats, help, knowledge, password_reset, posts, registrations, sessions, settings, welcome,
 };
 use crate::http::middleware::share_sidebar;
 
@@ -20,6 +21,10 @@ pub fn routes(route: &mut Router) {
         route.post("/login", sessions::store);
         route.get("/register", registrations::create);
         route.post("/register", registrations::store);
+        route.get("/forgot-password", password_reset::create);
+        route.post("/forgot-password", password_reset::store);
+        route.get("/reset-password/{token}", password_reset::edit);
+        route.post("/reset-password", password_reset::update);
     });
 
     route.middleware(Authenticate).group(|route| {
@@ -46,6 +51,10 @@ pub fn routes(route: &mut Router) {
             });
             resource!(channels::{index, create, destroy});
             resource!(settings::{show}).single();
+            route.prefix("/settings").group(|route| {
+                resource!(password::{update}).single();
+                resource!(profile::{update}).single();
+            });
             resource!(help::{show}).single();
         });
     });

@@ -1,6 +1,6 @@
 {%- for kind, message in [["notice", notice], ["alert", alert]] if message %}
     <div role="{{ "alert" if kind == "alert" else "status" }}"
-         class="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-xl py-2.5 pr-2.5 pl-4 text-sm shadow-lg transition duration-200 {{ "bg-red-600 text-white" if kind == "alert" else "bg-[#1b1b18] text-white" }}"
+         class="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-xl py-2.5 pr-2.5 pl-4 text-sm shadow-lg transition duration-200 {{ "bg-destructive text-white" if kind == "alert" else "bg-primary text-primary-foreground" }}"
          data-controller="flash"
          data-action="mouseenter->flash#pause mouseleave->flash#resume"
          data-turbo-temporary>
@@ -9,7 +9,7 @@
             {%- else -%}<path d="M20 6 9 17l-5-5"/>{%- endif -%}
         </svg>
         <p class="flex-1">{{ message }}</p>
-        <button type="button" class="grid size-6 place-items-center rounded-md opacity-70 hover:bg-white/10 hover:opacity-100" data-action="flash#dismiss" aria-label="{{ t("layout.flash.dismiss") }}">
+        <button type="button" class="grid size-6 place-items-center rounded-md opacity-70 hover:bg-current/10 hover:opacity-100" data-action="flash#dismiss" aria-label="{{ t("layout.flash.dismiss") }}">
             <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
     </div>

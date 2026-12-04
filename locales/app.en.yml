@@ -8,8 +8,6 @@ layout:
     flash:
         dismiss: 'Dismiss'
     menu:
-        home: 'Home'
-        posts: 'Posts'
         settings: 'Settings'
         sign_out: 'Sign out'
     sidebar:
