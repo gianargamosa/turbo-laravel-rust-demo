@@ -35,3 +35,7 @@ debug = "line-tables-only"
 
 [profile.dev.package."*"]
 debug = false
+
+# Patched so rust-analyzer can resolve migration files; see vendor/laravel-rust-database-macros.
+[patch.crates-io]
+laravel-rust-database-macros = { path = "vendor/laravel-rust-database-macros" }

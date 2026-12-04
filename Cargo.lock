@@ -2458,6 +2458,8 @@ dependencies = [
 name = "laravel-app"
 version = "0.1.0"
 dependencies = [
+ "hex",
+ "hmac",
  "html2text",
  "laravel-ai-sdk",
  "laravel-rust",
@@ -2468,6 +2470,8 @@ dependencies = [
  "schemars",
  "serde",
  "serde_json",
+ "serde_urlencoded",
+ "sha2 0.11.3",
  "thiserror",
  "tokio",
  "tracing",
@@ -2711,8 +2715,6 @@ dependencies = [
 [[package]]
 name = "laravel-rust-database-macros"
 version = "0.1.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "36a1ffa3cfe80f755cde834fd1bd83f3c5e655f8239f97d0107af86e5da4163a"
 dependencies = [
  "laravel-rust-macro-support",
  "proc-macro2",
