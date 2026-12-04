@@ -31,15 +31,21 @@
             </div>
 
             <nav class="mt-5">
-                <a href="{{ route("posts::index") }}" class="flex items-center gap-3 rounded-lg px-2.5 py-2 hover:bg-black/[0.04]">
-                    {{ icon("file-text", class="size-[18px] text-[#3f3f3c] shrink-0") }} {{ t("layout.sidebar.posts") }}
-                    <span class="ml-auto rounded-md bg-black/[0.05] px-1.5 py-0.5 text-xs text-[#706f6c] tabular-nums">{{ posts_count }}</span>
-                </a>
+                <form action="{{ route("chats::store") }}" method="POST">
+                    {{ csrf_field() }}
+                    <button type="submit" class="flex w-full items-center gap-3 rounded-lg px-2.5 py-2 hover:bg-black/[0.04]">
+                        {{ icon("plus", class="size-[18px] text-[#3f3f3c] shrink-0") }} {{ t("layout.sidebar.new_chat") }}
+                    </button>
+                </form>
                 {%- set page = section if section is defined else "" %}
                 <a href="{{ route("knowledge::index") }}" class="flex items-center gap-3 rounded-lg px-2.5 py-2 {{ "bg-black/[0.05]" if page == "knowledge" else "hover:bg-black/[0.04]" }}"
                    {% if page == "knowledge" %}aria-current="page"{% endif %}>
                     {{ icon("library", class="size-[18px] text-[#3f3f3c] shrink-0") }} {{ t("layout.sidebar.knowledge") }}
                     <span class="ml-auto rounded-md bg-black/[0.05] px-1.5 py-0.5 text-xs text-[#706f6c] tabular-nums">{{ knowledge_count }}</span>
+                </a>
+                <a href="{{ route("channels::index") }}" class="flex items-center gap-3 rounded-lg px-2.5 py-2 {{ "bg-black/[0.05]" if page == "channels" else "hover:bg-black/[0.04]" }}"
+                   {% if page == "channels" %}aria-current="page"{% endif %}>
+                    {{ icon("layout-grid-plus", class="size-[18px] text-[#3f3f3c] shrink-0") }} {{ t("layout.sidebar.channels") }}
                 </a>
             </nav>
 
@@ -50,12 +56,6 @@
                         {% include "chats._sidebar_chat" %}
                     {% endfor %}
                 </div>
-                <form action="{{ route("chats::store") }}" method="POST">
-                    {{ csrf_field() }}
-                    <button type="submit" class="flex w-full items-center gap-3 rounded-lg px-2.5 py-2 hover:bg-black/[0.04]">
-                        {{ icon("plus", class="size-[18px] text-[#3f3f3c] shrink-0") }} {{ t("layout.sidebar.new_chat") }}
-                    </button>
-                </form>
             </nav>
 
             <nav class="mt-auto space-y-0.5 pt-4">

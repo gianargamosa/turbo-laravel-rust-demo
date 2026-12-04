@@ -1,4 +1,5 @@
 pub mod attachments;
+pub mod channels;
 pub mod chats;
 pub mod help;
 pub mod knowledge;
@@ -6,4 +7,5 @@ pub mod posts;
 pub mod registrations;
 pub mod sessions;
 pub mod settings;
+pub mod webhooks;
 pub mod welcome;

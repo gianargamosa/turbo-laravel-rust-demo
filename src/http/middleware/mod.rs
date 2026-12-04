@@ -1,6 +1,8 @@
 mod sidebar;
+mod webhooks;
 
 pub use sidebar::share_sidebar;
+pub use webhooks::verify_meta_signature;
 
 use laravel::http::{Next, middleware};
 use laravel::prelude::*;

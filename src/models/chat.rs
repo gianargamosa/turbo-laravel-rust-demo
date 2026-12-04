@@ -16,6 +16,10 @@ pub struct Chat {
     pub title: Option<String>,
     /// The provider chosen in the chat's composer, for its replies.
     pub ai_provider: Option<String>,
+    /// The connected Page, Instagram account, or WhatsApp number the chat came in on, if any.
+    pub channel_id: Option<i64>,
+    /// Who the chat is with on the channel: their ID on Messenger or Instagram, or their WhatsApp number.
+    pub contact_id: Option<String>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 
@@ -122,7 +126,12 @@ impl ChatPolicy {
         Self::owns(user, chat)
     }
 
+    /// The assistant answers a channel's chats on the channel, so nobody writes in them here.
     pub fn update(user: &User, chat: &Chat) -> Access {
+        if chat.channel_id.is_some() {
+            return Access::deny(t!("channels.chat.read_only"));
+        }
+
         Self::owns(user, chat)
     }
 

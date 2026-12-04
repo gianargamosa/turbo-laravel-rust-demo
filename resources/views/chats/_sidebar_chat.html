@@ -3,7 +3,7 @@
     <a href="{{ route("chats::show", item) }}"
        class="flex items-center gap-3 rounded-lg py-2 pr-9 pl-2.5 {{ "bg-black/[0.05]" if current else "hover:bg-black/[0.04]" }}"
        {% if current %}aria-current="page"{% endif %}>
-        {{ icon("message-circle", class="size-[18px] " ~ ("text-[#6d5bd0]" if current else "text-[#3f3f3c]") ~ " shrink-0") }}
+        {{ icon("message-square-share" if item.channel_id else "message-circle", class="size-[18px] " ~ ("text-[#6d5bd0]" if current else "text-[#3f3f3c]") ~ " shrink-0") }}
         <span id="{{ dom_id("chat", item) }}_title" class="truncate">{{ item.title or t("layout.sidebar.untitled_chat") }}</span>
     </a>
     <form action="{{ route("chats::destroy", item) }}" method="POST" data-turbo-confirm="{{ t("layout.sidebar.delete_chat.confirm_titled", title=item.title) if item.title else t("layout.sidebar.delete_chat.confirm") }}"

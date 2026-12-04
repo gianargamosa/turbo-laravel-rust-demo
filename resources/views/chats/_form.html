@@ -72,7 +72,7 @@
                     {{ icon("paperclip", class="size-[18px] shrink-0") }}
                 </button>
                 <button type="submit" class="grid size-8 place-items-center rounded-full bg-[#1b1b18] text-white hover:bg-black disabled:bg-black/[0.05] disabled:text-black/30"
-                        aria-label="{{ t("chats.form.send") }}" data-chat-target="submit">
+                        aria-label="{{ t("chats.form.send") }}" data-chat-target="submit"{% if not old("content", "") | trim %} disabled{% endif %}>
                     {{ icon("arrow-up", class="size-4 shrink-0") }}
                 </button>
             </div>

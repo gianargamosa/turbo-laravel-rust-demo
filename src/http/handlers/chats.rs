@@ -8,7 +8,7 @@ use laravel::view::View;
 
 use crate::http::flash;
 use crate::i18n::t;
-use crate::models::{Chat, ChatPolicy, User};
+use crate::models::{Channel, Chat, ChatPolicy, User};
 use crate::services::assistant::Assistant;
 
 /// Open the user's newest chat, or offer to start one.
@@ -34,7 +34,11 @@ pub async fn show(user: Authenticated<User>, assistant: Inject<Assistant>, chat:
     user.authorize(ChatPolicy::view, &chat).await?;
 
     let messages = chat.conversation().await?;
-    let starters = match messages.is_empty() {
+    let channel = match chat.channel_id {
+        Some(id) => Channel::find(id).await?,
+        None => None,
+    };
+    let starters = match messages.is_empty() && channel.is_none() {
         true => Chat::starters().await?,
         false => Vec::new(),
     };
@@ -44,6 +48,7 @@ pub async fn show(user: Authenticated<User>, assistant: Inject<Assistant>, chat:
         data! {
             messages,
             starters,
+            channel,
             providers => assistant.options(),
             provider => assistant.provider_for(&chat, &user),
             chat,

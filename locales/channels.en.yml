@@ -1,0 +1,37 @@
+_version: 1
+channels:
+    flash:
+        connected:
+            one: 'Connected 1 account. Its messages now come in as chats.'
+            other: 'Connected %{count} accounts. Their messages now come in as chats.'
+        none: "Facebook didn't share any Pages, Instagram accounts, or WhatsApp numbers. Connect again and pick at least one."
+        denied: 'Connecting was cancelled.'
+        not_configured: "Meta isn't set up yet. Add the app's keys to .env first."
+        disconnected: '%{name} is disconnected, and its conversations are deleted.'
+    platform:
+        messenger: 'Messenger'
+        instagram: 'Instagram'
+        whatsapp: 'WhatsApp'
+    index:
+        title: 'Channels'
+        connect: 'Connect with Facebook'
+        accounts: 'Connected accounts'
+        intro: 'People who message these accounts get answers from the assistant, and each conversation shows up in your chats.'
+        empty:
+            title: 'No accounts connected yet'
+            body: 'Connect a Facebook Page, the Instagram account linked to it, or a WhatsApp Business number.'
+        disconnect:
+            title: 'Disconnect?'
+            button: 'Disconnect'
+            confirm: "%{name} will stop answering, and its conversations will be deleted. This can't be undone."
+            label: 'Disconnect %{name}'
+        setup:
+            title: 'Setting up Meta'
+            intro: 'Create an app at developers.facebook.com with the Facebook Login for Business, Messenger, Instagram, and WhatsApp products, then:'
+            env: 'Add its App ID and App Secret to .env as FACEBOOK_CLIENT_ID and FACEBOOK_CLIENT_SECRET, and choose any META_VERIFY_TOKEN.'
+            callback: 'Add this as a valid OAuth redirect URI:'
+            webhook: 'Point the Messenger, Instagram, and WhatsApp webhooks here, with the same verify token, subscribed to messages:'
+    chat:
+        on: 'On %{platform}'
+        answered_there: 'The assistant answers this conversation on %{platform}.'
+        read_only: "The assistant answers this conversation on its channel, so it can't be written in here."

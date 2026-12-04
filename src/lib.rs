@@ -1,5 +1,6 @@
 pub mod agents;
 mod app;
+pub mod channels;
 pub mod config;
 mod console;
 pub mod events;
@@ -14,6 +15,7 @@ pub mod routes;
 #[path = "../database/seeders/mod.rs"]
 pub mod seeders;
 pub mod services;
+pub mod social;
 pub mod testing;
 
 pub use app::{configure, create};

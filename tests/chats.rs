@@ -51,6 +51,25 @@ async fn without_chats_the_page_offers_to_start_one(app: Application) -> laravel
 }
 
 #[laravel::test]
+async fn an_empty_chat_greets_the_user_by_first_name(app: Application) -> laravel::Result<()> {
+    let user = create!(User {
+        name: "Taylor Otwell",
+        email: "taylor@example.com",
+        password: "password",
+    })
+    .await?;
+    let chat = chat(&user, None).await?;
+
+    app.get(format!("/chats/{}", chat.id))
+        .acting_as(&user)
+        .await
+        .assert_ok()
+        .assert_see("Hi Taylor, how can I help today?");
+
+    Ok(())
+}
+
+#[laravel::test]
 async fn the_newest_chat_opens_first(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
     chat(&user, Some("Older")).await?;
@@ -94,7 +113,8 @@ async fn a_chat_shows_its_own_messages_and_lists_every_chat(app: Application) ->
         .assert_see_in_order(&["Another chat", "What's new?", "Two posts."])
         .assert_dont_see("Somewhere else")
         .assert_see_html(r#"aria-current="page""#)
-        .assert_see_html(r#"<turbo-frame id="new_message">"#);
+        .assert_see_html(r#"<turbo-frame id="new_message">"#)
+        .assert_see_html(r#"data-chat-target="submit" disabled>"#);
 
     Ok(())
 }
@@ -180,7 +200,8 @@ async fn an_empty_or_long_message_is_rejected(app: Application) -> laravel::Resu
         .turbo()
         .form([("content", "a".repeat(2001))])
         .await
-        .assert_unprocessable();
+        .assert_unprocessable()
+        .assert_see_html(r#"data-chat-target="submit">"#);
 
     assert!(messages(&chat).await?.is_empty());
 
@@ -409,14 +430,14 @@ async fn help_explains_the_assistant(app: Application) -> laravel::Result<()> {
 }
 
 #[laravel::test]
-async fn the_sidebar_counts_posts_and_marks_the_open_page(app: Application) -> laravel::Result<()> {
+async fn the_sidebar_starts_with_a_new_chat_and_marks_the_open_page(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
-    Post::factory().count(3).create().await?;
 
     app.get("/settings")
         .acting_as(&user)
         .await
-        .assert_see_html(r#"tabular-nums">3</span>"#)
+        .assert_see_in_order(&["New Chat", "Knowledge", "Channels", "Chats"])
+        .assert_dont_see_html(r#"size-[18px] text-[#3f3f3c] shrink-0 lucide lucide-file-text"#)
         .assert_see_in_order(&["Help &amp; Support", r#"aria-current="page""#, "Settings"])
         .assert_see_html(r#"data-controller="sidebar""#)
         .assert_see("Sign out");

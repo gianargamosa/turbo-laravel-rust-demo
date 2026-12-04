@@ -3,7 +3,10 @@ use laravel::http::middleware::LimitUploads;
 use laravel::prelude::*;
 use laravel::routing::resource;
 
-use crate::http::handlers::{attachments, chats, help, knowledge, posts, registrations, sessions, settings, welcome};
+use crate::http::handlers::channels::callback;
+use crate::http::handlers::{
+    attachments, channels, chats, help, knowledge, posts, registrations, sessions, settings, welcome,
+};
 use crate::http::middleware::share_sidebar;
 
 pub fn routes(route: &mut Router) {
@@ -21,10 +24,15 @@ pub fn routes(route: &mut Router) {
 
     route.middleware(Authenticate).group(|route| {
         route.post("/logout", sessions::destroy);
-        route
-            .get("/chats/{chat}/messages/{message}/reply", chats::replies::show)
+        resource!(chats::replies::{show})
+            .single()
+            .name("chats.messages.reply")
             .scope_bindings();
-        route.get("/attachments/{attachment}", attachments::show);
+        resource!(attachments::{show});
+        // Social login's default callback URL, which the Meta app is set up with...
+        route.prefix("/auth/facebook").group(|route| {
+            resource!(callback).single();
+        });
 
         route.middleware(share_sidebar).group(|route| {
             resource!(chats::{index, store, show, destroy});
@@ -32,18 +40,13 @@ pub fn routes(route: &mut Router) {
                 resource!(chats::messages::{store}).scope_bindings();
             });
             route.middleware(LimitUploads::megabytes(25)).group(|route| {
-                // By hand, so the parameter is `{knowledge_source}`, which binds a `KnowledgeSource`...
-                route.get("/knowledge", knowledge::index);
-                route.get("/knowledge/create", knowledge::create);
-                route.post("/knowledge", knowledge::store);
-                route.get("/knowledge/{knowledge_source}", knowledge::show);
-                route.get("/knowledge/{knowledge_source}/edit", knowledge::edit);
-                route.put("/knowledge/{knowledge_source}", knowledge::update);
-                route.delete("/knowledge/{knowledge_source}", knowledge::destroy);
-                route.post("/knowledge/{knowledge_source}/reindexes", knowledge::reindexes::store);
+                // The parameter binds a `KnowledgeSource`, so it's named after it...
+                resource!(knowledge).parameters([("knowledge", "knowledge_source")]);
+                resource!(knowledge::reindexes::{store}).parameters([("knowledge", "knowledge_source")]);
             });
-            route.get("/settings", settings::show);
-            route.get("/help", help::show);
+            resource!(channels::{index, create, destroy});
+            resource!(settings::{show}).single();
+            resource!(help::{show}).single();
         });
     });
 

@@ -30,6 +30,8 @@ pub struct Message {
     pub role: Role,
     pub content: String,
     pub status: Status,
+    /// Meta's ID for a message that came in on a channel, so a webhook Meta sends again is ignored.
+    pub external_id: Option<String>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 

@@ -1,4 +1,5 @@
 mod attachment;
+mod channel;
 mod chat;
 mod comment;
 mod knowledge;
@@ -7,6 +8,7 @@ mod post;
 mod user;
 
 pub use attachment::{Attachment, ChatFile, file_type};
+pub use channel::{Channel, ChannelFactory, ChannelPolicy, Platform};
 pub use chat::{Chat, ChatFactory, ChatPolicy};
 pub use comment::{Comment, CommentFactory};
 pub use knowledge::{KnowledgeChunk, KnowledgeSource, KnowledgeSourceFactory, SourceKind, SourceStatus};

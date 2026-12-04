@@ -15,8 +15,8 @@ layout:
     sidebar:
         show: 'Show the sidebar'
         hide: 'Hide the sidebar'
-        posts: 'Posts'
         knowledge: 'Knowledge'
+        channels: 'Channels'
         chats: 'Chats'
         untitled_chat: 'New chat'
         new_chat: 'New Chat'

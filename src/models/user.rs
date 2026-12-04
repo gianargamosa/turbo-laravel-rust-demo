@@ -3,7 +3,7 @@ use laravel::hash::PasswordHash;
 use laravel::model::{Faker, HasMany, IntoCreate, create, factory, model};
 use laravel::time::Timestamp;
 
-use crate::models::Chat;
+use crate::models::{Channel, Chat};
 
 #[model]
 #[derive(Authenticatable)]
@@ -24,6 +24,8 @@ pub struct User {
 
     #[has_many]
     pub chats: HasMany<Chat>,
+    #[has_many]
+    pub channels: HasMany<Channel>,
 }
 
 #[factory(User)]

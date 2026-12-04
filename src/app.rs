@@ -5,12 +5,18 @@ use crate::http::forms;
 use crate::http::middleware::example_middleware;
 use crate::models::User;
 use crate::routes;
+use crate::services::meta::MetaConfig;
+use crate::social::Facebook;
 use crate::{i18n, icons, markdown};
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_migrations(laravel::db::migrations!("database/migrations"))
         .with_schema(laravel::db::schema!("database/schema"))
+        .with_services(|app| {
+            app.social()
+                .extend("facebook", |config| Facebook::new(config.section::<MetaConfig>()));
+        })
         .with_providers(|providers| {
             providers.add(turbo::TurboServiceProvider);
             providers.add(ai::AiServiceProvider);
@@ -30,6 +36,7 @@ pub fn configure() -> ApplicationBuilder {
             routing
                 .web(routes::web::routes)
                 .api(routes::api::routes)
+                .routes(routes::webhooks::routes)
                 .channels(routes::channels::routes)
                 .health("/up");
         })
