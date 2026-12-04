@@ -3,13 +3,9 @@
 
 {% block title %}{{ chat.title if chat and chat.title else t("layout.chat_title") }} - {{ app_name }}{% endblock %}
 
-{% block head %}
-    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter:400,500,600">
-{% endblock %}
-
 {% block content %}
     {{ turbo.stream_from("users." ~ user.id ~ ".chats") }}
-    <div class="flex h-dvh bg-sidebar font-inter text-[15px] text-sidebar-foreground" data-controller="sidebar">
+    <div class="flex h-dvh bg-sidebar text-[15px] text-sidebar-foreground" data-controller="sidebar">
         <aside class="hidden w-[17rem] shrink-0 flex-col p-3 md:flex" data-sidebar-target="panel">
             <div class="flex items-center justify-between">
                 <a href="{{ route("chats::index") }}" class="rounded-lg px-2 py-1.5 hover:bg-sidebar-accent">

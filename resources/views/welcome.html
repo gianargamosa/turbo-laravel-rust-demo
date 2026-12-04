@@ -5,20 +5,8 @@
         <div id="sky" class="absolute inset-0 bg-[url(/images/sky.webp)] bg-cover bg-top bg-no-repeat opacity-20"></div>
         <canvas id="terrain" aria-hidden="true" class="pointer-events-none absolute inset-0 size-full"></canvas>
 
-        <footer class="absolute inset-x-0 bottom-6 flex items-center justify-center gap-4">
-            <img
-                src="/images/laravel.svg"
-                alt="Laravel"
-                title="Laravel for Rust v{{ laravel_version }}"
-                class="h-6 w-auto opacity-65"
-            >
-            <a
-                href="https://laravel.com/rust/docs"
-                target="_blank"
-                class="text-[11px] font-medium text-muted-foreground underline decoration-muted-foreground/30 underline-offset-4 transition hover:decoration-muted-foreground"
-            >
-                {{ t("welcome.documentation") }}
-            </a>
-        </footer>
+        <header class="absolute top-6 left-6 md:top-10 md:left-10">
+            <img src="/images/synopsis.svg" alt="{{ app_name }}" class="h-7 w-auto">
+        </header>
     </div>
 {% endblock %}

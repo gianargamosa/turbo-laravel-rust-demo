@@ -46,5 +46,3 @@ help:
             new_line: ' starts a new line.'
         memory: 'Each chat remembers its own conversation. Start a new one for a new topic.'
         delete: 'Hover over a chat in the sidebar to delete it.'
-welcome:
-    documentation: 'Documentation'

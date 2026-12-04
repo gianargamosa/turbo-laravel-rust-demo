@@ -6,7 +6,8 @@ async fn the_welcome_page_renders(app: Application) {
         .await
         .assert_ok()
         .assert_view_is("welcome")
-        .assert_see("Documentation");
+        .assert_see_html(r#"src="/images/synopsis.svg""#)
+        .assert_dont_see("Documentation");
 }
 
 #[laravel::test]
