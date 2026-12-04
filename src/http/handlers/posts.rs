@@ -2,10 +2,11 @@ pub mod comments;
 
 use laravel::model::{create, update};
 use laravel::prelude::*;
-use laravel::validation::{InvalidInput, ValidationError};
 use laravel::view::{Html, View};
 use turbo::TurboStream;
 
+use crate::http::{flash, forms};
+use crate::i18n::t;
 use crate::models::{Comment, Post};
 
 #[laravel::input(fills = Post)]
@@ -28,23 +29,20 @@ pub async fn create() -> View {
 }
 
 pub async fn store(request: Request) -> laravel::Result<Response> {
-    let form = match request.validate::<PostForm>().await {
-        Ok(form) => form,
-        Err(ValidationError::Invalid(errors)) => return Ok(invalid(view("posts.create", ()), &errors, &request)),
-        Err(ValidationError::Failed(error)) => return Err(error),
-    };
-
+    let form: PostForm = forms::validate(&request, async || Ok(view("posts.create", ()))).await?;
     let post = create!(Post { ..form }).await?;
+    let notice = t!("posts.flash.created");
 
     if turbo::submitted_from_frame(&request) {
         return Ok(turbo::streams([
             TurboStream::prepend("posts").view("posts._post", data! { post }),
             TurboStream::update("new_post").html(Html::raw("")),
+            flash::notice(notice),
         ])
         .into_response());
     }
 
-    Ok(redirect!(show, &post).into_response())
+    Ok(redirect!(show, &post).with(flash::NOTICE, notice).into_response())
 }
 
 pub async fn show(post: Post) -> laravel::Result<View> {
@@ -58,35 +56,23 @@ pub async fn edit(post: Post) -> View {
 }
 
 pub async fn update(mut post: Post, request: Request) -> laravel::Result<Response> {
-    let form = match request.validate::<PostForm>().await {
-        Ok(form) => form,
-        Err(ValidationError::Invalid(errors)) => {
-            return Ok(invalid(view("posts.edit", data! { post }), &errors, &request));
-        }
-        Err(ValidationError::Failed(error)) => return Err(error),
-    };
-
+    let form: PostForm = forms::validate(&request, async || Ok(edit(post.clone()).await)).await?;
     update!(post { ..form }).await?;
+    let notice = t!("posts.flash.updated");
 
     if turbo::submitted_from_frame(&request) {
-        return Ok(TurboStream::replace(turbo::dom_id("post", post.id))
-            .view("posts._post", data! { post })
-            .into_response());
+        return Ok(turbo::streams([
+            TurboStream::replace(turbo::dom_id("post", post.id)).view("posts._post", data! { post }),
+            flash::notice(notice),
+        ])
+        .into_response());
     }
 
-    Ok(redirect!(show, &post).into_response())
+    Ok(redirect!(show, &post).with(flash::NOTICE, notice).into_response())
 }
 
 pub async fn destroy(post: Post) -> laravel::Result<Redirect> {
     post.delete().await?;
 
-    Ok(redirect!(index))
-}
-
-/// Turbo replaces the form in place only when the response is a 4xx...
-fn invalid(form: View, errors: &InvalidInput, request: &Request) -> Response {
-    form.with_errors(errors)
-        .with_input(request)
-        .with_status(StatusCode::UNPROCESSABLE_ENTITY)
-        .into_response()
+    Ok(redirect!(index).with(flash::NOTICE, t!("posts.flash.deleted")))
 }

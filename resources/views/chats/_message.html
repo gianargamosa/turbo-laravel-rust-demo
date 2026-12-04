@@ -1,0 +1,49 @@
+{%- set id = dom_id("message", message) -%}
+{% if message.role == "user" %}
+    {%- set kinds = {"application/pdf": t("chats.message.kinds.pdf"), "text/markdown": t("chats.message.kinds.markdown"), "text/csv": t("chats.message.kinds.csv"), "text/plain": t("chats.message.kinds.text")} -%}
+    <div id="{{ id }}" class="flex flex-col items-end gap-2">
+        {% if message.attachments %}
+            <ul class="flex max-w-[70%] flex-wrap justify-end gap-2" aria-label="{{ t("chats.message.attached_files") }}">
+                {% for attachment in message.attachments %}
+                    {%- set url = route("attachments::show", attachment) -%}
+                    <li>
+                        {% if attachment.mime_type is startingwith("image/") %}
+                            <a href="{{ url }}" target="_blank" data-turbo="false" class="block overflow-hidden rounded-xl border border-black/[0.06]">
+                                <img src="{{ url }}" alt="{{ attachment.name }}" loading="lazy" class="h-32 max-w-64 object-cover">
+                            </a>
+                        {% else %}
+                            <a href="{{ url }}" target="_blank" data-turbo="false"
+                               class="flex items-center gap-2.5 rounded-xl border border-black/[0.08] bg-white py-2 pr-3.5 pl-2 text-sm hover:bg-black/[0.02]">
+                                <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-[#f4f4f3] text-[#706f6c]">{{ icon("file-text", class="size-4 shrink-0") }}</span>
+                                <span class="min-w-0">
+                                    <span class="block max-w-48 truncate font-medium">{{ attachment.name }}</span>
+                                    <span class="block text-xs text-[#706f6c]">{{ kinds[attachment.mime_type] | default(t("chats.message.kinds.file")) }}</span>
+                                </span>
+                            </a>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% if message.content %}
+            <p class="max-w-[70%] rounded-xl bg-[#f4f4f3] px-4 py-3 leading-relaxed whitespace-pre-wrap">{{ message.content }}</p>
+        {% endif %}
+    </div>
+{% else %}
+    <div id="{{ id }}" class="min-w-0 leading-relaxed">
+        {% if message.status in ["pending", "streaming"] %}
+            <turbo-stream-source src="{{ route("chats::replies::show", chat, message) }}"></turbo-stream-source>
+            <ol id="{{ id }}_steps" class="mb-6 empty:hidden"></ol>
+            <div id="{{ id }}_content" class="markdown empty:hidden"></div>
+            <p class="mt-6 flex items-center gap-3 first:mt-0">
+                {{ icon("loader", class="size-4 animate-spin text-[#706f6c] shrink-0") }}
+                <span class="shimmer">{{ t("chats.message.thinking") }}</span>
+            </p>
+        {% else %}
+            <div class="markdown">{{ message.content | markdown }}</div>
+            {% if message.status == "failed" %}
+                <p class="mt-3 flex items-center gap-2 text-sm text-red-600">{{ icon("x", class="size-4 shrink-0") }} {{ t("chats.message.failed") }}</p>
+            {% endif %}
+        {% endif %}
+    </div>
+{% endif %}

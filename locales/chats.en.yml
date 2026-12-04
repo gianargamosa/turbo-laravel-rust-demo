@@ -1,0 +1,58 @@
+_version: 1
+chats:
+    starters:
+        knowledge: 'What does the knowledge base say about “%{title}”?'
+        post: 'Summarize “%{title}”'
+    flash:
+        deleted: 'Chat deleted.'
+    errors:
+        provider_unavailable: 'Choose a model the app has an API key for.'
+        message_required: 'Write a message or attach a file.'
+        documents_unsupported: "This model can't read documents. Attach images, or pick another model below."
+        file_type: 'Attach images (JPEG, PNG, GIF, WebP), PDFs, or text, Markdown, or CSV files.'
+    index:
+        title: 'Chats'
+        heading: 'Ask about the posts'
+        intro: 'Start a chat, and the assistant will read through the blog to answer.'
+        new_chat: 'New Chat'
+    show:
+        untitled: 'New chat'
+        generating: 'Generating'
+        empty: 'Ask about the posts, or anything in the knowledge base.'
+        suggestions: 'Suggested questions'
+    form:
+        remove_file: 'Remove %{name}'
+        model: 'Model'
+        no_api_key: 'No API key'
+        attached_files: 'Attached files'
+        message_label: 'Message'
+        placeholder: 'Ask %{app}...'
+        attach_files: 'Attach files'
+        attach_files_title: 'Attach images, PDFs, or text files'
+        send: 'Send'
+    message:
+        attached_files: 'Attached files'
+        kinds:
+            pdf: 'PDF'
+            markdown: 'Markdown'
+            csv: 'CSV'
+            text: 'Text'
+            file: 'File'
+        thinking: 'Thinking…'
+        failed: "The reply couldn't be finished."
+    step:
+        summary:
+            posts:
+                one: '1 post'
+                other: '%{count} posts'
+            not_found: 'Not found'
+            nothing_found: 'Nothing found'
+        list_posts:
+            running: 'Listing the newest posts'
+            done: 'Listed the newest posts'
+        search_knowledge:
+            running: 'Searching the knowledge base for “%{query}”'
+            done: 'Searched the knowledge base for “%{query}”'
+        read_post:
+            running: 'Reading post #%{id}'
+            done: 'Read post #%{id}'

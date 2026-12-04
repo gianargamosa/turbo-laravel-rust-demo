@@ -1,0 +1,99 @@
+{% extends "layouts.shell" %}
+{% import "turbo::macros" as turbo %}
+
+{% block title %}{{ source.title }} - {{ app_name }}{% endblock %}
+
+{% block head %}
+    {{ super() }}
+    {{ turbo.refreshes_with(method="morph", scroll="preserve") }}
+{% endblock %}
+
+{% block main %}
+    {{ turbo.stream_from("knowledge") }}
+
+    <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-black/[0.06] px-6">
+        {% include "layouts._header" %}
+        <a href="{{ route("knowledge::index") }}" class="grid size-8 place-items-center rounded-lg text-[#3f3f3c] hover:bg-black/[0.04]" aria-label="{{ t("knowledge.back") }}">
+            {{ icon("arrow-left", class="size-[18px] shrink-0") }}
+        </a>
+        <h1 class="min-w-0 truncate font-medium">{{ source.title }}</h1>
+        {% include "knowledge._status" %}
+
+        <div class="ml-auto flex shrink-0 items-center gap-1">
+            <a href="{{ route("knowledge::edit", source) }}" class="flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm hover:bg-black/[0.04]">
+                {{ icon("pencil", class="size-4 shrink-0") }} {{ t("knowledge.show.edit") }}
+            </a>
+            <form action="{{ route("knowledge::reindexes::store", source) }}" method="POST">
+                {{ csrf_field() }}
+                <button type="submit" class="flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm hover:bg-black/[0.04] disabled:opacity-50"{% if source.status in ["pending", "indexing"] %} disabled{% endif %}>
+                    {{ icon("refresh-cw", class="size-4 shrink-0") }} {{ t("knowledge.show.reindex") }}
+                </button>
+            </form>
+            <form action="{{ route("knowledge::destroy", source) }}" method="POST"
+                  data-turbo-confirm="{{ t("knowledge.show.delete.confirm", title=source.title) }}"
+                  data-confirm-title="{{ t("knowledge.show.delete.title") }}" data-confirm-button="{{ t("knowledge.show.delete.button") }}">
+                {{ csrf_field() }}
+                <input type="hidden" name="_method" value="DELETE">
+                <button type="submit" class="flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm text-red-600 hover:bg-red-50">
+                    {{ icon("trash", class="size-4 shrink-0") }} {{ t("knowledge.show.delete.submit") }}
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <div class="overflow-y-auto">
+        <div class="mx-auto max-w-2xl space-y-10 px-8 py-12">
+            {% if source.status == "failed" %}
+                <div class="flex gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-800">
+                    {{ icon("triangle-alert", class="mt-0.5 size-4 shrink-0") }}
+                    <div>
+                        <p class="font-medium">{{ t("knowledge.show.failed") }}</p>
+                        <p class="mt-0.5 text-sm">{{ source.error }}</p>
+                    </div>
+                </div>
+            {% endif %}
+
+            <dl class="divide-y divide-black/[0.06] rounded-xl border border-black/[0.08]">
+                <div class="flex justify-between gap-6 px-4 py-3">
+                    <dt class="text-[#706f6c]">{{ t("knowledge.show.type") }}</dt>
+                    <dd>{{ t("knowledge.kind." ~ source.kind) }}</dd>
+                </div>
+                {% if source.url %}
+                    <div class="flex justify-between gap-6 px-4 py-3">
+                        <dt class="text-[#706f6c]">{{ t("knowledge.fields.url") }}</dt>
+                        <dd class="min-w-0"><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 truncate hover:underline">{{ source.url }} {{ icon("external-link", class="size-3.5 shrink-0") }}</a></dd>
+                    </div>
+                {% elif source.file_name %}
+                    <div class="flex justify-between gap-6 px-4 py-3">
+                        <dt class="text-[#706f6c]">{{ t("knowledge.fields.file") }}</dt>
+                        <dd class="truncate">{{ source.file_name }}</dd>
+                    </div>
+                {% endif %}
+                <div class="flex justify-between gap-6 px-4 py-3">
+                    <dt class="text-[#706f6c]">{{ t("knowledge.show.passages") }}</dt>
+                    <dd class="tabular-nums">{{ source.chunks_count }}</dd>
+                </div>
+            </dl>
+
+            <section>
+                <h2 class="font-medium">{{ t("knowledge.show.passages") }}</h2>
+                <p class="mt-1 text-[#706f6c]">{{ t("knowledge.show.passages_intro") }}</p>
+
+                {% if chunks %}
+                    <ol class="mt-4 space-y-3">
+                        {% for chunk in chunks %}
+                            <li class="rounded-xl bg-[#f4f4f3] px-4 py-3">
+                                <p class="text-xs text-[#706f6c] tabular-nums">{{ chunk.position + 1 }}</p>
+                                <p class="mt-1 text-sm whitespace-pre-line">{{ chunk.content }}</p>
+                            </li>
+                        {% endfor %}
+                    </ol>
+                {% elif source.status in ["pending", "indexing"] %}
+                    <p class="mt-4 flex items-center gap-2 text-sm text-[#706f6c]">{{ icon("loader", class="size-4 animate-spin shrink-0") }} {{ t("knowledge.show.indexing") }}</p>
+                {% else %}
+                    <p class="mt-4 text-sm text-[#706f6c]">{{ t("knowledge.show.no_passages") }}</p>
+                {% endif %}
+            </section>
+        </div>
+    </div>
+{% endblock %}

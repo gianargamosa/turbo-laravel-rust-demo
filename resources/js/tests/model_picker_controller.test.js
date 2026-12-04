@@ -1,0 +1,101 @@
+import { Application } from '@hotwired/stimulus';
+import { afterEach, beforeEach, describe, expect, it } from 'vite-plus/test';
+
+import DropdownController from '../controllers/dropdown_controller';
+import ModelPickerController from '../controllers/model_picker_controller';
+
+let application;
+
+function option(provider, label, { checked = false, disabled = false } = {}) {
+    return `<button type="button" role="menuitemradio" aria-checked="${checked}" ${disabled ? 'disabled' : ''}
+        data-model-picker-target="option" data-model-picker-provider-param="${provider}" data-model-picker-label-param="${label}"
+        data-action="model-picker#choose dropdown#close">${label}</button>`;
+}
+
+async function render() {
+    document.body.innerHTML = `
+        <form data-controller="dropdown model-picker">
+            <input type="hidden" name="provider" value="openai" data-model-picker-target="input">
+            <button type="button" aria-expanded="false" data-dropdown-target="button" data-action="dropdown#toggle model-picker#focusChosen">
+                <span data-model-picker-target="label">OpenAI</span>
+            </button>
+            <div hidden role="menu" data-dropdown-target="menu" data-action="keydown->model-picker#navigate">
+                ${option('anthropic', 'Anthropic')}
+                ${option('openai', 'OpenAI', { checked: true })}
+                ${option('gemini', 'Gemini', { disabled: true })}
+                ${option('deepseek', 'DeepSeek')}
+            </div>
+        </form>
+    `;
+
+    await new Promise((resolve) => setTimeout(resolve));
+
+    return {
+        input: document.querySelector('input'),
+        button: document.querySelector('[data-dropdown-target="button"]'),
+        label: document.querySelector('[data-model-picker-target="label"]'),
+        menu: document.querySelector('[role="menu"]'),
+        options: Object.fromEntries(
+            Array.from(document.querySelectorAll('[role="menuitemradio"]'), (item) => [
+                item.dataset.modelPickerProviderParam,
+                item,
+            ]),
+        ),
+    };
+}
+
+function press(element, key) {
+    element.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+}
+
+beforeEach(() => {
+    application = Application.start();
+    application.register('dropdown', DropdownController);
+    application.register('model-picker', ModelPickerController);
+});
+
+afterEach(() => {
+    application.stop();
+    document.body.innerHTML = '';
+});
+
+describe('model picker', () => {
+    it('opens on the chosen model', async () => {
+        const { button, menu, options } = await render();
+
+        button.click();
+
+        expect(menu.hidden).toBe(false);
+        expect(document.activeElement).toBe(options.openai);
+    });
+
+    it('sends the next message with the model picked, and closes', async () => {
+        const { input, button, label, menu, options } = await render();
+
+        button.click();
+        options.deepseek.click();
+
+        expect(input.value).toBe('deepseek');
+        expect(label.textContent).toBe('DeepSeek');
+        expect(options.deepseek.getAttribute('aria-checked')).toBe('true');
+        expect(options.openai.getAttribute('aria-checked')).toBe('false');
+        expect(menu.hidden).toBe(true);
+    });
+
+    it('moves between the models with a key, skipping those without one', async () => {
+        const { button, menu, options } = await render();
+
+        button.click();
+        press(menu, 'ArrowDown');
+        expect(document.activeElement).toBe(options.deepseek);
+
+        press(menu, 'ArrowDown');
+        expect(document.activeElement).toBe(options.anthropic);
+
+        press(menu, 'ArrowUp');
+        expect(document.activeElement).toBe(options.deepseek);
+
+        press(menu, 'Home');
+        expect(document.activeElement).toBe(options.anthropic);
+    });
+});

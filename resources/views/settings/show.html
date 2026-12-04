@@ -1,0 +1,24 @@
+{% extends "layouts.shell" %}
+
+{% block title %}{{ t("settings.title") }} - {{ app_name }}{% endblock %}
+
+{% block main %}
+    <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-black/[0.06] px-6">
+        {% include "layouts._header" %}
+        {{ icon("settings", class="size-[18px] shrink-0") }}
+        <h1 class="font-medium">{{ t("settings.title") }}</h1>
+    </header>
+
+    <div class="overflow-y-auto">
+        <div class="mx-auto max-w-2xl space-y-10 px-8 py-12">
+            <section>
+                <h2 class="font-medium">{{ t("settings.profile.title") }}</h2>
+                <p class="mt-1 text-[#706f6c]">{{ t("settings.profile.description") }}</p>
+                <dl class="mt-4 divide-y divide-black/[0.06] rounded-xl border border-black/[0.08]">
+                    <div class="flex justify-between gap-6 px-4 py-3"><dt class="text-[#706f6c]">{{ t("settings.profile.name") }}</dt><dd>{{ user.name }}</dd></div>
+                    <div class="flex justify-between gap-6 px-4 py-3"><dt class="text-[#706f6c]">{{ t("settings.profile.email") }}</dt><dd class="truncate">{{ user.email }}</dd></div>
+                </dl>
+            </section>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,45 @@
+_version: 1
+posts:
+    flash:
+        created: 'Post created.'
+        updated: 'Post updated.'
+        deleted: 'Post deleted.'
+    index:
+        title: 'Posts'
+        new_post: 'New post'
+        empty: 'No posts yet.'
+    create:
+        title: 'New post'
+    edit:
+        page_title: 'Edit %{title}'
+        heading: 'Edit post'
+    show:
+        back: 'All posts'
+        delete: 'Delete post'
+        delete_confirm:
+            title: 'Delete post?'
+            message: "The post and its comments will be deleted. This can't be undone."
+        comments: 'Comments'
+    post:
+        edit: 'Edit'
+    form:
+        title_label: 'Title'
+        body_label: 'Body'
+        save: 'Save'
+        cancel: 'Cancel'
+    comments:
+        flash:
+            added: 'Comment added.'
+            deleted: 'Comment deleted.'
+        comment:
+            delete: 'Delete'
+            delete_confirm:
+                title: 'Delete comment?'
+                message: "This comment will be deleted. This can't be undone."
+        form:
+            body_label: 'Comment'
+            placeholder: 'Write a comment...'
+            submit: 'Comment'
+            shortcut_ctrl: 'Ctrl'
+            shortcut_enter: 'Enter'
+            shortcut_hint: 'to post'

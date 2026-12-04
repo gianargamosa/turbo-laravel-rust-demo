@@ -1,0 +1,25 @@
+{% extends "auth.layout" %}
+
+{% block title %}{{ t("auth.login.title") }} - {{ app_name }}{% endblock %}
+{% block heading %}{{ t("auth.login.heading") }}{% endblock %}
+{% block description %}{{ t("auth.login.description") }}{% endblock %}
+
+{% block form %}
+    <form action="{{ route("sessions::store") }}" method="POST" class="flex flex-col gap-6">
+        {{ csrf_field() }}
+        {% with name = "email", label = t("auth.fields.email.label"), type = "email", placeholder = "email@example.com", autocomplete = "email", autofocus = true %}{% include "auth._field" %}{% endwith %}
+        {% with name = "password", label = t("auth.fields.password.label"), type = "password", placeholder = t("auth.fields.password.placeholder"), autocomplete = "current-password" %}{% include "auth._field" %}{% endwith %}
+
+        <label class="flex items-center gap-2 text-sm font-medium text-zinc-800">
+            <input type="checkbox" name="remember" value="true" class="size-[1.125rem] rounded-[.3rem] border-zinc-300 accent-zinc-800 shadow-xs">
+            {{ t("auth.login.remember") }}
+        </label>
+
+        {% with label = t("auth.login.submit") %}{% include "auth._button" %}{% endwith %}
+    </form>
+{% endblock %}
+
+{% block switch %}
+    <span>{{ t("auth.login.no_account") }}</span>
+    <a href="{{ route("registrations::create") }}" class="font-medium text-zinc-800 underline decoration-zinc-800/20 underline-offset-[6px] hover:decoration-current">{{ t("auth.login.sign_up") }}</a>
+{% endblock %}

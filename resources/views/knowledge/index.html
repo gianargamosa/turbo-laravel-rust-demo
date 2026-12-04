@@ -1,0 +1,88 @@
+{% extends "layouts.shell" %}
+{% import "turbo::macros" as turbo %}
+
+{% block title %}{{ t("knowledge.index.title") }} - {{ app_name }}{% endblock %}
+
+{% block head %}
+    {{ super() }}
+    {{ turbo.refreshes_with(method="morph", scroll="preserve") }}
+{% endblock %}
+
+{% block main %}
+    {{ turbo.stream_from("knowledge") }}
+
+    <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-black/[0.06] px-6">
+        {% include "layouts._header" %}
+        {{ icon("library", class="size-[18px] shrink-0") }}
+        <h1 class="font-medium">{{ t("knowledge.index.title") }}</h1>
+        <a href="{{ route("knowledge::create") }}" class="ml-auto flex h-8 items-center gap-1.5 rounded-lg bg-[#1b1b18] px-3 text-sm font-medium text-white hover:bg-black">
+            {{ icon("plus", class="size-4 shrink-0") }} {{ t("knowledge.index.add") }}
+        </a>
+    </header>
+
+    <div class="overflow-y-auto">
+        <div class="mx-auto max-w-2xl space-y-10 px-8 py-12">
+            <section>
+                <h2 class="font-medium">{{ t("knowledge.index.sources") }}</h2>
+                <p class="mt-1 text-[#706f6c]">{{ t("knowledge.index.intro") }}</p>
+
+                {% if sources %}
+                    <ul id="knowledge" class="mt-4 divide-y divide-black/[0.06] rounded-xl border border-black/[0.08]">
+                        {% for source in sources %}
+                            <li id="{{ dom_id("knowledge_source", source) }}">
+                                <a href="{{ route("knowledge::show", source) }}" class="flex items-center gap-3 px-4 py-3 hover:bg-black/[0.02]">
+                                    {% with icon_class = "size-[18px] text-[#706f6c] shrink-0" %}{% include "knowledge._kind" %}{% endwith %}
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block truncate font-medium">{{ source.title }}</span>
+                                        <span class="block truncate text-sm text-[#706f6c]">
+                                            {%- if source.status == "failed" -%}{{ source.error }}
+                                            {%- elif source.status == "ready" -%}{{ t("knowledge.passages." ~ ("one" if source.chunks_count == 1 else "other"), count=source.chunks_count) }}{{ " · " ~ source.url if source.url else "" }}
+                                            {%- else -%}{{ source.url or source.file_name or t("knowledge.index.written_here") }}{%- endif -%}
+                                        </span>
+                                    </span>
+                                    {% include "knowledge._status" %}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="mt-4 rounded-xl border border-dashed border-black/15 px-6 py-10 text-center">
+                        {{ icon("library", class="mx-auto size-6 text-[#706f6c]") }}
+                        <p class="mt-3 font-medium">{{ t("knowledge.index.empty.title") }}</p>
+                        <p class="mt-1 text-sm text-[#706f6c]">{{ t("knowledge.index.empty.body") }}</p>
+                        <a href="{{ route("knowledge::create") }}" class="mt-4 inline-flex h-9 items-center rounded-lg bg-[#1b1b18] px-4 text-sm font-medium text-white hover:bg-black">{{ t("knowledge.index.empty.add") }}</a>
+                    </div>
+                {% endif %}
+            </section>
+
+            <section>
+                <h2 class="font-medium">{{ t("knowledge.index.search.title") }}</h2>
+                <p class="mt-1 text-[#706f6c]">{{ t("knowledge.index.search.intro") }}</p>
+
+                <form action="{{ route("knowledge::index") }}" method="GET" class="mt-4 flex gap-2" data-turbo-action="replace">
+                    <label for="q" class="sr-only">{{ t("knowledge.index.search.label") }}</label>
+                    <input id="q" name="q" value="{{ q }}" placeholder="{{ t("knowledge.index.search.placeholder") }}"
+                           class="h-9 min-w-0 flex-1 rounded-lg border border-black/[0.12] px-3 focus:border-[#1b1b18] focus:outline-none">
+                    <button type="submit" class="flex h-9 items-center gap-1.5 rounded-lg border border-black/[0.12] px-3 text-sm font-medium hover:bg-black/[0.04]">
+                        {{ icon("search", class="size-4 shrink-0") }} {{ t("knowledge.index.search.submit") }}
+                    </button>
+                </form>
+
+                {% if q %}
+                    {% if passages %}
+                        <ol class="mt-4 space-y-3">
+                            {% for passage in passages %}
+                                <li class="rounded-xl bg-[#f4f4f3] px-4 py-3">
+                                    <a href="{{ route("knowledge::show", passage.source_id) }}" class="text-sm font-medium hover:underline">{{ loop.index }}. {{ passage.title }}</a>
+                                    <p class="mt-1 line-clamp-4 text-sm whitespace-pre-line text-[#3f3f3c]">{{ passage.content }}</p>
+                                </li>
+                            {% endfor %}
+                        </ol>
+                    {% else %}
+                        <p class="mt-4 text-sm text-[#706f6c]">{{ t("knowledge.index.search.no_results", q=q) }}</p>
+                    {% endif %}
+                {% endif %}
+            </section>
+        </div>
+    </div>
+{% endblock %}

@@ -13,11 +13,17 @@ name = "app"
 laravel-rust = { version = "0.1", features = ["database-postgres", "redis", "sqs", "reverb"] }
 mimalloc = "0.1"
 serde = { version = "1", features = ["derive"] }
-turbo-laravel-rust = "0.1.2"
+turbo-laravel-rust = "0.1.3"
+laravel-ai-sdk = "0.1"
+schemars = "1"
 serde_json = "1"
 thiserror = "2"
-tokio = { version = "1", features = ["fs", "io-util", "macros"] }
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net"] }
 tracing = "0.1"
+markdown = "1.0.0"
+pdf-extract = "0.12.1"
+html2text = "0.17.4"
+rust-i18n = "4.2.4"
 
 # Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
 [profile.dev]

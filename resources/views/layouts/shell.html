@@ -1,0 +1,96 @@
+{% extends "layouts.app" %}
+{% import "turbo::macros" as turbo %}
+
+{% block title %}{{ chat.title if chat and chat.title else t("layout.chat_title") }} - {{ app_name }}{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter:400,500,600">
+{% endblock %}
+
+{% block content %}
+    {{ turbo.stream_from("users." ~ user.id ~ ".chats") }}
+    <div class="flex h-dvh bg-[#f4f4f3] font-inter text-[15px] text-[#1b1b18]" data-controller="sidebar">
+        <aside class="hidden w-[17rem] shrink-0 flex-col p-3 md:flex" data-sidebar-target="panel">
+            <div class="flex items-center justify-between">
+                <div class="relative" data-controller="dropdown">
+                    <button type="button" class="flex items-center gap-2 rounded-lg px-2 py-1.5 font-medium hover:bg-black/[0.04]"
+                            aria-haspopup="menu" aria-expanded="false" data-dropdown-target="button" data-action="dropdown#toggle">
+                        <span class="grid size-5 place-items-center rounded-[5px] bg-[#6d5bd0] text-[11px] font-semibold text-white">{{ app_name[:1] }}</span>
+                        {{ app_name }}
+                        {{ icon("chevron-down", class="size-3.5 text-[#706f6c] shrink-0") }}
+                    </button>
+                    <div hidden role="menu" class="absolute top-full left-0 z-20 mt-1 w-52 rounded-xl border border-black/[0.06] bg-white p-1 shadow-lg" data-dropdown-target="menu">
+                        <a role="menuitem" href="/" class="flex items-center gap-3 rounded-lg px-2.5 py-2 hover:bg-black/[0.04]">{{ icon("house", class="size-4 text-[#706f6c] shrink-0") }} {{ t("layout.menu.home") }}</a>
+                        <a role="menuitem" href="{{ route("posts::index") }}" class="flex items-center gap-3 rounded-lg px-2.5 py-2 hover:bg-black/[0.04]">{{ icon("file-text", class="size-4 text-[#706f6c] shrink-0") }} {{ t("layout.menu.posts") }}</a>
+                    </div>
+                </div>
+                <button type="button" class="grid size-8 place-items-center rounded-lg text-[#3f3f3c] hover:bg-black/[0.04]"
+                        aria-label="{{ t("layout.sidebar.hide") }}" title="{{ t("layout.sidebar.hide") }}" data-action="sidebar#collapse">
+                    {{ icon("panel-left", class="size-[18px] shrink-0") }}
+                </button>
+            </div>
+
+            <nav class="mt-5">
+                <a href="{{ route("posts::index") }}" class="flex items-center gap-3 rounded-lg px-2.5 py-2 hover:bg-black/[0.04]">
+                    {{ icon("file-text", class="size-[18px] text-[#3f3f3c] shrink-0") }} {{ t("layout.sidebar.posts") }}
+                    <span class="ml-auto rounded-md bg-black/[0.05] px-1.5 py-0.5 text-xs text-[#706f6c] tabular-nums">{{ posts_count }}</span>
+                </a>
+                {%- set page = section if section is defined else "" %}
+                <a href="{{ route("knowledge::index") }}" class="flex items-center gap-3 rounded-lg px-2.5 py-2 {{ "bg-black/[0.05]" if page == "knowledge" else "hover:bg-black/[0.04]" }}"
+                   {% if page == "knowledge" %}aria-current="page"{% endif %}>
+                    {{ icon("library", class="size-[18px] text-[#3f3f3c] shrink-0") }} {{ t("layout.sidebar.knowledge") }}
+                    <span class="ml-auto rounded-md bg-black/[0.05] px-1.5 py-0.5 text-xs text-[#706f6c] tabular-nums">{{ knowledge_count }}</span>
+                </a>
+            </nav>
+
+            <p class="mt-7 px-2.5 text-[13px] text-[#706f6c]">{{ t("layout.sidebar.chats") }}</p>
+            <nav class="mt-1.5 min-h-0 space-y-0.5 overflow-y-auto">
+                <div id="sidebar_chats" class="space-y-0.5">
+                    {% for item in chats %}
+                        {% include "chats._sidebar_chat" %}
+                    {% endfor %}
+                </div>
+                <form action="{{ route("chats::store") }}" method="POST">
+                    {{ csrf_field() }}
+                    <button type="submit" class="flex w-full items-center gap-3 rounded-lg px-2.5 py-2 hover:bg-black/[0.04]">
+                        {{ icon("plus", class="size-[18px] text-[#3f3f3c] shrink-0") }} {{ t("layout.sidebar.new_chat") }}
+                    </button>
+                </form>
+            </nav>
+
+            <nav class="mt-auto space-y-0.5 pt-4">
+                {%- set page = section if section is defined else "" %}
+                <a href="{{ route("help::show") }}" class="flex items-center gap-3 rounded-lg px-2.5 py-2 {{ "bg-black/[0.05]" if page == "help" else "hover:bg-black/[0.04]" }}"
+                   {% if page == "help" %}aria-current="page"{% endif %}>
+                    {{ icon("circle-help", class="size-[18px] text-[#3f3f3c] shrink-0") }} {{ t("layout.sidebar.help") }}
+                </a>
+                <a href="{{ route("settings::show") }}" class="flex items-center gap-3 rounded-lg px-2.5 py-2 {{ "bg-black/[0.05]" if page == "settings" else "hover:bg-black/[0.04]" }}"
+                   {% if page == "settings" %}aria-current="page"{% endif %}>
+                    {{ icon("settings", class="size-[18px] text-[#3f3f3c] shrink-0") }} {{ t("layout.sidebar.settings") }}
+                </a>
+            </nav>
+
+            <div class="relative mt-4" data-controller="dropdown">
+                <button type="button" class="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 hover:bg-black/[0.04]"
+                        aria-haspopup="menu" aria-expanded="false" data-dropdown-target="button" data-action="dropdown#toggle">
+                    <span class="grid size-6 shrink-0 place-items-center rounded-full bg-[#6d5bd0]/15 text-xs font-medium text-[#6d5bd0]">{{ user.name[:1] | upper }}</span>
+                    <span class="truncate">{{ user.name }}</span>
+                    {{ icon("chevron-down", class="size-3.5 text-[#706f6c] shrink-0") }}
+                </button>
+                <div hidden role="menu" class="absolute bottom-full left-0 z-20 mb-1 w-60 rounded-xl border border-black/[0.06] bg-white p-1 shadow-lg" data-dropdown-target="menu">
+                    <p class="truncate px-2.5 pt-2 pb-1 text-sm text-[#706f6c]">{{ user.email }}</p>
+                    <a role="menuitem" href="{{ route("settings::show") }}" class="flex items-center gap-3 rounded-lg px-2.5 py-2 hover:bg-black/[0.04]">{{ icon("settings", class="size-4 text-[#706f6c] shrink-0") }} {{ t("layout.menu.settings") }}</a>
+                    <form action="{{ route("sessions::destroy") }}" method="POST">
+                        {{ csrf_field() }}
+                        <button type="submit" role="menuitem" class="flex w-full items-center gap-3 rounded-lg px-2.5 py-2 hover:bg-black/[0.04]">{{ icon("log-out", class="size-4 text-[#706f6c] shrink-0") }} {{ t("layout.menu.sign_out") }}</button>
+                    </form>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex min-w-0 flex-1 flex-col bg-white md:my-2 md:mr-2 md:rounded-xl md:border md:border-black/[0.06] md:shadow-[0_1px_3px_rgb(0_0_0_/_0.04)]"
+              data-sidebar-target="main">
+            {% block main %}{% endblock %}
+        </main>
+    </div>
+{% endblock %}

@@ -1,0 +1,27 @@
+$ laravel ai:chat --provider deepseek
+● Ask about the posts. Send an empty message to quit.
+› You
+  How much is shipping on a $40 order, and do you ship to Mexico?
+I'll look up our shipping info for you.
+
+◇ search_knowledge({"query":"shipping cost for order"})
+◇ search_knowledge({"query":"international shipping countries Mexico"})
+Hi! On a $40 order, standard shipping is a flat **$4.99** (free only on orders over $50). Express shipping is $14.99 if you need it in 1–2 b
+usiness days.
+
+As for Mexico — sorry, we don't ship there. We currently only ship to the United States, Canada, and the United Kingdom.
+
+Sources: shipping-policy.pdf
+● deepseek · deepseek-flash · 2891 in, 168 out tokens
+› You
+  And if I add one more $15 item?
+
+◇ search_knowledge({"query":"free shipping threshold order total over $50"})
+◇ search_knowledge({"query":"shipping cost flat rate $4.99 express $14.99"})
+Yes — $40 + $15 = $55, which is over $50, so standard shipping would be **free** for that order. 🎉
+
+(Express shipping would still be $14.99 if you want it in 1–2 business days.)
+
+Sources: shipping-policy.pdf
+● deepseek · deepseek-flash · 4537 in, 218 out tokens
+› You

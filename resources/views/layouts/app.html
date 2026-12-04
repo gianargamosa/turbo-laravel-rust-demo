@@ -1,6 +1,6 @@
 {%- set frame_request = turbo_frame is defined and turbo_frame -%}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ locale or "en" }}">
     <head>
         <meta charset="utf-8">
         {% if turbo_frame is defined %}
@@ -17,6 +17,12 @@
         {% block head %}{% endblock %}
     </head>
     <body class="antialiased">
+        <div id="flash" class="pointer-events-none fixed right-4 bottom-4 left-4 z-50 flex flex-col items-end gap-2 sm:left-auto" aria-live="polite">
+            {%- if not frame_request %}
+                {%- with notice = session("notice"), alert = session("alert") %}{% include "layouts._flash" %}{% endwith %}
+            {%- endif %}
+        </div>
         {% block content %}{% endblock %}
+        {% if not frame_request %}{% include "layouts._confirm" %}{% endif %}
     </body>
 </html>

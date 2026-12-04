@@ -1,0 +1,47 @@
+{% extends "layouts.shell" %}
+
+{% block title %}{{ t("knowledge.edit.title", title=source.title) }} - {{ app_name }}{% endblock %}
+
+
+{% block main %}
+    {% set field = "h-9 w-full rounded-lg border border-black/[0.12] px-3 focus:border-[#1b1b18] focus:outline-none" %}
+    <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-black/[0.06] px-6">
+        {% include "layouts._header" %}
+        <a href="{{ route("knowledge::show", source) }}" class="grid size-8 place-items-center rounded-lg text-[#3f3f3c] hover:bg-black/[0.04]" aria-label="{{ t("knowledge.edit.back") }}">
+            {{ icon("arrow-left", class="size-[18px] shrink-0") }}
+        </a>
+        <h1 class="truncate font-medium">{{ t("knowledge.edit.heading") }}</h1>
+    </header>
+
+    <div class="overflow-y-auto">
+        <form action="{{ route("knowledge::update", source) }}" method="POST" class="mx-auto max-w-2xl space-y-8 px-8 py-12">
+            {{ csrf_field() }}
+            <input type="hidden" name="_method" value="PUT">
+
+            <div>
+                <label for="title" class="block font-medium">{{ t("knowledge.fields.title") }}</label>
+                <input id="title" name="title" value="{{ old("title", source.title) }}" class="mt-2 {{ field }}">
+                {% if error("title") %}<p class="mt-1 text-sm text-red-600">{{ error("title")|t }}</p>{% endif %}
+            </div>
+
+            {% if source.kind == "text" %}
+                <div>
+                    <label for="body" class="block font-medium">{{ t("knowledge.fields.text") }}</label>
+                    <textarea id="body" name="body" rows="16" class="mt-2 w-full rounded-lg border border-black/[0.12] px-3 py-2 focus:border-[#1b1b18] focus:outline-none">{{ old("body", source.body) }}</textarea>
+                    {% if error("body") %}<p class="mt-1 text-sm text-red-600">{{ error("body")|t }}</p>{% endif %}
+                </div>
+            {% elif source.kind == "url" %}
+                <div>
+                    <label for="url" class="block font-medium">{{ t("knowledge.fields.url") }}</label>
+                    <input id="url" name="url" type="url" value="{{ old("url", source.url) }}" class="mt-2 {{ field }}">
+                    {% if error("url") %}<p class="mt-1 text-sm text-red-600">{{ error("url")|t }}</p>{% endif %}
+                </div>
+            {% endif %}
+
+            <div class="flex items-center gap-4">
+                <button type="submit" class="h-9 rounded-lg bg-[#1b1b18] px-4 text-sm font-medium text-white hover:bg-black">{{ t("knowledge.edit.submit") }}</button>
+                <a href="{{ route("knowledge::show", source) }}" class="text-sm text-[#706f6c] hover:text-[#1b1b18]">{{ t("knowledge.cancel") }}</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

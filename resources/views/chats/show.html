@@ -1,0 +1,40 @@
+{% extends "layouts.shell" %}
+
+{% block main %}
+    {%- set generating = messages | selectattr("status", "in", ["pending", "streaming"]) | list | length > 0 -%}
+    <div class="flex min-h-0 flex-1 flex-col" data-controller="chat">
+        <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-black/[0.06] px-6">
+            {% include "layouts._header" %}
+            {{ icon("message-circle", class="size-[18px] shrink-0") }}
+            <h1 id="chat_title" class="truncate font-medium">{{ chat.title or t("chats.show.untitled") }}</h1>
+            <span {{ "" if generating else "hidden" }} class="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-black/[0.04] px-2 py-0.5 text-[#706f6c]" data-chat-target="status">
+                {{ icon("loader", class="size-3.5 animate-spin shrink-0") }} {{ t("chats.show.generating") }}
+            </span>
+        </header>
+
+        <div class="flex-1 overflow-y-auto" data-chat-target="messages">
+            <div id="messages" class="mx-auto max-w-3xl space-y-10 px-8 py-16">
+                <div class="hidden py-24 text-center only:block">
+                    <p class="text-[#706f6c]">{{ t("chats.show.empty") }}</p>
+                    {% if starters %}
+                        <ul class="mt-6 flex flex-wrap justify-center gap-2" aria-label="{{ t("chats.show.suggestions") }}">
+                            {% for starter in starters %}
+                                <li>
+                                    <button type="button" class="max-w-80 truncate rounded-full border border-black/[0.08] px-3.5 py-1.5 text-sm hover:bg-black/[0.04]"
+                                            title="{{ starter }}" data-action="chat#ask" data-chat-question-param="{{ starter }}">{{ starter }}</button>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+                {% for message in messages %}
+                    {% include "chats._message" %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="mx-auto w-full max-w-3xl px-8 pb-6">
+            {% include "chats._form" %}
+        </div>
+    </div>
+{% endblock %}

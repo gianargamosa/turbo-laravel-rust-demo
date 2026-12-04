@@ -1,0 +1,8 @@
+_version: 1
+settings:
+    title: 'Settings'
+    profile:
+        title: 'Profile'
+        description: "The account you're signed in with."
+        name: 'Name'
+        email: 'Email'

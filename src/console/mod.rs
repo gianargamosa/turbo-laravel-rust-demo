@@ -1,3 +1,4 @@
+mod chat;
 mod inspire;
 mod stimulus;
 

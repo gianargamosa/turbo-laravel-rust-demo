@@ -1,0 +1,33 @@
+_version: 1
+auth:
+    flash:
+        welcome: 'Welcome, %{name}! Your account is ready.'
+        welcome_back: 'Welcome back, %{name}.'
+        signed_out: "You've signed out."
+    fields:
+        name:
+            label: 'Name'
+            placeholder: 'Full name'
+        email:
+            label: 'Email address'
+        password:
+            label: 'Password'
+            placeholder: 'Password'
+        password_confirmation:
+            label: 'Confirm password'
+            placeholder: 'Confirm password'
+    login:
+        title: 'Log in'
+        heading: 'Log in to your account'
+        description: 'Enter your email and password below to log in'
+        remember: 'Remember me'
+        submit: 'Log in'
+        no_account: "Don't have an account?"
+        sign_up: 'Sign up'
+    register:
+        title: 'Register'
+        heading: 'Create an account'
+        description: 'Enter your details below to create your account'
+        submit: 'Create account'
+        have_account: 'Already have an account?'
+        log_in: 'Log in'

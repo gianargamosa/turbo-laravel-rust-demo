@@ -1,0 +1,79 @@
+_version: 1
+knowledge:
+    flash:
+        added: "Source added. It's being indexed."
+        saved: "Source saved. It's being indexed again."
+        deleted: 'Source deleted. The assistant no longer answers from it.'
+        reindexing: 'Indexing again.'
+    errors:
+        body_required: 'Write the article or answer.'
+        url_required: "Enter the page's URL."
+        file_type: 'Upload a %{types} file.'
+    back: 'Back to Knowledge'
+    cancel: 'Cancel'
+    kind:
+        text: 'Article or FAQ'
+        file: 'File'
+        url: 'Web page'
+    status:
+        pending: 'Queued'
+        indexing: 'Indexing'
+        ready: 'Ready'
+        failed: 'Failed'
+    passages:
+        one: '%{count} passage'
+        other: '%{count} passages'
+    fields:
+        title: 'Title'
+        text: 'Text'
+        file: 'File'
+        url: 'URL'
+    index:
+        title: 'Knowledge'
+        add: 'Add source'
+        sources: 'Sources'
+        intro: 'The support assistant answers customers from these articles, files, and pages, and names the ones it used.'
+        written_here: 'Written here'
+        empty:
+            title: 'No sources yet'
+            body: 'Add your help articles, FAQs, policies, or product pages, and the assistant will answer from them.'
+            add: 'Add a source'
+        search:
+            title: 'Try a search'
+            intro: "See which passages the assistant finds for a customer's question."
+            label: 'Question'
+            placeholder: 'How long do refunds take?'
+            submit: 'Search'
+            no_results: 'Nothing in the knowledge base matches “%{q}”.'
+    create:
+        title: 'Add a source'
+        kind: 'What is it?'
+        kind_hint:
+            text: 'Write or paste it'
+            file: 'PDF, text, Markdown, CSV, HTML'
+            url: 'Fetched from its URL'
+        title_hint: 'The assistant names it when it answers from it. Files and pages may leave it blank.'
+        text_hint: 'An article, a policy, or questions and their answers. Markdown is fine.'
+        file_hint: 'A PDF with text in it (not scanned images), or a text, Markdown, CSV, or HTML file, up to 20 MB.'
+        url_hint: 'A public page. Index it again from its page when it changes.'
+        url_placeholder: 'https://example.com/help/refunds'
+        submit: 'Add source'
+    edit:
+        title: 'Edit %{title}'
+        back: 'Back to the source'
+        heading: 'Edit source'
+        submit: 'Save and index'
+    show:
+        edit: 'Edit'
+        reindex: 'Index again'
+        delete:
+            submit: 'Delete'
+            title: 'Delete source?'
+            button: 'Delete source'
+            confirm: "“%{title}” will be deleted, and the assistant will stop answering from it. This can't be undone."
+        failed: "It couldn't be indexed"
+        type: 'Type'
+        passages: 'Passages'
+        passages_intro: 'The pieces the assistant searches. Each is matched by its words and by its meaning.'
+        indexing: 'Reading it and splitting it into passages…'
+        no_passages: 'There are no passages.'

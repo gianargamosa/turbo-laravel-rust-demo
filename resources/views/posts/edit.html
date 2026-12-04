@@ -1,11 +1,11 @@
 {% extends "layouts.app" %}
 {% import "turbo::macros" as turbo %}
 
-{% block title %}Edit {{ post.title }} - {{ app_name }}{% endblock %}
+{% block title %}{{ t("posts.edit.page_title", title=post.title) }} - {{ app_name }}{% endblock %}
 
 {% block content %}
     <main class="mx-auto max-w-2xl px-6 py-12 text-[#1b1b18]">
-        <h1 class="mb-6 text-2xl font-semibold">Edit post</h1>
+        <h1 class="mb-6 text-2xl font-semibold">{{ t("posts.edit.heading") }}</h1>
 
         {% call turbo.frame(dom_id("post", post)) %}
             {% with action = route("posts::update", post), method = "PATCH", cancel = route("posts::show", post) %}

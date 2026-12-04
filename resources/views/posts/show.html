@@ -8,7 +8,7 @@
     {{ turbo.stream_from("posts." ~ post.id, type="public") }}
 
     <main class="mx-auto max-w-2xl px-6 py-12 text-[#1b1b18]">
-        <a href="{{ route("posts::index") }}" class="text-sm underline underline-offset-4">&larr; All posts</a>
+        <a href="{{ route("posts::index") }}" class="text-sm underline underline-offset-4">&larr; {{ t("posts.show.back") }}</a>
 
         <div class="mt-6">
             {% include "posts._post" %}
@@ -17,16 +17,18 @@
         <form
             action="{{ route("posts::destroy", post) }}"
             method="POST"
-            data-turbo-confirm="Delete this post?"
+            data-turbo-confirm="{{ t("posts.show.delete_confirm.message") }}"
+            data-confirm-title="{{ t("posts.show.delete_confirm.title") }}"
+            data-confirm-button="{{ t("posts.show.delete") }}"
             class="mt-3"
         >
             {{ csrf_field() }}
             <input type="hidden" name="_method" value="DELETE">
-            <button type="submit" class="text-sm font-medium text-red-600 hover:underline">Delete post</button>
+            <button type="submit" class="text-sm font-medium text-red-600 hover:underline">{{ t("posts.show.delete") }}</button>
         </form>
 
         <section class="mt-10">
-            <h2 class="mb-4 text-lg font-semibold">Comments</h2>
+            <h2 class="mb-4 text-lg font-semibold">{{ t("posts.show.comments") }}</h2>
 
             <div id="comments" class="space-y-3">
                 {% for comment in comments %}

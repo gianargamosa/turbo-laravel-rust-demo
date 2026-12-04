@@ -1,7 +1,9 @@
 use laravel::auth::{Authenticatable, RememberToken};
 use laravel::hash::PasswordHash;
-use laravel::model::{Faker, IntoCreate, create, factory, model};
+use laravel::model::{Faker, HasMany, IntoCreate, create, factory, model};
 use laravel::time::Timestamp;
+
+use crate::models::Chat;
 
 #[model]
 #[derive(Authenticatable)]
@@ -14,8 +16,14 @@ pub struct User {
     pub password: PasswordHash,
     #[serde(skip)]
     pub remember_token: Option<RememberToken>,
+    /// The AI provider the user chose to answer their chats, such as `openai`. `None` uses the app's default.
+    /// The provider last chosen in a chat, which new chats start with.
+    pub ai_provider: Option<String>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
+
+    #[has_many]
+    pub chats: HasMany<Chat>,
 }
 
 #[factory(User)]

@@ -1,0 +1,52 @@
+_version: 1
+layout:
+    chat_title: 'Chat'
+    confirm:
+        title: 'Are you sure?'
+        cancel: 'Cancel'
+        button: 'Confirm'
+    flash:
+        dismiss: 'Dismiss'
+    menu:
+        home: 'Home'
+        posts: 'Posts'
+        settings: 'Settings'
+        sign_out: 'Sign out'
+    sidebar:
+        show: 'Show the sidebar'
+        hide: 'Hide the sidebar'
+        posts: 'Posts'
+        knowledge: 'Knowledge'
+        chats: 'Chats'
+        untitled_chat: 'New chat'
+        new_chat: 'New Chat'
+        help: 'Help & Support'
+        settings: 'Settings'
+        delete_chat:
+            title: 'Delete chat?'
+            button: 'Delete chat'
+            confirm: "This chat will be deleted. This can't be undone."
+            confirm_titled: "“%{title}” and its messages will be deleted. This can't be undone."
+            label: 'Delete %{title}'
+            this_chat: 'this chat'
+help:
+    title: 'Help & Support'
+    abilities:
+        title: 'What the assistant can do'
+        before: "It answers customers' questions from the "
+        link: 'knowledge base'
+        after: ": your articles, FAQs, files, and web pages. It searches them before answering, names the sources it used, and says so when they don't cover a question rather than guessing. It can also read the blog's posts, and it shows each lookup as a step while it writes."
+    examples:
+        title: 'Things to try'
+        none: 'Add posts or knowledge sources, and questions about them appear here.'
+    tips:
+        title: 'Tips'
+        keys:
+            enter: 'Enter'
+            shift: 'Shift'
+            send: ' sends a message, and '
+            new_line: ' starts a new line.'
+        memory: 'Each chat remembers its own conversation. Start a new one for a new topic.'
+        delete: 'Hover over a chat in the sidebar to delete it.'
+welcome:
+    documentation: 'Documentation'

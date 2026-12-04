@@ -1,3 +1,7 @@
+mod sidebar;
+
+pub use sidebar::share_sidebar;
+
 use laravel::http::{Next, middleware};
 use laravel::prelude::*;
 

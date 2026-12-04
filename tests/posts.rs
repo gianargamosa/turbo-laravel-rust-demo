@@ -151,3 +151,20 @@ async fn a_bad_socket_id_never_fails_a_saved_post(app: Application) {
 
     app.assert_database_count("posts", 1).await;
 }
+
+#[laravel::test]
+async fn an_invalid_edit_shows_the_form_again_with_what_was_typed(app: Application) -> laravel::Result<()> {
+    let post = Post::factory().create().await?;
+
+    app.put(format!("/posts/{}", post.id))
+        .turbo()
+        .form([("title", ""), ("body", "A new body")])
+        .await
+        .assert_status(422)
+        .assert_view_is("posts.edit")
+        .assert_see("The title field is required.")
+        .assert_see("A new body")
+        .assert_nothing_reported();
+
+    Ok(())
+}
