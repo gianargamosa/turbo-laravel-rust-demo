@@ -1,4 +1,4 @@
-//! Renders the app's `.html` views with [stencil](../packages/stencil). A package's views, named
+//! Renders the app's `.html` views with [stencil](../crates/stencil). A package's views, named
 //! `package::view`, are written in Jinja's syntax, so the app overrides each one it renders with
 //! a stencil view at `resources/views/vendor/<package>/`, as the framework's two auth emails are.
 //!

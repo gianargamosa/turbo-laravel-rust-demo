@@ -1,0 +1,27 @@
+[package]
+name = "stencil-comparison"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+stencil = { path = ".." }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[[bench]]
+name = "engines"
+harness = false
+
+[dev-dependencies]
+askama = "0.16.1"
+criterion = "0.8.2"
+handlebars = "6.4.4"
+minijinja = { version = "2", features = ["preserve_order"] }
+minijinja3 = { package = "minijinja", version = "3", features = ["serde", "speedups", "preserve_order"] }
+sailfish = "0.11.9"
+tera = "1"
+
+[[bench]]
+name = "app_views"
+harness = false

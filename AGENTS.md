@@ -16,14 +16,14 @@ This is a full-stack Laravel for Rust application with server-rendered stencil t
 - `database/migrations/` — SQL migrations.
 - `resources/views/` — stencil page templates (`layouts/app.html` is the shared layout; `errors/` holds error pages; `components/` holds `<x-name>` components; `vendor/<package>/` overrides a package's views).
 - `src/views.rs` — The stencil view engine and the helpers views can call (`route`, `csrf_field`, `method_field`, `old`, `error`, `session`, `vite`, `url`, `dom_id`, `t`, `icon`, `logo`, `markdown`).
-- `packages/stencil/` — The stencil template engine. Its `tests/` show every directive, pipe, and builtin.
+- `crates/stencil/` — The stencil template engine. Its README documents the syntax, and its `tests/` show every directive, pipe, and builtin.
 - Turbo elements are components: `<x-turbo.frame>`, `<x-turbo.stream-from>`, and `<x-turbo.refreshes-with>`.
 - `locales/` — Translations, one YAML file per area and locale (`chats.en.yml`), loaded by `rust-i18n` at compile time. `src/i18n.rs` picks each request's locale from `Accept-Language` and provides `t!`.
 - `resources/js/` — Plain JavaScript: `app.js` loads Turbo, Stimulus, and the Echo-backed `<turbo-echo-stream-source>` element; page behavior hooks into `turbo:load` rather than running once on script load.
 - `resources/js/controllers/` — Stimulus controllers, registered automatically (`hello_world_controller.js` → `data-controller="hello-world"`). Create one with `laravel stimulus:make <name>`. Prefer a Stimulus controller over ad-hoc scripts for page behavior.
 - `resources/js/tests/` — JavaScript tests (`npm test`, Vitest with happy-dom).
 - `tests/` — Feature and direct component tests (`#[laravel::test]`).
-- `packages/` — Gitignored local checkouts of `turbo-laravel-rust` and `laravel-ai-sdk`, and `stencil`, which `Cargo.toml` names by path until it has a home of its own. `Cargo.toml` and `package.json` name the released versions; locally, `.cargo/config.local.toml` (gitignored) patches both crates to these paths, and `npm link --no-save ./packages/turbo-laravel-rust` links the JS (any `npm install` undoes it, so link again after one). Patching rewrites the two crates' `Cargo.lock` entries as path dependencies; run `cargo update -p turbo-laravel-rust -p laravel-ai-sdk` without the patch before committing `Cargo.lock`.
+- `packages/` — Gitignored local checkouts of `turbo-laravel-rust` and `laravel-ai-sdk`. `Cargo.toml` and `package.json` name the released versions; locally, `.cargo/config.local.toml` (gitignored) patches both crates to these paths, and `npm link --no-save ./packages/turbo-laravel-rust` links the JS (any `npm install` undoes it, so link again after one). Patching rewrites the two crates' `Cargo.lock` entries as path dependencies; run `cargo update -p turbo-laravel-rust -p laravel-ai-sdk` without the patch before committing `Cargo.lock`.
 
 ## Commands
 
