@@ -63,6 +63,7 @@ async fn users_log_in_with_an_emailed_one_time_password(app: Application) -> lar
         .assert_view_is("auth.enter_one_time_password")
         .assert_see_html(r#"name="one_time_password""#)
         .assert_dont_see(&user.email)
+        .assert_dont_see_html(r#"name="remember""#)
         .assert_see("Resend code in 60s");
 
     app.post("/one-time-password/enter")

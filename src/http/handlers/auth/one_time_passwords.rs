@@ -24,8 +24,6 @@ pub struct OneTimePasswordRequest {
 pub struct OneTimePasswordLogin {
     #[validate(required, digits(6))]
     one_time_password: String,
-    #[serde(default)]
-    remember: bool,
 }
 
 pub async fn create() -> View {
@@ -62,7 +60,7 @@ pub async fn update(
             .into());
     };
 
-    auth.login(&user).remember(form.remember).await?;
+    auth.login(&user).await?;
 
     Ok(Redirect::intended(chats::index, ()).with(flash::NOTICE, t!("auth.flash.welcome_back", name = user.name)))
 }
