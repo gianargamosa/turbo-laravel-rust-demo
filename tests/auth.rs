@@ -115,7 +115,9 @@ async fn people_register_and_are_signed_in(app: Application) -> laravel::Result<
         .await?
         .expect("the user");
     assert_eq!(user.name, "Ada Lovelace");
-    response.assert_redirect_to("/chats").assert_authenticated_as(&user);
+    response
+        .assert_redirect_to("/verify-email")
+        .assert_authenticated_as(&user);
 
     Ok(())
 }

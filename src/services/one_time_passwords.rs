@@ -4,6 +4,7 @@
 use laravel::cache;
 use laravel::hash;
 use laravel::mail::{self, Mailable, Message};
+use laravel::model::update;
 use laravel::prelude::Session;
 use laravel::str;
 use laravel::time::{Span, Timestamp, ToSpan};
@@ -85,7 +86,8 @@ pub async fn resend(session: &Session) -> laravel::Result<()> {
 }
 
 /// The user the pending login is for, if `password` is its one-time password, using it up and
-/// ending the pending login. A wrong one counts as a guess.
+/// ending the pending login. A wrong one counts as a guess. Since the password reached the user's
+/// inbox, their email counts as verified.
 pub async fn redeem(session: &Session, password: &str) -> laravel::Result<Option<User>> {
     let Some(PendingLogin { email, .. }) = PendingLogin::current(session) else {
         return Ok(None);
@@ -110,7 +112,17 @@ pub async fn redeem(session: &Session, password: &str) -> laravel::Result<Option
     cache::forget(&guesses_key).await?;
     session.forget(SESSION_KEY);
 
-    User::query().filter(User::email.eq(&email)).first().await
+    let Some(mut user) = User::query().filter(User::email.eq(&email)).first().await? else {
+        return Ok(None);
+    };
+    if user.email_verified_at.is_none() {
+        update!(user {
+            email_verified_at: laravel::now()
+        })
+        .await?;
+    }
+
+    Ok(Some(user))
 }
 
 /// Email a new one-time password to the account with `email`, replacing any it was sent before,

@@ -1,9 +1,9 @@
-use laravel::auth::{Authenticate, RedirectIfAuthenticated};
-use laravel::http::middleware::LimitUploads;
+use laravel::auth::{Authenticate, RedirectIfAuthenticated, RequireVerifiedEmail};
+use laravel::http::middleware::{LimitUploads, Throttle};
 use laravel::prelude::*;
 use laravel::routing::resource;
 
-use crate::http::handlers::auth::{one_time_passwords, password_reset, registrations, sessions};
+use crate::http::handlers::auth::{email_verification, one_time_passwords, password_reset, registrations, sessions};
 use crate::http::handlers::channels::callback;
 use crate::http::handlers::settings::{password, profile};
 use crate::http::handlers::{attachments, channels, chats, help, knowledge, posts, settings, welcome};
@@ -33,35 +33,48 @@ pub fn routes(route: &mut Router) {
 
     route.middleware(Authenticate).group(|route| {
         route.post("/logout", sessions::destroy);
-        resource!(chats::replies::{show})
-            .single()
-            .name("chats.messages.reply")
-            .scope_bindings();
-        resource!(attachments::{show});
-        // Social login's default callback URL, which the Meta app is set up with...
-        route.prefix("/auth/facebook").group(|route| {
-            resource!(callback).single();
-        });
-
-        route.middleware(share_sidebar).group(|route| {
-            resource!(chats::{index, store, show, destroy});
-            route.middleware(LimitUploads::megabytes(30)).group(|route| {
-                resource!(chats::messages::{store}).scope_bindings();
-            });
-            route.middleware(LimitUploads::megabytes(25)).group(|route| {
-                // The parameter binds a `KnowledgeSource`, so it's named after it...
-                resource!(knowledge).parameters([("knowledge", "knowledge_source")]);
-                resource!(knowledge::reindexes::{store}).parameters([("knowledge", "knowledge_source")]);
-            });
-            resource!(channels::{index, create, destroy});
-            resource!(settings::{show}).single();
-            route.prefix("/settings").group(|route| {
-                resource!(password::{update}).single();
-                resource!(profile::{update}).single();
-            });
-            resource!(help::{show}).single();
-        });
+        route.get("/verify-email", email_verification::create);
+        route
+            .post("/verify-email", email_verification::store)
+            .middleware(Throttle::per_minute(6).bucket("verification-resend"));
+        route
+            .get("/verify-email/{id}/{hash}", email_verification::show)
+            .middleware(Throttle::per_minute(6).bucket("verification-verify"));
     });
+
+    route
+        .middleware(Authenticate)
+        .middleware(RequireVerifiedEmail)
+        .group(|route| {
+            resource!(chats::replies::{show})
+                .single()
+                .name("chats.messages.reply")
+                .scope_bindings();
+            resource!(attachments::{show});
+            // Social login's default callback URL, which the Meta app is set up with...
+            route.prefix("/auth/facebook").group(|route| {
+                resource!(callback).single();
+            });
+
+            route.middleware(share_sidebar).group(|route| {
+                resource!(chats::{index, store, show, destroy});
+                route.middleware(LimitUploads::megabytes(30)).group(|route| {
+                    resource!(chats::messages::{store}).scope_bindings();
+                });
+                route.middleware(LimitUploads::megabytes(25)).group(|route| {
+                    // The parameter binds a `KnowledgeSource`, so it's named after it...
+                    resource!(knowledge).parameters([("knowledge", "knowledge_source")]);
+                    resource!(knowledge::reindexes::{store}).parameters([("knowledge", "knowledge_source")]);
+                });
+                resource!(channels::{index, create, destroy});
+                resource!(settings::{show}).single();
+                route.prefix("/settings").group(|route| {
+                    resource!(password::{update}).single();
+                    resource!(profile::{update}).single();
+                });
+                resource!(help::{show}).single();
+            });
+        });
 
     route.fallback(async || laravel::abort(404));
 }

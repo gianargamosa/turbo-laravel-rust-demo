@@ -1,11 +1,11 @@
-use laravel::auth::Auth;
+use laravel::auth::{Auth, EmailVerification};
 use laravel::hash::Password;
 use laravel::model::create;
 use laravel::prelude::*;
 use laravel::view::View;
 
 use crate::http::flash;
-use crate::http::handlers::chats;
+use crate::http::handlers::auth::email_verification;
 use crate::i18n::t;
 use crate::models::User;
 
@@ -25,7 +25,12 @@ pub async fn create() -> View {
     view("auth.register", ())
 }
 
-pub async fn store(auth: Auth<User>, Valid(form): Valid<Registration>) -> laravel::Result<Redirect> {
+/// Creates the account, signs the user in, and sends a link to verify their email.
+pub async fn store(
+    auth: Auth<User>,
+    verification: EmailVerification<User>,
+    Valid(form): Valid<Registration>,
+) -> laravel::Result<Redirect> {
     let user = create!(User {
         name: &form.name,
         email: &form.email,
@@ -34,6 +39,7 @@ pub async fn store(auth: Auth<User>, Valid(form): Valid<Registration>) -> larave
     .await?;
 
     auth.login(&user).await?;
+    verification.send_link(&user).await?;
 
-    Ok(redirect!(chats::index).with(flash::NOTICE, t!("auth.flash.welcome", name = user.name)))
+    Ok(redirect!(email_verification::create).with(flash::NOTICE, t!("auth.flash.welcome", name = user.name)))
 }

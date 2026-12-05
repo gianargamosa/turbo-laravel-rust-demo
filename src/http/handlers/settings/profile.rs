@@ -1,4 +1,4 @@
-use laravel::auth::Auth;
+use laravel::auth::{Auth, EmailVerification};
 use laravel::hash::Password;
 use laravel::model::update;
 use laravel::prelude::*;
@@ -21,9 +21,10 @@ pub struct UpdateProfile {
 }
 
 /// Saves the name and email. A new email needs the current password, so someone at an unlocked
-/// laptop can't move the account to an address they control.
+/// laptop can't move the account to an address they control, and must be verified again.
 pub async fn update(
     auth: Auth<User>,
+    verification: EmailVerification<User>,
     Authenticated(mut user): Authenticated<User>,
     Valid(form): Valid<UpdateProfile>,
 ) -> laravel::Result<Redirect> {
@@ -46,6 +47,10 @@ pub async fn update(
         email_verified_at
     })
     .await?;
+
+    if email_changed {
+        verification.send_link(&user).await?;
+    }
 
     Ok(redirect!(settings::show).with(flash::NOTICE, t!("settings.profile.updated")))
 }

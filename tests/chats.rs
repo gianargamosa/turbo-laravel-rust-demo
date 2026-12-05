@@ -52,12 +52,7 @@ async fn without_chats_the_page_offers_to_start_one(app: Application) -> laravel
 
 #[laravel::test]
 async fn an_empty_chat_greets_the_user_by_first_name(app: Application) -> laravel::Result<()> {
-    let user = create!(User {
-        name: "Taylor Otwell",
-        email: "taylor@example.com",
-        password: "password",
-    })
-    .await?;
+    let user = create!(User::factory() { name: "Taylor Otwell" }).await?;
     let chat = chat(&user, None).await?;
 
     app.get(format!("/chats/{}", chat.id))

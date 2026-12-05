@@ -6,6 +6,9 @@ auth:
         signed_out: "You've signed out."
         reset_link_sent: "If that email has an account, we've sent it a password reset link."
         password_reset: 'Your password has been reset. Log in with your new password.'
+        verification_link_sent: "We've sent a new verification link to your email."
+        email_verified: 'Your email is verified.'
+        verification_link_invalid: 'That verification link has expired or is invalid. Send yourself a new one.'
         one_time_password_sent: "If that email has an account, we've sent it a one-time password."
     errors:
         failed: 'These credentials do not match our records.'
@@ -74,3 +77,10 @@ auth:
         resend_in: 'Resend code in %{seconds}s'
         wrong_email: 'Wrong email?'
         use_another: 'Use another one'
+    verify_email:
+        title: 'Verify your email'
+        heading: 'Verify your email'
+        description: 'We sent a verification link to %{email}. Open it to start using your account.'
+        resend: 'Resend verification email'
+        wrong_account: 'Not you?'
+        log_out: 'Log out'

@@ -1,0 +1,20 @@
+{% extends "auth.layout" %}
+
+{% block title %}{{ t("auth.verify_email.title") }} - {{ app_name }}{% endblock %}
+{% block heading %}{{ t("auth.verify_email.heading") }}{% endblock %}
+{% block description %}{{ t("auth.verify_email.description", email=email) }}{% endblock %}
+
+{% block form %}
+    <form action="{{ route("email_verification::store") }}" method="POST">
+        {{ csrf_field() }}
+        {% with label = t("auth.verify_email.resend") %}{% include "auth._button" %}{% endwith %}
+    </form>
+{% endblock %}
+
+{% block switch %}
+    <span>{{ t("auth.verify_email.wrong_account") }}</span>
+    <form action="{{ route("sessions::destroy") }}" method="POST" class="inline">
+        {{ csrf_field() }}
+        <button type="submit" class="font-medium text-foreground underline decoration-foreground/20 underline-offset-[6px] hover:decoration-current">{{ t("auth.verify_email.log_out") }}</button>
+    </form>
+{% endblock %}
