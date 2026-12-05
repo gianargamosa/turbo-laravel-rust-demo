@@ -16,7 +16,7 @@
             <label class="flex cursor-pointer items-center rounded-xl border border-border px-4 py-3 hover:bg-accent has-checked:border-primary has-checked:bg-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring">
                 <input type="radio" name="role" value="{{ option }}" required class="sr-only"
                        {%- if option == chosen %} checked{% endif %}>
-                <span class="font-medium">{{ t("onboarding.role.options." ~ option) }}</span>
+                <span>{{ t("onboarding.role.options." ~ option) }}</span>
             </label>
         {% endfor %}
     </div>

@@ -198,3 +198,64 @@ async fn providers_beyond_the_main_four_appear_once_they_have_a_key(app: Applica
 
     Ok(())
 }
+
+#[laravel::test(app = openai_without_gemini)]
+async fn a_pick_is_kept_before_anything_is_asked(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+    let chat = chat(&user).await?;
+
+    app.put(format!("/chats/{}/model", chat.id))
+        .acting_as(&user)
+        .header("x-requested-with", "XMLHttpRequest")
+        .header("accept", "application/json, application/vnd.api+json")
+        .json(json!({ "provider": "deepseek" }))
+        .await
+        .assert_status(204);
+
+    app.get(format!("/chats/{}", chat.id))
+        .acting_as(&user)
+        .await
+        .assert_see_html(r#"name="provider" value="deepseek""#);
+    let user = User::find(user.id).await?.expect("the user");
+    assert_eq!(user.ai_provider.as_deref(), Some("deepseek"));
+
+    Ok(())
+}
+
+#[laravel::test(app = openai_without_gemini)]
+async fn a_pick_that_cant_search_turns_web_search_off(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+    let chat = create!(Chat { user: &user, web: true }).await?;
+
+    app.put(format!("/chats/{}/model", chat.id))
+        .acting_as(&user)
+        .form([("provider", "deepseek")])
+        .await
+        .assert_status(204);
+
+    assert!(!Chat::find(chat.id).await?.expect("the chat").web);
+
+    Ok(())
+}
+
+#[laravel::test(app = openai_without_gemini)]
+async fn only_the_owner_can_pick_a_model_with_a_key(app: Application) -> laravel::Result<()> {
+    let user = User::factory().create().await?;
+    let stranger = User::factory().create().await?;
+    let chat = chat(&user).await?;
+
+    app.put(format!("/chats/{}/model", chat.id))
+        .acting_as(&user)
+        .form([("provider", "gemini")])
+        .await
+        .assert_invalid(&["provider"]);
+    app.put(format!("/chats/{}/model", chat.id))
+        .acting_as(&stranger)
+        .form([("provider", "deepseek")])
+        .await
+        .assert_not_found();
+
+    assert_eq!(Chat::find(chat.id).await?.expect("the chat").ai_provider, None);
+
+    Ok(())
+}

@@ -27,7 +27,8 @@
             data-chat-target="input"
             data-action="keydown->chat#submitOnEnter input->chat#change"
         >{{ old("content", "") }}</textarea>
-        <div class="flex items-center justify-between px-3 pb-3" data-controller="model-picker">
+        <div class="flex items-center justify-between px-3 pb-3" data-controller="model-picker"
+             data-model-picker-url-value="{{ route("chats::model::update", chat) }}">
             {%- set chosen = old("provider", provider) %}
             {%- set current = providers | selectattr("provider", "equalto", chosen) | first %}
             {% if current %}

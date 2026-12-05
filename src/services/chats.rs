@@ -70,6 +70,30 @@ pub async fn ask(
     })
 }
 
+#[laravel::input]
+#[validate(authorize(ChatPolicy::update, route("chat")))]
+pub struct ModelChoice {
+    #[validate(required)]
+    pub provider: String,
+}
+
+/// Switch `chat` to the provider picked in the composer before anything is asked, so the pick
+/// survives leaving the page. Web search stays on only if the new provider can search.
+pub async fn choose_model(
+    assistant: &Assistant,
+    user: &mut User,
+    chat: &mut Chat,
+    choice: ModelChoice,
+) -> laravel::Result<()> {
+    let Some(option) = assistant.available(&choice.provider) else {
+        invalid!(provider => t!("chats.errors.provider_unavailable"));
+    };
+    let provider = option.provider;
+    let web = chat.web && WebSearch::supports(provider);
+
+    chat.choose(user, provider, web).await
+}
+
 /// Start a new, empty chat for `user`.
 pub async fn start(user: &User) -> laravel::Result<Chat> {
     create!(Chat {

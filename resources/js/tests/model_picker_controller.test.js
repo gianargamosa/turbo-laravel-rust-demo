@@ -1,10 +1,11 @@
 import { Application } from '@hotwired/stimulus';
-import { afterEach, beforeEach, describe, expect, it } from 'vite-plus/test';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import DropdownController from '../controllers/dropdown_controller';
 import ModelPickerController from '../controllers/model_picker_controller';
 
 let application;
+let requests;
 
 function option(provider, label, { checked = false, disabled = false, web = true } = {}) {
   return `<button type="button" role="menuitemradio" aria-checked="${checked}" ${disabled ? 'disabled' : ''}
@@ -15,7 +16,7 @@ function option(provider, label, { checked = false, disabled = false, web = true
 
 async function render() {
   document.body.innerHTML = `
-        <form data-controller="dropdown model-picker">
+        <form data-controller="dropdown model-picker" data-model-picker-url-value="/chats/1/model">
             <input type="hidden" name="provider" value="openai" data-model-picker-target="input">
             <button type="button" aria-expanded="false" data-dropdown-target="button" data-action="dropdown#toggle model-picker#focusChosen">
                 <span data-model-picker-target="logo"><svg data-name="openai"></svg></span>
@@ -54,13 +55,21 @@ function press(element, key) {
 }
 
 beforeEach(() => {
+  document.head.innerHTML = '<meta name="csrf-token" content="token">';
+  requests = [];
+  vi.stubGlobal('fetch', (url, options) => {
+    requests.push({ url, method: options.method, token: options.headers['X-CSRF-Token'], body: options.body });
+    return Promise.resolve(new Response(null, { status: 204 }));
+  });
   application = Application.start();
   application.register('dropdown', DropdownController);
   application.register('model-picker', ModelPickerController);
 });
 
 afterEach(() => {
+  vi.unstubAllGlobals();
   application.stop();
+  document.head.innerHTML = '';
   document.body.innerHTML = '';
 });
 
@@ -86,6 +95,46 @@ describe('model picker', () => {
     expect(options.deepseek.getAttribute('aria-checked')).toBe('true');
     expect(options.openai.getAttribute('aria-checked')).toBe('false');
     expect(menu.hidden).toBe(true);
+  });
+
+  it('logs a pick the server refused', async () => {
+    vi.stubGlobal('fetch', () => Promise.resolve(new Response('{"message":"invalid"}', { status: 422 })));
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { button, options } = await render();
+
+    button.click();
+    options.deepseek.click();
+
+    await vi.waitFor(() =>
+      expect(log).toHaveBeenCalledWith('Couldn\'t keep the model pick "deepseek": 422', '{"message":"invalid"}'),
+    );
+    log.mockRestore();
+  });
+
+  it('logs a pick that never reached the server', async () => {
+    const failure = new TypeError('Failed to fetch');
+    vi.stubGlobal('fetch', () => Promise.reject(failure));
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { button, options } = await render();
+
+    button.click();
+    options.deepseek.click();
+
+    await vi.waitFor(() => expect(log).toHaveBeenCalledWith('Couldn\'t keep the model pick "deepseek"', failure));
+    log.mockRestore();
+  });
+
+  it('keeps a new pick for the chat right away', async () => {
+    const { button, options } = await render();
+
+    button.click();
+    options.openai.click();
+    button.click();
+    options.deepseek.click();
+
+    expect(requests).toEqual([
+      { url: '/chats/1/model', method: 'PUT', token: 'token', body: '{"provider":"deepseek"}' },
+    ]);
   });
 
   it('offers web search only with the models that can search', async () => {

@@ -70,6 +70,7 @@ pub fn routes(route: &mut Router) {
 
             route.middleware(share_sidebar).group(|route| {
                 resource!(chats::{index, store, show, destroy});
+                resource!(chats::model::{update}).single().scope_bindings();
                 route.middleware(LimitUploads::megabytes(30)).group(|route| {
                     resource!(chats::messages::{store}).scope_bindings();
                 });

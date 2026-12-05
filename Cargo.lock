@@ -2439,8 +2439,6 @@ dependencies = [
 [[package]]
 name = "laravel-ai-sdk"
 version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9c220c00a377f0a5544e0534394abb847902401fdae81cc11ca16a816fc94c4f"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -5146,9 +5144,7 @@ dependencies = [
 
 [[package]]
 name = "turbo-laravel-rust"
-version = "0.1.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f5cdefec9af6e5d901cf0f583720c8eb18b5325db26f327cbe5a00d91b339614"
+version = "0.1.4"
 dependencies = [
  "laravel-rust",
  "serde_json",

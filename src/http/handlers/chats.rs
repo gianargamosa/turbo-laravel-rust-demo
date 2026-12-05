@@ -1,4 +1,5 @@
 pub mod messages;
+pub mod model;
 pub mod replies;
 
 use laravel::prelude::*;
