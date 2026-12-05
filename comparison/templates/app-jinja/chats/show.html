@@ -1,0 +1,58 @@
+{% extends "layouts.shell" %}
+
+{% block main %}
+    {%- set generating = messages | selectattr("status", "in", ["pending", "streaming"]) | list | length > 0 -%}
+    <div class="flex min-h-0 flex-1 flex-col" data-controller="chat" data-action="submit->chat#scrollDown">
+        <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-border px-6">
+            {% include "layouts._header" %}
+            {{ icon("message-circle", class="size-[18px] shrink-0") }}
+            <h1 id="chat_title" class="truncate font-medium">{{ chat.title or t("chats.show.untitled") }}</h1>
+            {% if channel %}
+                <span class="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-2 py-0.5 text-muted-foreground">
+                    {% with icon_class = "size-3.5 shrink-0" %}{% include "channels._platform" %}{% endwith %}
+                    {{ t("channels.chat.on", platform=t("channels.platform." ~ channel.platform)) }} · {{ channel.name }}
+                </span>
+            {% endif %}
+            <span {{ "" if generating else "hidden" }} class="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-2 py-0.5 text-muted-foreground" data-chat-target="status">
+                {{ icon("loader", class="size-3.5 animate-spin shrink-0") }} {{ t("chats.show.generating") }}
+            </span>
+        </header>
+
+        <div class="flex-1 overflow-y-auto" data-chat-target="messages" data-action="scroll->chat#track">
+            <div id="messages" class="mx-auto max-w-3xl space-y-10 px-8 py-16">
+                <div class="hidden py-24 text-center only:block">
+                    <p class="text-xl font-medium">{{ t("chats.show.greeting", name=user.name | split | first) }}</p>
+                    {% if starters %}
+                        <ul class="mt-6 flex flex-wrap justify-center gap-2" aria-label="{{ t("chats.show.suggestions") }}">
+                            {% for starter in starters %}
+                                <li>
+                                    <button type="button" class="max-w-80 truncate rounded-full border border-border px-3.5 py-1.5 text-sm hover:bg-accent"
+                                            title="{{ starter }}" data-action="chat#ask" data-chat-question-param="{{ starter }}">{{ starter }}</button>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+                {% for message in messages %}
+                    {% include "chats._message" %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-3xl px-8 pb-6">
+            <button type="button" hidden
+                    class="absolute -top-12 left-1/2 grid size-9 -translate-x-1/2 place-items-center rounded-full border border-border bg-background text-foreground/80 shadow-md hover:bg-accent"
+                    aria-label="{{ t("chats.show.scroll_down") }}" title="{{ t("chats.show.scroll_down") }}"
+                    data-chat-target="scrollDown" data-action="chat#scrollDown">
+                {{ icon("arrow-down", class="size-4 shrink-0") }}
+            </button>
+            {% if channel %}
+                <p class="rounded-2xl border border-border px-5 py-4 text-center text-muted-foreground">
+                    {{ t("channels.chat.answered_there", platform=t("channels.platform." ~ channel.platform)) }}
+                </p>
+            {% else %}
+                {% include "chats._form" %}
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

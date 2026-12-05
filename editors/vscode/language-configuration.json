@@ -1,0 +1,95 @@
+{
+    "comments": {
+        "blockComment": [
+            "{{--",
+            "--}}"
+        ]
+    },
+    "brackets": [
+        [
+            "<!--",
+            "-->"
+        ],
+        [
+            "<",
+            ">"
+        ],
+        [
+            "{",
+            "}"
+        ],
+        [
+            "(",
+            ")"
+        ],
+        [
+            "[",
+            "]"
+        ]
+    ],
+    "autoClosingPairs": [
+        {
+            "open": "{{--",
+            "close": " --}}"
+        },
+        {
+            "open": "{",
+            "close": "}"
+        },
+        {
+            "open": "[",
+            "close": "]"
+        },
+        {
+            "open": "(",
+            "close": ")"
+        },
+        {
+            "open": "'",
+            "close": "'",
+            "notIn": [
+                "string",
+                "comment"
+            ]
+        },
+        {
+            "open": "\"",
+            "close": "\"",
+            "notIn": [
+                "string"
+            ]
+        }
+    ],
+    "surroundingPairs": [
+        [
+            "'",
+            "'"
+        ],
+        [
+            "\"",
+            "\""
+        ],
+        [
+            "{",
+            "}"
+        ],
+        [
+            "(",
+            ")"
+        ],
+        [
+            "[",
+            "]"
+        ],
+        [
+            "<",
+            ">"
+        ]
+    ],
+    "folding": {
+        "markers": {
+            "start": "^\\s*@(if|unless|for|switch|block|push)\\b",
+            "end": "^\\s*@(endif|endunless|endfor|endswitch|endblock|endpush)\\b"
+        }
+    }
+}
