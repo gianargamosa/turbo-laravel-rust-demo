@@ -10,7 +10,7 @@ function option(provider, label, { checked = false, disabled = false, web = true
   return `<button type="button" role="menuitemradio" aria-checked="${checked}" ${disabled ? 'disabled' : ''}
         data-model-picker-target="option" data-model-picker-provider-param="${provider}" data-model-picker-label-param="${label}"
         data-model-picker-web-param="${web}"
-        data-action="model-picker#choose dropdown#close">${label}</button>`;
+        data-action="model-picker#choose dropdown#close"><span data-logo><svg data-name="${provider}"></svg></span>${label}</button>`;
 }
 
 async function render() {
@@ -18,6 +18,7 @@ async function render() {
         <form data-controller="dropdown model-picker">
             <input type="hidden" name="provider" value="openai" data-model-picker-target="input">
             <button type="button" aria-expanded="false" data-dropdown-target="button" data-action="dropdown#toggle model-picker#focusChosen">
+                <span data-model-picker-target="logo"><svg data-name="openai"></svg></span>
                 <span data-model-picker-target="label">OpenAI</span>
             </button>
             <div hidden role="menu" data-dropdown-target="menu" data-action="keydown->model-picker#navigate">
@@ -37,6 +38,7 @@ async function render() {
     web: document.querySelector('[name="web"]'),
     button: document.querySelector('[data-dropdown-target="button"]'),
     label: document.querySelector('[data-model-picker-target="label"]'),
+    logo: document.querySelector('[data-model-picker-target="logo"]'),
     menu: document.querySelector('[role="menu"]'),
     options: Object.fromEntries(
       Array.from(document.querySelectorAll('[role="menuitemradio"]'), (item) => [
@@ -73,13 +75,14 @@ describe('model picker', () => {
   });
 
   it('sends the next message with the model picked, and closes', async () => {
-    const { input, button, label, menu, options } = await render();
+    const { input, button, label, logo, menu, options } = await render();
 
     button.click();
     options.deepseek.click();
 
     expect(input.value).toBe('deepseek');
     expect(label.textContent).toBe('DeepSeek');
+    expect(logo.querySelector('svg').dataset.name).toBe('deepseek');
     expect(options.deepseek.getAttribute('aria-checked')).toBe('true');
     expect(options.openai.getAttribute('aria-checked')).toBe('false');
     expect(menu.hidden).toBe(true);

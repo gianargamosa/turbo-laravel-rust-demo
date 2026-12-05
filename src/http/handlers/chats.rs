@@ -1,7 +1,6 @@
 pub mod messages;
 pub mod replies;
 
-use laravel::model::create;
 use laravel::prelude::*;
 use laravel::view::View;
 
@@ -11,21 +10,16 @@ use crate::models::{Chat, ChatPolicy, User};
 use crate::services::assistant::Assistant;
 use crate::services::chats;
 
-/// Open the user's newest chat, or offer to start one.
+/// Open the user's newest chat, or start their first one.
 #[laravel::auth::page(home)]
-pub async fn index(user: Authenticated<User>) -> laravel::Result<Response> {
-    match user.chats().order_by(Chat::id.desc()).first().await? {
-        Some(chat) => Ok(redirect!(show, &chat).into_response()),
-        None => Ok(view("chats.index", ()).into_response()),
-    }
+pub async fn index(user: Authenticated<User>) -> laravel::Result<Redirect> {
+    let chat = chats::latest_or_start(&user).await?;
+
+    Ok(redirect!(show, &chat))
 }
 
 pub async fn store(user: Authenticated<User>) -> laravel::Result<Redirect> {
-    let chat = create!(Chat {
-        user: &*user,
-        title: None::<String>,
-    })
-    .await?;
+    let chat = chats::start(&user).await?;
 
     Ok(redirect!(show, &chat))
 }

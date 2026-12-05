@@ -1,0 +1,28 @@
+_version: 1
+onboarding:
+    progress: 'Step %{step} of %{steps}'
+    next: 'Next'
+    back: 'Back'
+    finish: 'Get started'
+    flash:
+        done: "You're all set, %{name}."
+    errors:
+        role_required: 'Choose the role that fits you best.'
+    name:
+        title: 'Your name'
+        heading: 'Before we dive in, help us get to know you'
+        question: 'What should we call you?'
+        label: 'Name'
+    role:
+        title: 'Your role'
+        heading: 'Tell us about your work'
+        question: "What's your primary role?"
+        options:
+            support: 'Customer support'
+            success: 'Customer success'
+            sales: 'Sales'
+            marketing: 'Marketing'
+            operations: 'Operations'
+            engineering: 'Engineering'
+            founder: 'Founder or executive'
+            other: 'Something else'

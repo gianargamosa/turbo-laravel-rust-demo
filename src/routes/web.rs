@@ -5,9 +5,10 @@ use laravel::routing::resource;
 
 use crate::http::handlers::auth::{email_verification, one_time_passwords, password_reset, registrations, sessions};
 use crate::http::handlers::channels::callback;
+use crate::http::handlers::onboarding::{name, role};
 use crate::http::handlers::settings::{password, profile};
 use crate::http::handlers::{attachments, channels, chats, help, knowledge, posts, settings, welcome};
-use crate::http::middleware::share_sidebar;
+use crate::http::middleware::{require_onboarding, share_sidebar};
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
@@ -45,6 +46,17 @@ pub fn routes(route: &mut Router) {
     route
         .middleware(Authenticate)
         .middleware(RequireVerifiedEmail)
+        .group(|route| {
+            route.get("/onboarding/name", name::edit);
+            route.put("/onboarding/name", name::update);
+            route.get("/onboarding/role", role::edit);
+            route.put("/onboarding/role", role::update);
+        });
+
+    route
+        .middleware(Authenticate)
+        .middleware(RequireVerifiedEmail)
+        .middleware(require_onboarding)
         .group(|route| {
             resource!(chats::replies::{show})
                 .single()

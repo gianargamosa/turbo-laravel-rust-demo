@@ -12,8 +12,6 @@ use crate::models::User;
 #[laravel::input]
 #[validate(anyone)]
 pub struct Registration {
-    #[validate(required, max_length(255))]
-    name: String,
     #[transform(lowercase)]
     #[validate(required, email, max_length(255), unique(User::email))]
     email: String,
@@ -25,14 +23,15 @@ pub async fn create() -> View {
     view("auth.register", ())
 }
 
-/// Creates the account, signs the user in, and sends a link to verify their email.
+/// Creates the account, signs the user in, and sends a link to verify their email. The user's name
+/// comes later, in onboarding.
 pub async fn store(
     auth: Auth<User>,
     verification: EmailVerification<User>,
     Valid(form): Valid<Registration>,
 ) -> laravel::Result<Redirect> {
     let user = create!(User {
-        name: &form.name,
+        name: "",
         email: &form.email,
         password: &form.password,
     })
@@ -41,5 +40,5 @@ pub async fn store(
     auth.login(&user).await?;
     verification.send_link(&user).await?;
 
-    Ok(redirect!(email_verification::create).with(flash::NOTICE, t!("auth.flash.welcome", name = user.name)))
+    Ok(redirect!(email_verification::create).with(flash::NOTICE, t!("auth.flash.registered")))
 }

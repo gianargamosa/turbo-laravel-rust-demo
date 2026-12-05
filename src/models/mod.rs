@@ -14,4 +14,4 @@ pub use comment::{Comment, CommentFactory};
 pub use knowledge::{KnowledgeChunk, KnowledgeSource, KnowledgeSourceFactory, SourceKind, SourceStatus};
 pub use message::{Citation, Message, MessageFactory, Role, Status};
 pub use post::{Post, PostFactory};
-pub use user::{User, UserFactory};
+pub use user::{PrimaryRole, User, UserFactory};

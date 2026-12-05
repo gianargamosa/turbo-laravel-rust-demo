@@ -1,0 +1,15 @@
+{% extends "onboarding.layout" %}
+{% set step = 1 %}
+
+{% block title %}{{ t("onboarding.name.title") }} - {{ app_name }}{% endblock %}
+{% block heading %}{{ t("onboarding.name.heading") }}{% endblock %}
+{% block action %}{{ route("name::update") }}{% endblock %}
+{% block question %}{{ t("onboarding.name.question") }}{% endblock %}
+
+{% block fields %}
+    {% with name = "name", label = t("onboarding.name.label"), value = full_name, autocomplete = "name", autofocus = true, required = true %}{% include "_field" %}{% endwith %}
+{% endblock %}
+
+{% block actions %}
+    {% with label = t("onboarding.next") %}{% include "onboarding._next" %}{% endwith %}
+{% endblock %}

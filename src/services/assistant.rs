@@ -29,6 +29,8 @@ pub struct Assistant {
 pub struct ProviderOption {
     pub provider: Provider,
     pub label: &'static str,
+    /// Its logo, by its name in LobeHub's icons.
+    pub logo: &'static str,
     pub model: String,
     /// Whether the app has an API key for it.
     pub available: bool,
@@ -63,9 +65,10 @@ const LISTED: [Provider; 4] = [
 async fn assistant(config: Section<AiConfig>, web: Inject<WebSearch>) -> laravel::Result<Assistant> {
     let default: Provider = config.provider.parse()?;
     let config = laravel::config();
-    let option = |provider, label, key: &Option<String>, model: &str| ProviderOption {
+    let option = |provider, label, logo, key: &Option<String>, model: &str| ProviderOption {
         provider,
         label,
+        logo,
         model: model.to_owned(),
         available: key.as_deref().is_some_and(|key| !key.is_empty()),
         web: WebSearch::supports(provider),
@@ -86,15 +89,45 @@ async fn assistant(config: Section<AiConfig>, web: Inject<WebSearch>) -> laravel
         .filter(|_| azure.url.as_deref().is_some_and(|url| !url.is_empty()));
 
     let options = [
-        option(Provider::Anthropic, "Anthropic", &anthropic.key, &anthropic.model),
-        option(Provider::OpenAi, "OpenAI", &openai.key, &openai.model),
-        option(Provider::Gemini, "Gemini", &gemini.key, &gemini.model),
-        option(Provider::DeepSeek, "DeepSeek", &deepseek.key, &deepseek.model),
-        option(Provider::AzureOpenAi, "Azure OpenAI", &azure_key, &azure.model),
-        option(Provider::Groq, "Groq", &groq.key, &groq.model),
-        option(Provider::Mistral, "Mistral", &mistral.key, &mistral.model),
-        option(Provider::OpenRouter, "OpenRouter", &openrouter.key, &openrouter.model),
-        option(Provider::Xai, "xAI", &xai.key, &xai.model),
+        option(
+            Provider::Anthropic,
+            "Anthropic",
+            "claude-color",
+            &anthropic.key,
+            &anthropic.model,
+        ),
+        option(Provider::OpenAi, "OpenAI", "openai", &openai.key, &openai.model),
+        option(Provider::Gemini, "Gemini", "gemini-color", &gemini.key, &gemini.model),
+        option(
+            Provider::DeepSeek,
+            "DeepSeek",
+            "deepseek-color",
+            &deepseek.key,
+            &deepseek.model,
+        ),
+        option(
+            Provider::AzureOpenAi,
+            "Azure OpenAI",
+            "azure-color",
+            &azure_key,
+            &azure.model,
+        ),
+        option(Provider::Groq, "Groq", "groq", &groq.key, &groq.model),
+        option(
+            Provider::Mistral,
+            "Mistral",
+            "mistral-color",
+            &mistral.key,
+            &mistral.model,
+        ),
+        option(
+            Provider::OpenRouter,
+            "OpenRouter",
+            "openrouter-color",
+            &openrouter.key,
+            &openrouter.model,
+        ),
+        option(Provider::Xai, "xAI", "xai", &xai.key, &xai.model),
     ];
 
     Ok(Assistant {

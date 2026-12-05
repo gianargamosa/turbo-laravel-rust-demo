@@ -6,7 +6,7 @@ use laravel::prelude::OrAbort;
 use laravel::time::Timestamp;
 
 use crate::i18n::t;
-use crate::models::{Attachment, KnowledgeSource, Message, Post, Role, SourceStatus, Status, User};
+use crate::models::{Attachment, KnowledgeSource, Message, Role, SourceStatus, Status, User};
 
 #[model]
 pub struct Chat {
@@ -33,23 +33,20 @@ pub struct Chat {
 }
 
 impl Chat {
-    /// Questions to start a chat with, about the newest knowledge sources the assistant can search
-    /// and the newest posts, so each points at content that exists. None when there's no content.
+    /// Questions to start a chat with, about the newest knowledge sources the assistant can
+    /// search, so each points at content that exists. None when there's nothing to search yet.
     pub async fn starters() -> laravel::Result<Vec<String>> {
         let sources = KnowledgeSource::query()
             .filter(KnowledgeSource::status.eq(SourceStatus::Ready))
             .order_by(KnowledgeSource::id.desc())
-            .limit(2)
+            .limit(3)
             .get()
             .await?;
-        let posts = Post::query().order_by(Post::id.desc()).limit(2).get().await?;
 
-        let about_sources = sources
+        Ok(sources
             .iter()
-            .map(|source| t!("chats.starters.knowledge", title = source.title));
-        let about_posts = posts.iter().map(|post| t!("chats.starters.post", title = post.title));
-
-        Ok(about_sources.chain(about_posts).collect())
+            .map(|source| t!("chats.starters.knowledge", title = source.title))
+            .collect())
     }
 
     /// Answer the chat with `provider` from now on, searching the web when `web` is on, and

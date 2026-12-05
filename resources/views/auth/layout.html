@@ -3,9 +3,12 @@
 {% block content %}
     {#- The Livewire starter kit's "simple" auth layout, with its Flux styling. -#}
     <div class="flex min-h-svh flex-col bg-background p-6 md:p-10">
-        <a href="/" class="self-start">
-            <img src="/images/synopsis.svg" alt="{{ app_name }}" class="h-7 w-auto">
-        </a>
+        <div class="flex items-center justify-between gap-4">
+            <a href="/">
+                <img src="/images/synopsis.svg" alt="{{ app_name }}" class="h-7 w-auto">
+            </a>
+            {% block corner %}{% endblock %}
+        </div>
 
         <div class="flex w-full max-w-sm flex-1 flex-col justify-center self-center py-10">
             <div class="flex flex-col gap-6">

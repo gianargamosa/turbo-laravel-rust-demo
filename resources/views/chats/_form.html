@@ -33,10 +33,10 @@
             {% if current %}
                 <div class="relative min-w-0" data-controller="dropdown">
                     <input type="hidden" name="provider" value="{{ current.provider }}" data-model-picker-target="input">
-                    <button type="button" class="flex h-8 min-w-0 max-w-72 items-center gap-1.5 rounded-full px-2.5 text-sm text-foreground/80 hover:bg-accent aria-expanded:bg-accent"
+                    <button type="button" class="flex h-8 min-w-0 max-w-72 items-center gap-1.5 rounded-lg px-2.5 text-sm text-foreground/80 hover:bg-accent aria-expanded:bg-accent"
                             aria-haspopup="menu" aria-expanded="false" aria-label="{{ t("chats.form.model") }}"
                             data-dropdown-target="button" data-action="dropdown#toggle model-picker#focusChosen">
-                        {{ icon("sparkles", class="size-3.5 shrink-0") }}
+                        <span class="contents" data-model-picker-target="logo">{{ logo(current.logo, class="size-4 shrink-0") }}</span>
                         <span class="truncate" data-model-picker-target="label">{{ current.label }}</span>
                         {{ icon("chevron-down", class="size-3.5 shrink-0 text-muted-foreground") }}
                     </button>
@@ -50,6 +50,7 @@
                                     class="group flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left hover:bg-accent focus:bg-accent focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
                                     data-model-picker-target="option" data-model-picker-label-param="{{ option.label }}" data-model-picker-web-param="{{ option.web }}"
                                     data-action="model-picker#choose dropdown#close">
+                                <span class="grid size-8 shrink-0 place-items-center rounded-lg border border-border bg-background" data-logo>{{ logo(option.logo, class="size-4 shrink-0") }}</span>
                                 <span class="min-w-0 flex-1">
                                     <span class="block font-medium">{{ option.label }}</span>
                                     <span class="block truncate text-sm text-muted-foreground">{{ option.model }}</span>
@@ -68,14 +69,13 @@
             {% endif %}
             <div class="flex shrink-0 items-center gap-1.5">
                 {%- set searching = old("web", chat.web) %}
-                <label class="flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-sm text-foreground/80 hover:bg-accent has-checked:bg-primary/10 has-checked:text-primary has-disabled:hidden"
+                <label class="grid size-8 cursor-pointer place-items-center rounded-lg text-foreground/80 hover:bg-accent has-checked:bg-primary/10 has-checked:text-primary has-disabled:hidden has-focus-visible:outline-2 has-focus-visible:outline-ring"
                        title="{{ t("chats.form.web_title") }}">
-                    <input type="checkbox" name="web" class="sr-only" data-model-picker-target="web"
+                    <input type="checkbox" name="web" class="sr-only" data-model-picker-target="web" aria-label="{{ t("chats.form.web") }}"
                            {%- if searching %} checked{% endif %}{% if current and not current.web %} disabled{% endif %}>
-                    {{ icon("globe", class="size-4 shrink-0") }}
-                    <span>{{ t("chats.form.web") }}</span>
+                    {{ icon("globe", class="size-[18px] shrink-0") }}
                 </label>
-                <button type="button" class="grid size-8 place-items-center rounded-full text-foreground/80 hover:bg-accent"
+                <button type="button" class="grid size-8 place-items-center rounded-lg text-foreground/80 hover:bg-accent"
                         aria-label="{{ t("chats.form.attach_files") }}" title="{{ t("chats.form.attach_files_title") }}" data-action="chat#browse">
                     {{ icon("paperclip", class="size-[18px] shrink-0") }}
                 </button>

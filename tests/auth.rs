@@ -26,7 +26,10 @@ async fn users_sign_in_and_land_on_their_chats(app: Application) -> laravel::Res
         .await;
 
     response.assert_redirect_to("/chats").assert_authenticated_as(&user);
-    app.get("/chats").with_cookies_from(&response).await.assert_ok();
+    let chat = user.chats().first().await?;
+    app.get("/chats").with_cookies_from(&response).await.assert_redirect();
+    assert!(chat.is_none(), "no chat before landing");
+    assert_eq!(user.chats().count().await?, 1);
 
     Ok(())
 }
@@ -102,7 +105,6 @@ async fn people_register_and_are_signed_in(app: Application) -> laravel::Result<
     let response = app
         .post("/register")
         .form([
-            ("name", "Ada Lovelace"),
             ("email", "Ada@Example.com"),
             ("password", "correct horse battery"),
             ("password_confirmation", "correct horse battery"),
@@ -114,7 +116,7 @@ async fn people_register_and_are_signed_in(app: Application) -> laravel::Result<
         .first()
         .await?
         .expect("the user");
-    assert_eq!(user.name, "Ada Lovelace");
+    assert_eq!(user.name, "");
     response
         .assert_redirect_to("/verify-email")
         .assert_authenticated_as(&user);
@@ -123,12 +125,22 @@ async fn people_register_and_are_signed_in(app: Application) -> laravel::Result<
 }
 
 #[laravel::test]
+async fn registration_asks_only_for_an_email_and_a_password(app: Application) {
+    app.get("/register")
+        .await
+        .assert_ok()
+        .assert_see_html(r#"name="email""#)
+        .assert_see_html(r#"name="password""#)
+        .assert_see_html(r#"name="password_confirmation""#)
+        .assert_dont_see_html(r#"name="name""#);
+}
+
+#[laravel::test]
 async fn registration_needs_a_new_email_and_a_confirmed_password(app: Application) -> laravel::Result<()> {
     create!(User::factory() { email: "ada@example.com" }).await?;
 
     app.post("/register")
         .form([
-            ("name", "Ada"),
             ("email", "ada@example.com"),
             ("password", "short"),
             ("password_confirmation", "different"),

@@ -1,7 +1,7 @@
 _version: 1
 auth:
     flash:
-        welcome: 'Welcome, %{name}! Your account is ready.'
+        registered: 'Your account is ready. Check your email to verify it.'
         welcome_back: 'Welcome back, %{name}.'
         signed_out: "You've signed out."
         reset_link_sent: "If that email has an account, we've sent it a password reset link."
@@ -14,9 +14,6 @@ auth:
         failed: 'These credentials do not match our records.'
         one_time_password: 'That one-time password is wrong or has expired.'
     fields:
-        name:
-            label: 'Name'
-            placeholder: 'Full name'
         email:
             label: 'Email address'
         password:
@@ -27,6 +24,7 @@ auth:
             placeholder: 'Confirm password'
         one_time_password:
             label: 'One-time password'
+            digit: 'Digit %{position} of %{count}'
     login:
         title: 'Log in'
         heading: 'Log in to your account'
@@ -40,7 +38,7 @@ auth:
     register:
         title: 'Register'
         heading: 'Create an account'
-        description: 'Enter your details below to create your account'
+        description: 'Enter your email and a password to create your account'
         submit: 'Create account'
         have_account: 'Already have an account?'
         log_in: 'Log in'
@@ -82,5 +80,4 @@ auth:
         heading: 'Verify your email'
         description: 'We sent a verification link to %{email}. Open it to start using your account.'
         resend: 'Resend verification email'
-        wrong_account: 'Not you?'
         log_out: 'Log out'

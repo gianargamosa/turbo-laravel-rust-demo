@@ -1,6 +1,8 @@
+mod onboarding;
 mod sidebar;
 mod webhooks;
 
+pub use onboarding::require_onboarding;
 pub use sidebar::share_sidebar;
 pub use webhooks::verify_meta_signature;
 

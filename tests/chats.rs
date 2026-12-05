@@ -38,14 +38,17 @@ fn openai() -> Application {
 }
 
 #[laravel::test]
-async fn without_chats_the_page_offers_to_start_one(app: Application) -> laravel::Result<()> {
+async fn without_chats_a_first_one_is_started_and_opened(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
-    app.get("/chats")
-        .acting_as(&user)
-        .await
-        .assert_ok()
-        .assert_view_is("chats.index")
-        .assert_see("New Chat");
+
+    let response = app.get("/chats").acting_as(&user).await;
+
+    let chats = user.chats().get().await?;
+    assert_eq!(chats.len(), 1);
+    response.assert_redirect_to(format!("/chats/{}", chats[0].id));
+
+    app.get("/chats").acting_as(&user).await;
+    assert_eq!(user.chats().count().await?, 1);
 
     Ok(())
 }
@@ -583,13 +586,13 @@ async fn the_sidebar_follows_the_user_s_chats(app: Application) -> laravel::Resu
 }
 
 #[laravel::test]
-async fn an_empty_chat_suggests_questions_about_the_newest_content(app: Application) -> laravel::Result<()> {
+async fn an_empty_chat_suggests_questions_about_the_newest_knowledge(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
     let chat = create!(Chat { user_id: user.id }).await?;
-    create!(Post::factory() { title: "Old news" }).await?;
     create!(Post::factory() { title: "Shipping in December" }).await?;
-    create!(Post::factory() { title: "Turbo streams" }).await?;
-    create!(KnowledgeSource::factory() { title: "Refund policy", status: SourceStatus::Ready }).await?;
+    for title in ["Oldest policy", "Shipping times", "Warranty", "Refund policy"] {
+        create!(KnowledgeSource::factory() { title, status: SourceStatus::Ready }).await?;
+    }
     create!(KnowledgeSource::factory() { title: "Still indexing", status: SourceStatus::Indexing }).await?;
 
     app.get(format!("/chats/{}", chat.id))
@@ -598,11 +601,12 @@ async fn an_empty_chat_suggests_questions_about_the_newest_content(app: Applicat
         .assert_ok()
         .assert_see_in_order(&[
             "What does the knowledge base say about “Refund policy”?",
-            "Summarize “Turbo streams”",
-            "Summarize “Shipping in December”",
+            "What does the knowledge base say about “Warranty”?",
+            "What does the knowledge base say about “Shipping times”?",
         ])
         .assert_see_html(r#"data-action="chat#ask""#)
-        .assert_dont_see("Old news")
+        .assert_dont_see("Oldest policy")
+        .assert_dont_see("Shipping in December")
         .assert_dont_see("Still indexing");
 
     Ok(())
@@ -620,6 +624,12 @@ async fn a_chat_with_messages_or_no_content_suggests_nothing(app: Application) -
         .assert_dont_see_html(r#"data-action="chat#ask""#);
 
     create!(Post::factory() { title: "Shipping in December" }).await?;
+    app.get(format!("/chats/{}", empty.id))
+        .acting_as(&user)
+        .await
+        .assert_dont_see_html(r#"data-action="chat#ask""#);
+
+    create!(KnowledgeSource::factory() { title: "Refund policy", status: SourceStatus::Ready }).await?;
     let mut chat = create!(Chat { user_id: user.id }).await?;
     chat.ask("Hello?".into(), &[]).await?;
 
@@ -627,7 +637,7 @@ async fn a_chat_with_messages_or_no_content_suggests_nothing(app: Application) -
         .acting_as(&user)
         .await
         .assert_ok()
-        .assert_dont_see("Summarize “Shipping in December”");
+        .assert_dont_see("What does the knowledge base say about “Refund policy”?");
 
     Ok(())
 }
@@ -639,15 +649,15 @@ async fn help_suggests_questions_about_the_app_s_content(app: Application) -> la
     app.get("/help")
         .acting_as(&user)
         .await
-        .assert_see("Add posts or knowledge sources");
+        .assert_see("Add knowledge sources");
 
-    create!(Post::factory() { title: "Shipping in December" }).await?;
+    create!(KnowledgeSource::factory() { title: "Refund policy", status: SourceStatus::Ready }).await?;
 
     app.get("/help")
         .acting_as(&user)
         .await
-        .assert_see("Summarize “Shipping in December”")
-        .assert_dont_see("Add posts or knowledge sources");
+        .assert_see("What does the knowledge base say about “Refund policy”?")
+        .assert_dont_see("Add knowledge sources");
 
     Ok(())
 }

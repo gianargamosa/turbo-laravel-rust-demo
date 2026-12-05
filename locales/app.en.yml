@@ -36,7 +36,7 @@ help:
         after: ": your articles, FAQs, files, and web pages. It searches them before answering, names the sources it used, and says so when they don't cover a question rather than guessing. It can also read the blog's posts, and it shows each lookup as a step while it writes."
     examples:
         title: 'Things to try'
-        none: 'Add posts or knowledge sources, and questions about them appear here.'
+        none: 'Add knowledge sources, and questions about them appear here.'
     tips:
         title: 'Tips'
         keys:

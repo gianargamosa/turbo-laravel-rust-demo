@@ -25,8 +25,8 @@ fn messages_fill_in_their_placeholders() {
 
     let kwargs = Kwargs::from_iter([("name", Value::from("Ada"))]);
     assert_eq!(
-        template_function("auth.flash.welcome", kwargs).unwrap(),
-        "Welcome, Ada! Your account is ready."
+        template_function("onboarding.flash.done", kwargs).unwrap(),
+        "You're all set, Ada."
     );
 }
 

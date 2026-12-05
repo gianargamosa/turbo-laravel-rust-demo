@@ -1,7 +1,9 @@
-//! Asking questions in chats with the model picked in the composer, and removing chats.
+//! Starting chats, asking questions in them with the model picked in the composer, and removing
+//! them.
 
 use ai::Provider;
 use laravel::http::UploadedFile;
+use laravel::model::create;
 use laravel::storage;
 use laravel::validation::invalid;
 
@@ -66,6 +68,23 @@ pub async fn ask(
         provider,
         named,
     })
+}
+
+/// Start a new, empty chat for `user`.
+pub async fn start(user: &User) -> laravel::Result<Chat> {
+    create!(Chat {
+        user,
+        title: None::<String>,
+    })
+    .await
+}
+
+/// The chat `user` was last in, or a new one when they have none.
+pub async fn latest_or_start(user: &User) -> laravel::Result<Chat> {
+    match user.chats().order_by(Chat::id.desc()).first().await? {
+        Some(chat) => Ok(chat),
+        None => start(user).await,
+    }
 }
 
 /// Delete a chat with its messages and their attachments.

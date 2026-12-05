@@ -4,11 +4,14 @@ import { Controller } from '@hotwired/stimulus';
 // Arrow keys, Home, and End move between the models the app has a key for. Web search is offered
 // only with the models that can search.
 export default class extends Controller {
-  static targets = ['input', 'label', 'option', 'web'];
+  static targets = ['input', 'label', 'logo', 'option', 'web'];
 
-  choose({ params: { provider, label, web } }) {
+  choose({ currentTarget, params: { provider, label, web } }) {
     this.inputTarget.value = provider;
     this.labelTarget.textContent = label;
+    if (this.hasLogoTarget) {
+      this.logoTarget.innerHTML = currentTarget.querySelector('[data-logo]')?.innerHTML ?? '';
+    }
     if (this.hasWebTarget) this.webTarget.disabled = !web;
     this.optionTargets.forEach((option) => {
       option.setAttribute('aria-checked', String(option.dataset.modelPickerProviderParam === provider));

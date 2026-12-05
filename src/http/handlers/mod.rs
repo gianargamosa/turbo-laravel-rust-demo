@@ -4,6 +4,7 @@ pub mod channels;
 pub mod chats;
 pub mod help;
 pub mod knowledge;
+pub mod onboarding;
 pub mod posts;
 pub mod settings;
 pub mod webhooks;

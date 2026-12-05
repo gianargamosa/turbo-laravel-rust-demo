@@ -11,10 +11,9 @@
     </form>
 {% endblock %}
 
-{% block switch %}
-    <span>{{ t("auth.verify_email.wrong_account") }}</span>
-    <form action="{{ route("sessions::destroy") }}" method="POST" class="inline">
+{% block corner %}
+    <form action="{{ route("sessions::destroy") }}" method="POST">
         {{ csrf_field() }}
-        <button type="submit" class="font-medium text-foreground underline decoration-foreground/20 underline-offset-[6px] hover:decoration-current">{{ t("auth.verify_email.log_out") }}</button>
+        <button type="submit" class="text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{{ t("auth.verify_email.log_out") }}</button>
     </form>
 {% endblock %}

@@ -10,7 +10,6 @@ async fn signing_up_sends_a_verification_link(app: Application) -> laravel::Resu
 
     app.post("/register")
         .form([
-            ("name", "Ada Lovelace"),
             ("email", "ada@example.com"),
             ("password", "correct horse battery"),
             ("password_confirmation", "correct horse battery"),

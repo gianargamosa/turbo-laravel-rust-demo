@@ -7,7 +7,7 @@ use crate::models::User;
 use crate::routes;
 use crate::services::meta::MetaConfig;
 use crate::social::Facebook;
-use crate::{i18n, icons, markdown};
+use crate::{i18n, icons, logos, markdown};
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
@@ -24,6 +24,7 @@ pub fn configure() -> ApplicationBuilder {
         .with_views(|views, _| {
             views.minijinja(|environment| {
                 environment.add_function("icon", icons::icon);
+                environment.add_function("logo", logos::logo);
                 environment.add_function("t", i18n::template_function);
                 environment.add_filter("t", i18n::template_filter);
                 environment.add_filter("markdown", markdown::filter);

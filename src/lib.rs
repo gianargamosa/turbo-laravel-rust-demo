@@ -9,6 +9,7 @@ pub mod i18n;
 pub mod icons;
 pub mod knowledge;
 pub mod listeners;
+pub mod logos;
 pub mod markdown;
 pub mod models;
 pub mod routes;
