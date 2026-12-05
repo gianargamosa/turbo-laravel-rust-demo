@@ -1,31 +1,30 @@
-{% extends "layouts.app" %}
-{% import "turbo::macros" as turbo %}
+@extends ('layouts.app')
 
-{% block title %}{{ t("posts.index.title") }} - {{ app_name }}{% endblock %}
+@block ('title'){{ t('posts.index.title') }} - {{ app_name }}@endblock
 
-{% block content %}
-    {{ turbo.stream_from("posts", type="public") }}
+@block ('content')
+    <x-turbo.stream-from channel="posts" type="public" />
 
     <main class="mx-auto max-w-2xl px-6 py-12 text-foreground">
         <header class="mb-8 flex items-center justify-between">
-            <h1 class="text-2xl font-semibold">{{ t("posts.index.title") }}</h1>
+            <h1 class="text-2xl font-semibold">{{ t('posts.index.title') }}</h1>
             <a
-                href="{{ route("posts::create") }}"
+                href="{{ route('posts::create') }}"
                 data-turbo-frame="new_post"
                 class="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-            >{{ t("posts.index.new_post") }}</a>
+            >{{ t('posts.index.new_post') }}</a>
         </header>
 
-        {{ turbo.frame("new_post") }}
+        <x-turbo.frame id="new_post"></x-turbo.frame>
 
         <div id="posts" class="flex flex-col gap-4">
-            {% for post in posts %}
-                {% include "posts._post" %}
-            {% endfor %}
+            @for (post of posts)
+                @include ('posts._post')
+            @endfor
         </div>
 
-        {% if not posts %}
-            <p class="text-sm text-muted-foreground">{{ t("posts.index.empty") }}</p>
-        {% endif %}
+        @if (!posts)
+            <p class="text-sm text-muted-foreground">{{ t('posts.index.empty') }}</p>
+        @endif
     </main>
-{% endblock %}
+@endblock

@@ -1,26 +1,28 @@
-{% extends "layouts.app" %}
+@extends ('layouts.app')
 
-{% block content %}
-    {#- The Livewire starter kit's "simple" auth layout, with its Flux styling. -#}
+@block ('content')
+    {{-- The Livewire starter kit's "simple" auth layout, with its Flux styling. --}}
     <div class="flex min-h-svh flex-col bg-background p-6 md:p-10">
         <div class="flex items-center justify-between gap-4">
             <a href="/">
                 <img src="/images/synopsis.svg" alt="{{ app_name }}" class="h-7 w-auto">
             </a>
-            {% block corner %}{% endblock %}
+            @block ('corner')
+            @endblock
         </div>
 
         <div class="flex w-full max-w-sm flex-1 flex-col justify-center self-center py-10">
             <div class="flex flex-col gap-6">
                 <div class="flex w-full flex-col text-center">
-                    <h1 class="text-xl font-medium text-foreground">{% block heading %}{% endblock %}</h1>
-                    <p class="mt-2 text-sm text-muted-foreground">{% block description %}{% endblock %}</p>
+                    <h1 class="text-xl font-medium text-foreground">@block ('heading')@endblock</h1>
+                    <p class="mt-2 text-sm text-muted-foreground">@block ('description')@endblock</p>
                 </div>
 
-                {% block form %}{% endblock %}
+                @block ('form')
+                @endblock
 
-                <p class="space-x-1 text-center text-sm text-muted-foreground">{% block switch %}{% endblock %}</p>
+                <p class="space-x-1 text-center text-sm text-muted-foreground">@block ('switch')@endblock</p>
             </div>
         </div>
     </div>
-{% endblock %}
+@endblock

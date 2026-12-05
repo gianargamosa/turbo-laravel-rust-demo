@@ -1,16 +1,13 @@
-{% extends "layouts.app" %}
-{% import "turbo::macros" as turbo %}
+@extends ('layouts.app')
 
-{% block title %}{{ t("posts.edit.page_title", title=post.title) }} - {{ app_name }}{% endblock %}
+@block ('title'){{ t('posts.edit.page_title', { title: post.title }) }} - {{ app_name }}@endblock
 
-{% block content %}
+@block ('content')
     <main class="mx-auto max-w-2xl px-6 py-12 text-foreground">
-        <h1 class="mb-6 text-2xl font-semibold">{{ t("posts.edit.heading") }}</h1>
+        <h1 class="mb-6 text-2xl font-semibold">{{ t('posts.edit.heading') }}</h1>
 
-        {% call turbo.frame(dom_id("post", post)) %}
-            {% with action = route("posts::update", post), method = "PATCH", cancel = route("posts::show", post) %}
-                {% include "posts._form" %}
-            {% endwith %}
-        {% endcall %}
+        <x-turbo.frame :id="dom_id('post', post)">
+            @include ('posts._form', { action: route('posts::update', post), method: 'PATCH', cancel: route('posts::show', post) })
+        </x-turbo.frame>
     </main>
-{% endblock %}
+@endblock

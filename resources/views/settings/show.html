@@ -1,66 +1,67 @@
-{% extends "layouts.shell" %}
+@extends ('layouts.shell')
 
-{% block title %}{{ t("settings.title") }} - {{ app_name }}{% endblock %}
+@block ('title'){{ t('settings.title') }} - {{ app_name }}@endblock
 
-{% block main %}
+@block ('main')
     <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-border px-6">
-        {% include "layouts._header" %}
-        {{ icon("settings", class="size-[18px] shrink-0") }}
-        <h1 class="font-medium">{{ t("settings.title") }}</h1>
+        @include ('layouts._header')
+        {{ icon('settings', { class: 'size-[18px] shrink-0' }) }}
+        <h1 class="font-medium">{{ t('settings.title') }}</h1>
     </header>
 
     <div class="overflow-y-auto">
         <div class="mx-auto max-w-2xl space-y-10 px-8 py-12">
             <section>
-                <h2 class="font-medium">{{ t("settings.profile.title") }}</h2>
-                <p class="mt-1 text-muted-foreground">{{ t("settings.profile.description") }}</p>
-                {%- set password_error = error("password", form="profile") %}
-                <form action="{{ route("profile::update") }}" method="POST" class="mt-4 space-y-6"
+                <h2 class="font-medium">{{ t('settings.profile.title') }}</h2>
+                <p class="mt-1 text-muted-foreground">{{ t('settings.profile.description') }}</p>
+                @let password_error = error('password', { form: 'profile' })
+
+                <form action="{{ route('profile::update') }}" method="POST" class="mt-4 space-y-6"
                       data-controller="profile-form" data-action="submit->profile-form#submit"
-                      data-profile-form-email-value="{{ user.email }}" data-profile-form-open-value="{{ "true" if password_error else "false" }}">
+                      data-profile-form-email-value="{{ user.email }}" data-profile-form-open-value="{{ password_error ? 'true' : 'false' }}">
                     {{ csrf_field() }}
-                    <input type="hidden" name="_method" value="PUT">
+                    {{ method_field('PUT') }}
                     <input type="hidden" name="_form" value="profile">
 
-                    {% with name = "name", label = t("settings.profile.name"), value = user.name, autocomplete = "name", required = true, form = "profile" %}{% include "_field" %}{% endwith %}
-                    {% with name = "email", label = t("settings.profile.email"), type = "email", value = user.email, autocomplete = "email", required = true, form = "profile", attrs = 'data-profile-form-target="email"' %}{% include "_field" %}{% endwith %}
+                    <x-field name="name" :label="t('settings.profile.name')" :value="user.name" autocomplete="name" required form="profile" />
+                    <x-field name="email" :label="t('settings.profile.email')" type="email" :value="user.email" autocomplete="email" required form="profile" data-profile-form-target="email" />
 
-                    <button type="submit" class="h-9 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90">{{ t("settings.profile.submit") }}</button>
+                    <button type="submit" class="h-9 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90">{{ t('settings.profile.submit') }}</button>
 
                     <dialog data-profile-form-target="dialog" data-action="close->profile-form#closed click->profile-form#closeOnBackdrop"
                             aria-labelledby="confirm_password_title" aria-describedby="confirm_password_description"
                             class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-xl border border-border bg-background p-0 text-foreground shadow-xl backdrop:bg-black/30">
                         <div class="p-5">
-                            <h2 id="confirm_password_title" class="text-[15px] font-semibold">{{ t("settings.profile.confirm.title") }}</h2>
-                            <p id="confirm_password_description" class="mt-1.5 text-sm text-muted-foreground">{{ t("settings.profile.confirm.description") }}</p>
+                            <h2 id="confirm_password_title" class="text-[15px] font-semibold">{{ t('settings.profile.confirm.title') }}</h2>
+                            <p id="confirm_password_description" class="mt-1.5 text-sm text-muted-foreground">{{ t('settings.profile.confirm.description') }}</p>
                             <div class="mt-4">
-                                {% with name = "password", id = "profile_password", label = t("settings.profile.confirm.password"), type = "password", autocomplete = "current-password", required = true, disabled = true, form = "profile", attrs = 'data-profile-form-target="password"' %}{% include "_field" %}{% endwith %}
+                                <x-field name="password" id="profile_password" :label="t('settings.profile.confirm.password')" type="password" autocomplete="current-password" required disabled form="profile" data-profile-form-target="password" />
                             </div>
                         </div>
                         <div class="flex justify-end gap-2 rounded-b-xl border-t border-border bg-muted px-5 py-3">
                             <button type="button" data-action="profile-form#cancel"
-                                    class="rounded-lg border border-border bg-background px-3.5 py-1.5 text-sm font-medium hover:bg-accent">{{ t("settings.profile.confirm.cancel") }}</button>
+                                    class="rounded-lg border border-border bg-background px-3.5 py-1.5 text-sm font-medium hover:bg-accent">{{ t('settings.profile.confirm.cancel') }}</button>
                             <button type="submit"
-                                    class="rounded-lg bg-primary px-3.5 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">{{ t("settings.profile.confirm.submit") }}</button>
+                                    class="rounded-lg bg-primary px-3.5 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">{{ t('settings.profile.confirm.submit') }}</button>
                         </div>
                     </dialog>
                 </form>
             </section>
 
             <section>
-                <h2 class="font-medium">{{ t("settings.password.title") }}</h2>
-                <p class="mt-1 text-muted-foreground">{{ t("settings.password.description") }}</p>
-                <form action="{{ route("password::update") }}" method="POST" class="mt-4 space-y-6">
+                <h2 class="font-medium">{{ t('settings.password.title') }}</h2>
+                <p class="mt-1 text-muted-foreground">{{ t('settings.password.description') }}</p>
+                <form action="{{ route('password::update') }}" method="POST" class="mt-4 space-y-6">
                     {{ csrf_field() }}
-                    <input type="hidden" name="_method" value="PUT">
+                    {{ method_field('PUT') }}
 
-                    {% with name = "current_password", label = t("settings.password.current"), type = "password", autocomplete = "current-password", required = true %}{% include "_field" %}{% endwith %}
-                    {% with name = "password", label = t("settings.password.new"), type = "password", autocomplete = "new-password", required = true %}{% include "_field" %}{% endwith %}
-                    {% with name = "password_confirmation", label = t("settings.password.confirmation"), type = "password", autocomplete = "new-password", required = true %}{% include "_field" %}{% endwith %}
+                    <x-field name="current_password" :label="t('settings.password.current')" type="password" autocomplete="current-password" required />
+                    <x-field name="password" :label="t('settings.password.new')" type="password" autocomplete="new-password" required />
+                    <x-field name="password_confirmation" :label="t('settings.password.confirmation')" type="password" autocomplete="new-password" required />
 
-                    <button type="submit" class="h-9 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90">{{ t("settings.password.submit") }}</button>
+                    <button type="submit" class="h-9 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90">{{ t('settings.password.submit') }}</button>
                 </form>
             </section>
         </div>
     </div>
-{% endblock %}
+@endblock

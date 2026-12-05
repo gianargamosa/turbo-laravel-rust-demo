@@ -18,6 +18,12 @@ async fn signing_up_sends_a_verification_link(app: Application) -> laravel::Resu
         .assert_redirect_to("/verify-email");
 
     mail.assert_queued_where::<VerificationEmail>(|sent| sent.has_to("ada@example.com"));
+    let email = &mail.queued::<VerificationEmail>()[0];
+    let html = email.html().expect("an HTML body");
+    assert!(html.contains("<h1>Verify your email address</h1>"), "{html}");
+    assert!(html.contains("If the button doesn&#039;t work"), "{html}");
+    assert!(html.contains(r#"class="button button-primary""#), "{html}");
+    assert!(email.text().is_some_and(|text| text.contains("Verify email address")));
 
     Ok(())
 }

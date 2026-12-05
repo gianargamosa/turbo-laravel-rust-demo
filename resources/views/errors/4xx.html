@@ -1,12 +1,12 @@
-{% extends "layouts.app" %}
+@extends ('layouts.app')
 
-{% block title %}{{ status }} - {{ app_name }}{% endblock %}
+@block ('title'){{ status }} - {{ app_name }}@endblock
 
-{% block content %}
+@block ('content')
     <div class="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
         <main class="flex items-center gap-4 text-muted-foreground">
             <span class="border-r border-border pr-4 text-lg font-medium text-foreground">{{ status }}</span>
             <p class="text-sm">{{ message }}</p>
         </main>
     </div>
-{% endblock %}
+@endblock

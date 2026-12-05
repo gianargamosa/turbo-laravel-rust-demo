@@ -3,11 +3,12 @@ use laravel::{Application, model};
 
 use crate::http::forms;
 use crate::http::middleware::example_middleware;
+use crate::i18n;
 use crate::models::User;
 use crate::routes;
 use crate::services::meta::MetaConfig;
 use crate::social::Facebook;
-use crate::{i18n, icons, logos, markdown};
+use crate::views::Stencil;
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
@@ -22,13 +23,7 @@ pub fn configure() -> ApplicationBuilder {
             providers.add(ai::AiServiceProvider);
         })
         .with_views(|views, _| {
-            views.minijinja(|environment| {
-                environment.add_function("icon", icons::icon);
-                environment.add_function("logo", logos::logo);
-                environment.add_function("t", i18n::template_function);
-                environment.add_filter("t", i18n::template_filter);
-                environment.add_filter("markdown", markdown::filter);
-            });
+            views.engine("html", Stencil::new());
         })
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();

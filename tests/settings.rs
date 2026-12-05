@@ -14,6 +14,8 @@ async fn settings_show_the_signed_in_account(app: Application) -> laravel::Resul
         .assert_see(&user.email)
         .assert_see("Update password")
         .assert_see_html(r#"name="current_password""#)
+        .assert_see_html(r#"<input type="hidden" name="_method" value="PUT">"#)
+        .assert_see_html(r#"data-profile-form-target="email" type="email""#)
         .assert_dont_see("provider");
 
     Ok(())

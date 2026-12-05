@@ -1,14 +1,14 @@
-{#- A source's status as a small badge. -#}
-{%- if source.status == "ready" -%}
+{{-- A source's status as a small badge. --}}
+@if (source.status == 'ready')
     <span class="inline-flex shrink-0 items-center gap-1 rounded-md bg-emerald-50 px-1.5 py-0.5 text-xs text-emerald-700">
-        {{ icon("circle-check", class="size-3 shrink-0") }} {{ t("knowledge.status.ready") }}
+        {{ icon('circle-check', { class: 'size-3 shrink-0' }) }} {{ t('knowledge.status.ready') }}
     </span>
-{%- elif source.status == "failed" -%}
+@elseif (source.status == 'failed')
     <span class="inline-flex shrink-0 items-center gap-1 rounded-md bg-destructive/10 px-1.5 py-0.5 text-xs text-destructive">
-        {{ icon("triangle-alert", class="size-3 shrink-0") }} {{ t("knowledge.status.failed") }}
+        {{ icon('triangle-alert', { class: 'size-3 shrink-0' }) }} {{ t('knowledge.status.failed') }}
     </span>
-{%- else -%}
+@else
     <span class="inline-flex shrink-0 items-center gap-1 rounded-md bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">
-        {{ icon("loader", class="size-3 animate-spin shrink-0") }} {{ t("knowledge.status." ~ source.status) }}
+        {{ icon('loader', { class: 'size-3 animate-spin shrink-0' }) }} {{ t('knowledge.status.' + source.status) }}
     </span>
-{%- endif -%}
+@endif

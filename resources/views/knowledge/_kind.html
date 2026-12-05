@@ -1,8 +1,8 @@
-{#- What a source is, as an icon and a few words. -#}
-{%- if source.kind == "url" -%}
-    {{ icon("globe", class=icon_class) }}
-{%- elif source.kind == "file" -%}
-    {{ icon("file-text", class=icon_class) }}
-{%- else -%}
-    {{ icon("type", class=icon_class) }}
-{%- endif -%}
+{{-- What a source is, as an icon and a few words. --}}
+@if (source.kind == 'url')
+    {{ icon('globe', { class: icon_class }) }}
+@elseif (source.kind == 'file')
+    {{ icon('file-text', { class: icon_class }) }}
+@else
+    {{ icon('type', { class: icon_class }) }}
+@endif

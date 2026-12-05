@@ -1,0 +1,16 @@
+{{-- <x-mail.button url="…">Label</x-mail.button>, or color="secondary" for the outlined one. Each
+     variant's styles are written out in full, since mail clients only read inline styles. --}}
+<table class="action" align="{{ align ?? 'left' }}" cellpadding="0" cellspacing="0" role="presentation" style="margin: 8px 0 24px;">
+<tr>
+@if (color == 'secondary')
+<td class="button-cell" align="center" bgcolor="#ffffff" style="border-radius: 6px; background-color: #ffffff; border: 1px solid #e4e4e7;">
+<a href="{{ url }}" class="button button-secondary" target="_blank" rel="noopener" style="display: inline-block; padding: 12px 20px; border-radius: 6px; color: #09090b; font-size: 14px; font-weight: 600; line-height: 1; text-decoration: none;">{{ slot }}</a>
+</td>
+@else
+<td class="button-cell" align="center" bgcolor="#09090b" style="border-radius: 6px; background-color: #09090b;">
+<a href="{{ url }}" class="button button-primary" target="_blank" rel="noopener" style="display: inline-block; padding: 12px 20px; border-radius: 6px; color: #ffffff; font-size: 14px; font-weight: 600; line-height: 1; text-decoration: none;">{{ slot }}</a>
+</td>
+@endif
+</tr>
+</table>
+<div style="clear: both; line-height: 0; font-size: 0;">&nbsp;</div>

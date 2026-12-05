@@ -1,34 +1,33 @@
-{% extends "layouts.shell" %}
+@extends ('layouts.shell')
 
-{% block title %}{{ t("knowledge.edit.title", title=source.title) }} - {{ app_name }}{% endblock %}
+@block ('title'){{ t('knowledge.edit.title', { title: source.title }) }} - {{ app_name }}@endblock
 
-
-{% block main %}
+@block ('main')
     <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-border px-6">
-        {% include "layouts._header" %}
-        <a href="{{ route("knowledge::show", source) }}" class="grid size-8 place-items-center rounded-lg text-foreground/80 hover:bg-accent" aria-label="{{ t("knowledge.edit.back") }}">
-            {{ icon("arrow-left", class="size-[18px] shrink-0") }}
+        @include ('layouts._header')
+        <a href="{{ route('knowledge::show', source) }}" class="grid size-8 place-items-center rounded-lg text-foreground/80 hover:bg-accent" aria-label="{{ t('knowledge.edit.back') }}">
+            {{ icon('arrow-left', { class: 'size-[18px] shrink-0' }) }}
         </a>
-        <h1 class="truncate font-medium">{{ t("knowledge.edit.heading") }}</h1>
+        <h1 class="truncate font-medium">{{ t('knowledge.edit.heading') }}</h1>
     </header>
 
     <div class="overflow-y-auto">
-        <form action="{{ route("knowledge::update", source) }}" method="POST" class="mx-auto max-w-2xl space-y-8 px-8 py-12">
+        <form action="{{ route('knowledge::update', source) }}" method="POST" class="mx-auto max-w-2xl space-y-8 px-8 py-12">
             {{ csrf_field() }}
-            <input type="hidden" name="_method" value="PUT">
+            {{ method_field('PUT') }}
 
-            {% with name = "title", label = t("knowledge.fields.title"), value = source.title %}{% include "_field" %}{% endwith %}
+            <x-field name="title" :label="t('knowledge.fields.title')" :value="source.title" />
 
-            {% if source.kind == "text" %}
-                {% with name = "body", label = t("knowledge.fields.text"), value = source.body, type = "textarea", rows = 16 %}{% include "_field" %}{% endwith %}
-            {% elif source.kind == "url" %}
-                {% with name = "url", label = t("knowledge.fields.url"), value = source.url, type = "url" %}{% include "_field" %}{% endwith %}
-            {% endif %}
+            @if (source.kind == 'text')
+                <x-field name="body" :label="t('knowledge.fields.text')" :value="source.body" type="textarea" :rows="16" />
+            @elseif (source.kind == 'url')
+                <x-field name="url" :label="t('knowledge.fields.url')" :value="source.url" type="url" />
+            @endif
 
             <div class="flex items-center gap-4">
-                <button type="submit" class="h-9 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90">{{ t("knowledge.edit.submit") }}</button>
-                <a href="{{ route("knowledge::show", source) }}" class="text-sm text-muted-foreground hover:text-foreground">{{ t("knowledge.cancel") }}</a>
+                <button type="submit" class="h-9 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90">{{ t('knowledge.edit.submit') }}</button>
+                <a href="{{ route('knowledge::show', source) }}" class="text-sm text-muted-foreground hover:text-foreground">{{ t('knowledge.cancel') }}</a>
             </div>
         </form>
     </div>
-{% endblock %}
+@endblock

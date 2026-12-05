@@ -2,21 +2,21 @@
 //! inline `<svg>`:
 //!
 //! ```html
-//! {{ icon("house") }}
-//! {{ icon("loader", class="size-4 animate-spin", stroke_width=2) }}
-//! {{ icon("trash", size=16, stroke="red", aria_label="Delete", aria_hidden=false) }}
+//! {{ icon('house') }}
+//! {{ icon('loader', { class: 'size-4 animate-spin', stroke_width: 2 }) }}
+//! {{ icon('trash', { size: 16, stroke: 'red', aria_label: 'Delete', aria_hidden: false }) }}
 //! ```
 //!
-//! Every keyword argument is an SVG attribute, with underscores as dashes, and replaces the
-//! default of the same name. `false` or `none` leaves an attribute out, and `true` writes it bare.
+//! Every option is an SVG attribute, with underscores as dashes, and replaces the default of
+//! the same name. `false` or `null` leaves an attribute out, and `true` writes it bare.
 //! `size` sets both `width` and `height`. The default `class` is `size-4`, after which the icon
 //! keeps Lucide's own `lucide lucide-{name}` classes.
 
 use std::fmt::Write;
 
 use laravel::embed::Embedded;
-use laravel::view::minijinja::value::{Kwargs, ValueKind};
-use laravel::view::minijinja::{Error, ErrorKind, Value};
+use serde_json::Value as Json;
+use stencil::Value;
 
 /// The icons from the `lucide-static` npm package, embedded so a deployed binary has them.
 static LUCIDE: Embedded = laravel::embed!("node_modules/lucide-static/icons");
@@ -35,7 +35,11 @@ const DEFAULTS: [(&str, &str); 10] = [
     ("aria-hidden", "true"),
 ];
 
-pub fn icon(name: &str, attributes: Kwargs) -> Result<Value, Error> {
+pub fn icon<'a>(args: &[Value<'a>]) -> Result<Value<'a>, String> {
+    let name = args
+        .first()
+        .and_then(Value::as_str)
+        .ok_or("`icon` needs an icon's name")?;
     let children = children(name)?;
     let mut svg: Vec<(String, Option<String>)> = DEFAULTS
         .iter()
@@ -43,16 +47,14 @@ pub fn icon(name: &str, attributes: Kwargs) -> Result<Value, Error> {
         .collect();
     let mut class = "size-4".to_owned();
 
-    for key in attributes.args() {
-        let value: Value = attributes.get(key)?;
-
-        match key {
-            "class" => class = value.to_string(),
+    for (key, value) in options(args.get(1), "icon")? {
+        match key.as_str() {
+            "class" => class = attribute(value).unwrap_or_default(),
             "size" => {
-                set(&mut svg, "width", attribute(&value));
-                set(&mut svg, "height", attribute(&value));
+                set(&mut svg, "width", attribute(value));
+                set(&mut svg, "height", attribute(value));
             }
-            _ => set(&mut svg, &key.replace('_', "-"), attribute(&value)),
+            _ => set(&mut svg, &key.replace('_', "-"), attribute(value)),
         }
     }
 
@@ -67,17 +69,30 @@ pub fn icon(name: &str, attributes: Kwargs) -> Result<Value, Error> {
     }
     write!(html, ">{children}</svg>").expect("writing to a String can't fail");
 
-    Ok(Value::from_safe_string(html))
+    Ok(Value::safe(html))
+}
+
+/// A helper's options, the object after its other arguments.
+pub(crate) fn options<'v>(
+    value: Option<&'v Value<'_>>,
+    helper: &str,
+) -> Result<impl Iterator<Item = (&'v String, &'v Json)>, String> {
+    let entries = match value.map(|value| (value, value.as_json())) {
+        None => None,
+        Some((_, Some(Json::Object(entries)))) => Some(entries),
+        Some((value, _)) if value.is_null() => None,
+        Some(_) => {
+            return Err(format!(
+                "`{helper}` takes its options as an object, as in `{{ class: 'size-4' }}`"
+            ));
+        }
+    };
+    Ok(entries.into_iter().flatten())
 }
 
 /// The shapes inside the icon's `<svg>`, without the file's whitespace.
-fn children(name: &str) -> Result<String, Error> {
-    let unknown = || {
-        Error::new(
-            ErrorKind::InvalidOperation,
-            format!("there's no Lucide icon called `{name}`"),
-        )
-    };
+fn children(name: &str) -> Result<String, String> {
+    let unknown = || format!("there's no Lucide icon called `{name}`");
 
     if !name
         .bytes()
@@ -100,12 +115,12 @@ fn children(name: &str) -> Result<String, Error> {
 }
 
 /// An attribute's value: `None` leaves it out, and an empty value writes it bare.
-fn attribute(value: &Value) -> Option<String> {
-    match value.kind() {
-        ValueKind::Undefined | ValueKind::None => None,
-        ValueKind::Bool if value.is_true() => Some(String::new()),
-        ValueKind::Bool => None,
-        _ => Some(value.to_string()),
+fn attribute(value: &Json) -> Option<String> {
+    match value {
+        Json::Null | Json::Bool(false) => None,
+        Json::Bool(true) => Some(String::new()),
+        Json::String(text) => Some(text.clone()),
+        other => Some(other.to_string()),
     }
 }
 

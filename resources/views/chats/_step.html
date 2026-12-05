@@ -1,24 +1,28 @@
-{#- Each step but the last has a dashed line down to the next, under its icon. -#}
+{{-- Each step but the last has a dashed line down to the next, under its icon. --}}
 <li id="{{ id }}" class="relative flex items-center gap-3 pb-5 before:absolute before:top-6 before:bottom-1 before:left-[7.5px] before:border-l before:border-dashed before:border-input last:pb-0 last:before:hidden">
-    {% if result is none %}
-        {{ icon("loader", class="size-4 animate-spin text-muted-foreground shrink-0") }}
-    {% elif result.is_error %}
-        {{ icon("x", class="size-4 text-destructive shrink-0") }}
-    {% else %}
-        {{ icon("check", class="size-4 shrink-0") }}
-    {% endif %}
+    @if (result == null)
+        {{ icon('loader', { class: 'size-4 animate-spin text-muted-foreground shrink-0' }) }}
+    @elseif (result.is_error)
+        {{ icon('x', { class: 'size-4 text-destructive shrink-0' }) }}
+    @else
+        {{ icon('check', { class: 'size-4 shrink-0' }) }}
+    @endif
+    @let running = result == null
     <span class="min-w-0 truncate">
         <span>
-            {%- if call.name == "list_posts" -%}
-                {{ t("chats.step.list_posts.running" if result is none else "chats.step.list_posts.done") }}
-            {%- elif call.name == "search_knowledge" -%}
-                {{ t("chats.step.search_knowledge.running" if result is none else "chats.step.search_knowledge.done", query=call.input.query) }}
-            {%- elif call.name == "read_post" -%}
-                {{ t("chats.step.read_post.running" if result is none else "chats.step.read_post.done", id=call.input.id) }}
-            {%- else -%}
+            @switch (call.name)
+            @case ('list_posts')
+                {{ t(running ? 'chats.step.list_posts.running' : 'chats.step.list_posts.done') }}
+            @case ('search_knowledge')
+                {{ t(running ? 'chats.step.search_knowledge.running' : 'chats.step.search_knowledge.done', { query: call.input.query }) }}
+            @case ('read_post')
+                {{ t(running ? 'chats.step.read_post.running' : 'chats.step.read_post.done', { id: call.input.id }) }}
+            @default
                 {{ call.name }}
-            {%- endif -%}
+            @endswitch
         </span>
-        {%- if summary %}<span class="ml-2 text-muted-foreground">{{ summary }}</span>{% endif %}
+        @if (summary)
+        <span class="ml-2 text-muted-foreground">{{ summary }}</span>
+        @endif
     </span>
 </li>

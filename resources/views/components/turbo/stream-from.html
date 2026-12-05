@@ -1,0 +1,3 @@
+{{-- <x-turbo.stream-from channel="users.1.chats" />: Turbo streams broadcast on a channel, private by default. --}}
+@props ({ channel: null, type: 'private' })
+<turbo-echo-stream-source channel="{{ channel }}" type="{{ type }}"{{ attrs(attributes) }}></turbo-echo-stream-source>

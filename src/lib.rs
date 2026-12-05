@@ -18,6 +18,7 @@ pub mod seeders;
 pub mod services;
 pub mod social;
 pub mod testing;
+pub mod views;
 
 pub use app::{configure, create};
 

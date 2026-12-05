@@ -1,16 +1,14 @@
 use app::logos::logo;
-use laravel::view::minijinja::Value;
-use laravel::view::minijinja::value::Kwargs;
+use serde_json::{Value as Json, json};
+use stencil::Value;
 
-fn render(name: &str, attributes: &[(&str, Value)]) -> String {
-    let attributes = Kwargs::from_iter(attributes.iter().map(|(key, value)| (*key, value.clone())));
-
-    logo(name, attributes).unwrap().to_string()
+fn render(name: &str, options: Json) -> String {
+    logo(&[Value::from(name), Value::owned(options)]).unwrap().to_text()
 }
 
 #[test]
 fn renders_a_provider_logo_as_inline_svg() {
-    let svg = render("openai", &[]);
+    let svg = render("openai", json!(null));
 
     assert!(
         svg.starts_with(r#"<svg class="size-4" viewBox="0 0 24 24" fill="currentColor""#),
@@ -22,7 +20,7 @@ fn renders_a_provider_logo_as_inline_svg() {
 
 #[test]
 fn drops_the_files_own_sizing_and_title() {
-    let svg = render("claude-color", &[("class", Value::from("size-5 shrink-0"))]);
+    let svg = render("claude-color", json!({ "class": "size-5 shrink-0" }));
 
     assert!(svg.starts_with(r#"<svg class="size-5 shrink-0""#), "{svg}");
     assert!(svg.contains(r#"aria-hidden="true""#));
@@ -44,12 +42,13 @@ fn every_provider_has_its_logo() {
         "openrouter-color",
         "xai",
     ] {
-        render(name, &[]);
+        render(name, json!(null));
     }
 }
 
 #[test]
 fn an_unknown_logo_is_an_error() {
-    assert!(logo("skynet", Kwargs::from_iter(std::iter::empty::<(&str, Value)>())).is_err());
-    assert!(logo("../secrets", Kwargs::from_iter(std::iter::empty::<(&str, Value)>())).is_err());
+    assert!(logo(&[Value::from("skynet")]).is_err());
+    assert!(logo(&[Value::from("../secrets")]).is_err());
+    assert!(logo(&[Value::from("openai"), Value::owned(json!({ "size": 4 }))]).is_err());
 }

@@ -1,21 +1,21 @@
-{% extends "auth.layout" %}
+@extends ('auth.layout')
 
-{% block title %}{{ t("auth.register.title") }} - {{ app_name }}{% endblock %}
-{% block heading %}{{ t("auth.register.heading") }}{% endblock %}
-{% block description %}{{ t("auth.register.description") }}{% endblock %}
+@block ('title'){{ t('auth.register.title') }} - {{ app_name }}@endblock
+@block ('heading'){{ t('auth.register.heading') }}@endblock
+@block ('description'){{ t('auth.register.description') }}@endblock
 
-{% block form %}
-    <form action="{{ route("registrations::store") }}" method="POST" class="flex flex-col gap-6">
+@block ('form')
+    <form action="{{ route('registrations::store') }}" method="POST" class="flex flex-col gap-6">
         {{ csrf_field() }}
-        {% with name = "email", label = t("auth.fields.email.label"), type = "email", placeholder = "email@example.com", autocomplete = "email", autofocus = true, required = true %}{% include "_field" %}{% endwith %}
-        {% with name = "password", label = t("auth.fields.password.label"), type = "password", placeholder = t("auth.fields.password.placeholder"), autocomplete = "new-password", required = true %}{% include "_field" %}{% endwith %}
-        {% with name = "password_confirmation", label = t("auth.fields.password_confirmation.label"), type = "password", placeholder = t("auth.fields.password_confirmation.placeholder"), autocomplete = "new-password", required = true %}{% include "_field" %}{% endwith %}
+        <x-field name="email" :label="t('auth.fields.email.label')" type="email" placeholder="email@example.com" autocomplete="email" autofocus required />
+        <x-field name="password" :label="t('auth.fields.password.label')" type="password" :placeholder="t('auth.fields.password.placeholder')" autocomplete="new-password" required />
+        <x-field name="password_confirmation" :label="t('auth.fields.password_confirmation.label')" type="password" :placeholder="t('auth.fields.password_confirmation.placeholder')" autocomplete="new-password" required />
 
-        {% with label = t("auth.register.submit") %}{% include "auth._button" %}{% endwith %}
+        @include ('auth._button', { label: t('auth.register.submit') })
     </form>
-{% endblock %}
+@endblock
 
-{% block switch %}
-    <span>{{ t("auth.register.have_account") }}</span>
-    <a href="{{ route("sessions::create") }}" class="font-medium text-foreground underline decoration-foreground/20 underline-offset-[6px] hover:decoration-current">{{ t("auth.register.log_in") }}</a>
-{% endblock %}
+@block ('switch')
+    <span>{{ t('auth.register.have_account') }}</span>
+    <a href="{{ route('sessions::create') }}" class="font-medium text-foreground underline decoration-foreground/20 underline-offset-[6px] hover:decoration-current">{{ t('auth.register.log_in') }}</a>
+@endblock

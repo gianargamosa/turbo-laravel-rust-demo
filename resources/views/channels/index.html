@@ -1,68 +1,68 @@
-{% extends "layouts.shell" %}
+@extends ('layouts.shell')
 
-{% block title %}{{ t("channels.index.title") }} - {{ app_name }}{% endblock %}
+@block ('title'){{ t('channels.index.title') }} - {{ app_name }}@endblock
 
-{% block main %}
+@block ('main')
     <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-border px-6">
-        {% include "layouts._header" %}
-        {{ icon("layout-grid-plus", class="size-[18px] shrink-0") }}
-        <h1 class="font-medium">{{ t("channels.index.title") }}</h1>
-        {% if configured %}
-            <a href="{{ route("channels::create") }}" data-turbo="false" class="ml-auto flex h-8 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90">
-                {{ icon("plug", class="size-4 shrink-0") }} {{ t("channels.index.connect") }}
+        @include ('layouts._header')
+        {{ icon('layout-grid-plus', { class: 'size-[18px] shrink-0' }) }}
+        <h1 class="font-medium">{{ t('channels.index.title') }}</h1>
+        @if (configured)
+            <a href="{{ route('channels::create') }}" data-turbo="false" class="ml-auto flex h-8 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+                {{ icon('plug', { class: 'size-4 shrink-0' }) }} {{ t('channels.index.connect') }}
             </a>
-        {% endif %}
+        @endif
     </header>
 
     <div class="overflow-y-auto">
         <div class="mx-auto max-w-2xl space-y-10 px-8 py-12">
             <section>
-                <h2 class="font-medium">{{ t("channels.index.accounts") }}</h2>
-                <p class="mt-1 text-muted-foreground">{{ t("channels.index.intro") }}</p>
+                <h2 class="font-medium">{{ t('channels.index.accounts') }}</h2>
+                <p class="mt-1 text-muted-foreground">{{ t('channels.index.intro') }}</p>
 
-                {% if channels %}
+                @if (channels)
                     <ul id="channels" class="mt-4 divide-y divide-border rounded-xl border border-border">
-                        {% for channel in channels %}
-                            <li id="{{ dom_id("channel", channel) }}" class="flex items-center gap-3 px-4 py-3">
-                                {% include "channels._platform" %}
+                        @for (channel of channels)
+                            <li id="{{ dom_id('channel', channel) }}" class="flex items-center gap-3 px-4 py-3">
+                                @include ('channels._platform')
                                 <span class="min-w-0 flex-1">
                                     <span class="block truncate font-medium">{{ channel.name }}</span>
-                                    <span class="block truncate text-sm text-muted-foreground">{{ t("channels.platform." ~ channel.platform) }}</span>
+                                    <span class="block truncate text-sm text-muted-foreground">{{ t('channels.platform.' + channel.platform) }}</span>
                                 </span>
-                                <form action="{{ route("channels::destroy", channel) }}" method="POST"
-                                      data-turbo-confirm="{{ t("channels.index.disconnect.confirm", name=channel.name) }}"
-                                      data-confirm-title="{{ t("channels.index.disconnect.title") }}" data-confirm-button="{{ t("channels.index.disconnect.button") }}">
+                                <form action="{{ route('channels::destroy', channel) }}" method="POST"
+                                      data-turbo-confirm="{{ t('channels.index.disconnect.confirm', { name: channel.name }) }}"
+                                      data-confirm-title="{{ t('channels.index.disconnect.title') }}" data-confirm-button="{{ t('channels.index.disconnect.button') }}">
                                     {{ csrf_field() }}
-                                    <input type="hidden" name="_method" value="DELETE">
+                                    {{ method_field('DELETE') }}
                                     <button type="submit" class="grid size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-destructive"
-                                            aria-label="{{ t("channels.index.disconnect.label", name=channel.name) }}">
-                                        {{ icon("unplug", class="size-4 shrink-0") }}
+                                            aria-label="{{ t('channels.index.disconnect.label', { name: channel.name }) }}">
+                                        {{ icon('unplug', { class: 'size-4 shrink-0' }) }}
                                     </button>
                                 </form>
                             </li>
-                        {% endfor %}
+                        @endfor
                     </ul>
-                {% else %}
+                @else
                     <div class="mt-4 rounded-xl border border-dashed border-input px-6 py-10 text-center">
-                        {{ icon("layout-grid-plus", class="mx-auto size-6 text-muted-foreground") }}
-                        <p class="mt-3 font-medium">{{ t("channels.index.empty.title") }}</p>
-                        <p class="mt-1 text-sm text-muted-foreground">{{ t("channels.index.empty.body") }}</p>
-                        {% if configured %}
-                            <a href="{{ route("channels::create") }}" data-turbo="false" class="mt-4 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90">{{ t("channels.index.connect") }}</a>
-                        {% endif %}
+                        {{ icon('layout-grid-plus', { class: 'mx-auto size-6 text-muted-foreground' }) }}
+                        <p class="mt-3 font-medium">{{ t('channels.index.empty.title') }}</p>
+                        <p class="mt-1 text-sm text-muted-foreground">{{ t('channels.index.empty.body') }}</p>
+                        @if (configured)
+                            <a href="{{ route('channels::create') }}" data-turbo="false" class="mt-4 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90">{{ t('channels.index.connect') }}</a>
+                        @endif
                     </div>
-                {% endif %}
+                @endif
             </section>
 
             <section>
-                <h2 class="font-medium">{{ t("channels.index.setup.title") }}</h2>
-                <p class="mt-1 text-muted-foreground">{{ t("channels.index.setup.intro") }}</p>
+                <h2 class="font-medium">{{ t('channels.index.setup.title') }}</h2>
+                <p class="mt-1 text-muted-foreground">{{ t('channels.index.setup.intro') }}</p>
                 <ol class="mt-4 list-decimal space-y-3 pl-5 text-sm text-foreground/80">
-                    <li>{{ t("channels.index.setup.env") }}</li>
-                    <li>{{ t("channels.index.setup.callback") }} <code class="rounded bg-muted px-1.5 py-0.5 break-all">{{ callback_url }}</code></li>
-                    <li>{{ t("channels.index.setup.webhook") }} <code class="rounded bg-muted px-1.5 py-0.5 break-all">{{ webhook_url }}</code></li>
+                    <li>{{ t('channels.index.setup.env') }}</li>
+                    <li>{{ t('channels.index.setup.callback') }} <code class="rounded bg-muted px-1.5 py-0.5 break-all">{{ callback_url }}</code></li>
+                    <li>{{ t('channels.index.setup.webhook') }} <code class="rounded bg-muted px-1.5 py-0.5 break-all">{{ webhook_url }}</code></li>
                 </ol>
             </section>
         </div>
     </div>
-{% endblock %}
+@endblock

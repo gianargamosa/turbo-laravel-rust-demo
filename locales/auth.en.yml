@@ -1,5 +1,7 @@
 _version: 1
 auth:
+    mail:
+        button_fallback: "If the button doesn't work, paste this URL into your browser:"
     flash:
         registered: 'Your account is ready. Check your email to verify it.'
         welcome_back: 'Welcome back, %{name}.'
@@ -54,6 +56,11 @@ auth:
         heading: 'Reset password'
         description: 'Please enter your new password below'
         submit: 'Reset password'
+        mail:
+            heading: 'Reset your password'
+            intro: 'We received a request to reset the password for your %{app} account. Use the button below to choose a new password.'
+            button: 'Reset password'
+            expires: "This link expires in %{minutes} minutes. If you didn't ask to reset your password, you can ignore this email."
     one_time_password:
         title: 'Log in with a one-time password'
         heading: 'Log in with a one-time password'
@@ -80,4 +87,9 @@ auth:
         heading: 'Verify your email'
         description: 'We sent a verification link to %{email}. Open it to start using your account.'
         resend: 'Resend verification email'
+        mail:
+            heading: 'Verify your email address'
+            intro: 'Use the button below to verify the email address for your %{app} account.'
+            button: 'Verify email address'
+            expires: "This link expires in %{minutes} minutes. If you didn't create an account, you can ignore this email."
         log_out: 'Log out'

@@ -31,6 +31,9 @@ async fn users_reset_a_forgotten_password(app: Application) -> laravel::Result<(
 
     let emails = mail.queued::<ResetPasswordEmail>();
     let token = emails[0].mailable().token.clone();
+    let html = emails[0].html().expect("an HTML body");
+    assert!(html.contains("<h1>Reset your password</h1>"), "{html}");
+    assert!(html.contains(&token), "the email links to the reset page");
 
     app.get(format!("/reset-password/{token}?email={}", user.email))
         .await

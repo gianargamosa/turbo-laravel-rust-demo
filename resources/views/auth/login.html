@@ -1,33 +1,34 @@
-{% extends "auth.layout" %}
+@extends ('auth.layout')
 
-{% block title %}{{ t("auth.login.title") }} - {{ app_name }}{% endblock %}
-{% block heading %}{{ t("auth.login.heading") }}{% endblock %}
-{% block description %}{{ t("auth.login.description") }}{% endblock %}
+@block ('title'){{ t('auth.login.title') }} - {{ app_name }}@endblock
+@block ('heading'){{ t('auth.login.heading') }}@endblock
+@block ('description'){{ t('auth.login.description') }}@endblock
 
-{% block form %}
-    <form action="{{ route("sessions::store") }}" method="POST" class="flex flex-col gap-6">
+@block ('form')
+    <form action="{{ route('sessions::store') }}" method="POST" class="flex flex-col gap-6">
         {{ csrf_field() }}
-        {%- set failed = error("email") == "auth.errors.failed" %}
-        {% if failed %}
+        @let failed = error('email') == 'auth.errors.failed'
+        @if (failed)
             <div role="alert" class="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm font-medium text-destructive">
                 <svg class="mt-0.5 size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-                <p>{{ t("auth.errors.failed") }}</p>
+                <p>{{ t('auth.errors.failed') }}</p>
             </div>
-        {% endif %}
-        {% with name = "email", label = t("auth.fields.email.label"), type = "email", placeholder = "email@example.com", autocomplete = "email", autofocus = true, required = true, quiet = failed %}{% include "_field" %}{% endwith %}
-        {% with name = "password", label = t("auth.fields.password.label"), type = "password", placeholder = t("auth.fields.password.placeholder"), autocomplete = "current-password", link = {"href": route("password_reset::create"), "text": t("auth.login.forgot_password")}, required = true, quiet = failed %}{% include "_field" %}{% endwith %}
+        @endif
+        <x-field name="email" :label="t('auth.fields.email.label')" type="email" placeholder="email@example.com" autocomplete="email" autofocus required :quiet="failed" />
+        <x-field name="password" :label="t('auth.fields.password.label')" type="password" :placeholder="t('auth.fields.password.placeholder')" autocomplete="current-password"
+                 :link="{ href: route('password_reset::create'), text: t('auth.login.forgot_password') }" required :quiet="failed" />
 
         <label class="flex items-center gap-2 text-sm font-medium text-foreground">
             <input type="checkbox" name="remember" value="true" class="size-[1.125rem] rounded-[.3rem] border-input accent-primary shadow-xs">
-            {{ t("auth.login.remember") }}
+            {{ t('auth.login.remember') }}
         </label>
 
-        {% with label = t("auth.login.submit") %}{% include "auth._button" %}{% endwith %}
-        <a href="{{ route("one_time_passwords::create") }}" class="-mt-2 text-center text-sm text-muted-foreground underline decoration-foreground/20 underline-offset-[6px] hover:decoration-current">{{ t("auth.login.one_time_password") }}</a>
+        @include ('auth._button', { label: t('auth.login.submit') })
+        <a href="{{ route('one_time_passwords::create') }}" class="-mt-2 text-center text-sm text-muted-foreground underline decoration-foreground/20 underline-offset-[6px] hover:decoration-current">{{ t('auth.login.one_time_password') }}</a>
     </form>
-{% endblock %}
+@endblock
 
-{% block switch %}
-    <span>{{ t("auth.login.no_account") }}</span>
-    <a href="{{ route("registrations::create") }}" class="font-medium text-foreground underline decoration-foreground/20 underline-offset-[6px] hover:decoration-current">{{ t("auth.login.sign_up") }}</a>
-{% endblock %}
+@block ('switch')
+    <span>{{ t('auth.login.no_account') }}</span>
+    <a href="{{ route('registrations::create') }}" class="font-medium text-foreground underline decoration-foreground/20 underline-offset-[6px] hover:decoration-current">{{ t('auth.login.sign_up') }}</a>
+@endblock

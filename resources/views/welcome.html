@@ -1,6 +1,6 @@
-{% extends "layouts.app" %}
+@extends ('layouts.app')
 
-{% block content %}
+@block ('content')
     <div class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-background text-muted-foreground">
         <div id="sky" class="absolute inset-0 bg-[url(/images/sky.webp)] bg-cover bg-top bg-no-repeat opacity-20"></div>
         <canvas id="terrain" aria-hidden="true" class="pointer-events-none absolute inset-0 size-full"></canvas>
@@ -9,4 +9,4 @@
             <img src="/images/synopsis.svg" alt="{{ app_name }}" class="h-7 w-auto">
         </header>
     </div>
-{% endblock %}
+@endblock

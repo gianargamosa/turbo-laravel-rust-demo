@@ -1,42 +1,42 @@
-{% extends "layouts.shell" %}
+@extends ('layouts.shell')
 
-{% block title %}{{ t("help.title") }} - {{ app_name }}{% endblock %}
+@block ('title'){{ t('help.title') }} - {{ app_name }}@endblock
 
-{% block main %}
+@block ('main')
     <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-border px-6">
-        {% include "layouts._header" %}
-        {{ icon("circle-help", class="size-[18px] shrink-0") }}
-        <h1 class="font-medium">{{ t("help.title") }}</h1>
+        @include ('layouts._header')
+        {{ icon('circle-help', { class: 'size-[18px] shrink-0' }) }}
+        <h1 class="font-medium">{{ t('help.title') }}</h1>
     </header>
 
     <div class="overflow-y-auto">
         <div class="mx-auto max-w-2xl space-y-10 px-8 py-12 leading-relaxed">
             <section>
-                <h2 class="font-medium">{{ t("help.abilities.title") }}</h2>
-                <p class="mt-1 text-muted-foreground">{{ t("help.abilities.before") }}<a href="{{ route("knowledge::index") }}" class="text-foreground underline underline-offset-4">{{ t("help.abilities.link") }}</a>{{ t("help.abilities.after") }}</p>
+                <h2 class="font-medium">{{ t('help.abilities.title') }}</h2>
+                <p class="mt-1 text-muted-foreground">{{ t('help.abilities.before') }}<a href="{{ route('knowledge::index') }}" class="text-foreground underline underline-offset-4">{{ t('help.abilities.link') }}</a>{{ t('help.abilities.after') }}</p>
             </section>
 
             <section>
-                <h2 class="font-medium">{{ t("help.examples.title") }}</h2>
-                {% if starters %}
+                <h2 class="font-medium">{{ t('help.examples.title') }}</h2>
+                @if (starters)
                     <ul class="mt-3 space-y-2">
-                        {% for starter in starters %}
+                        @for (starter of starters)
                             <li class="rounded-xl bg-muted px-4 py-3">{{ starter }}</li>
-                        {% endfor %}
+                        @endfor
                     </ul>
-                {% else %}
-                    <p class="mt-3 text-muted-foreground">{{ t("help.examples.none") }}</p>
-                {% endif %}
+                @else
+                    <p class="mt-3 text-muted-foreground">{{ t('help.examples.none') }}</p>
+                @endif
             </section>
 
             <section>
-                <h2 class="font-medium">{{ t("help.tips.title") }}</h2>
+                <h2 class="font-medium">{{ t('help.tips.title') }}</h2>
                 <ul class="mt-3 list-disc space-y-1 pl-5 text-muted-foreground">
-                    <li><kbd class="text-foreground">{{ t("help.tips.keys.enter") }}</kbd>{{ t("help.tips.keys.send") }}<kbd class="text-foreground">{{ t("help.tips.keys.shift") }}</kbd> + <kbd class="text-foreground">{{ t("help.tips.keys.enter") }}</kbd>{{ t("help.tips.keys.new_line") }}</li>
-                    <li>{{ t("help.tips.memory") }}</li>
-                    <li>{{ t("help.tips.delete") }}</li>
+                    <li><kbd class="text-foreground">{{ t('help.tips.keys.enter') }}</kbd>{{ t('help.tips.keys.send') }}<kbd class="text-foreground">{{ t('help.tips.keys.shift') }}</kbd> + <kbd class="text-foreground">{{ t('help.tips.keys.enter') }}</kbd>{{ t('help.tips.keys.new_line') }}</li>
+                    <li>{{ t('help.tips.memory') }}</li>
+                    <li>{{ t('help.tips.delete') }}</li>
                 </ul>
             </section>
         </div>
     </div>
-{% endblock %}
+@endblock

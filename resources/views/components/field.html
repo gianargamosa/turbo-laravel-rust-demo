@@ -1,0 +1,32 @@
+{{-- A labelled input, styled after the Laravel starter kits' Flux inputs:
+     <x-field name="email" :label="t('auth.fields.email.label')" type="email" required />
+     It also takes type ('textarea' for a textarea), value, placeholder, autocomplete, rows, id
+     (defaults to name), hint, link ({ href, text } beside the label), form (the named form whose
+     errors to show), and the flags autofocus, readonly, required, disabled, and quiet (mark the
+     field invalid without repeating the message under it). Any other attribute, such as a
+     Stimulus target, goes on the input. --}}
+@props ({ name: null, label: null, type: 'text', value: null, placeholder: null, autocomplete: null, rows: 6, id: null, hint: null, link: null, form: null, autofocus: false, readonly: false, required: false, disabled: false, quiet: false })
+@let field_id = id ?? name
+@let invalid = form ? error(name, { form: form }) : error(name)
+@let show_error = invalid && !quiet
+@let described_by = ((hint ? field_id + '_hint ' : '') + (show_error ? field_id + '_error' : '')).trim()
+@let control = 'w-full rounded-lg border bg-background px-3 text-base text-foreground shadow-xs placeholder:text-muted-foreground focus:outline-2 focus:outline-offset-2 focus:outline-ring disabled:opacity-75 read-only:bg-muted sm:text-sm ' + (invalid ? 'border-destructive' : 'border-input')
+<div class="flex flex-col gap-2">
+    <div class="flex items-center justify-between gap-4">
+        <label for="{{ field_id }}" class="text-sm font-medium text-foreground">{{ label }}</label>
+        @if (link)
+        <a href="{{ link.href }}" class="text-sm text-muted-foreground underline decoration-foreground/20 underline-offset-[6px] hover:decoration-current">{{ link.text }}</a>
+        @endif
+    </div>
+    @if (hint)
+    <p id="{{ field_id }}_hint" class="-mt-1 text-sm text-muted-foreground">{{ hint }}</p>
+    @endif
+    @if (type == 'textarea')
+    <textarea id="{{ field_id }}" name="{{ name }}" placeholder="{{ placeholder }}" autocomplete="{{ autocomplete }}" autofocus="{{ autofocus }}" readonly="{{ readonly }}" required="{{ required }}" disabled="{{ disabled }}" aria-invalid="{{ invalid ? 'true' : null }}" aria-describedby="{{ described_by || null }}"{{ attrs(attributes) }} rows="{{ rows }}" class="{{ control }} py-2">{{ old(name, value ?? '') }}</textarea>
+    @else
+    <input id="{{ field_id }}" name="{{ name }}" placeholder="{{ placeholder }}" autocomplete="{{ autocomplete }}" autofocus="{{ autofocus }}" readonly="{{ readonly }}" required="{{ required }}" disabled="{{ disabled }}" aria-invalid="{{ invalid ? 'true' : null }}" aria-describedby="{{ described_by || null }}"{{ attrs(attributes) }} type="{{ type }}" value="{{ type != 'password' ? old(name, value ?? '') : null }}" class="h-10 {{ control }}">
+    @endif
+    @if (show_error)
+    <p id="{{ field_id }}_error" class="text-sm font-medium text-destructive">{{ invalid | t }}</p>
+    @endif
+</div>

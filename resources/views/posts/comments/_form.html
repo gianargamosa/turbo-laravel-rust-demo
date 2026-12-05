@@ -1,31 +1,30 @@
-{% import "turbo::macros" as turbo %}
-{% call turbo.frame("new_comment") %}
+<x-turbo.frame id="new_comment">
     <form
-        action="{{ route("posts::comments::store", post) }}"
+        action="{{ route('posts::comments::store', post) }}"
         method="POST"
         class="space-y-2"
         data-controller="comment-form"
         data-comment-form-max-value="2000"
     >
         {{ csrf_field() }}
-        <label for="comment_body" class="sr-only">{{ t("posts.comments.form.body_label") }}</label>
+        <label for="comment_body" class="sr-only">{{ t('posts.comments.form.body_label') }}</label>
         <textarea
             id="comment_body"
             name="body"
             rows="3"
-            placeholder="{{ t("posts.comments.form.placeholder") }}"
+            placeholder="{{ t('posts.comments.form.placeholder') }}"
             aria-describedby="comment_count"
             class="w-full resize-none overflow-hidden rounded-md border border-input px-3 py-2 text-sm"
             data-comment-form-target="input"
             data-action="input->comment-form#update keydown->comment-form#submitOnShortcut"
-        >{{ old("body", "") }}</textarea>
-        {% if error("body") %}<p class="text-sm text-destructive">{{ error("body")|t }}</p>{% endif %}
+        >{{ old('body', '') }}</textarea>
+        @if (error('body'))<p class="text-sm text-destructive">{{ error('body') | t }}</p>@endif
         <div class="flex items-center justify-between gap-4">
-            <button type="submit" class="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">{{ t("posts.comments.form.submit") }}</button>
+            <button type="submit" class="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">{{ t('posts.comments.form.submit') }}</button>
             <p class="text-xs text-muted-foreground">
-                <kbd>{{ t("posts.comments.form.shortcut_ctrl") }}</kbd>+<kbd>{{ t("posts.comments.form.shortcut_enter") }}</kbd> {{ t("posts.comments.form.shortcut_hint") }} ·
+                <kbd>{{ t('posts.comments.form.shortcut_ctrl') }}</kbd>+<kbd>{{ t('posts.comments.form.shortcut_enter') }}</kbd> {{ t('posts.comments.form.shortcut_hint') }} ·
                 <span id="comment_count" data-comment-form-target="count"></span>
             </p>
         </div>
     </form>
-{% endcall %}
+</x-turbo.frame>

@@ -1,0 +1,9 @@
+{{-- How far along onboarding the user is. Each step's width is a class, written out in full so
+     Tailwind finds it, rather than an inline style. --}}
+@let widths = ['w-1/2', 'w-full']
+@let steps = widths | length
+<div class="mt-6 h-0.5 w-full rounded-full bg-border" role="progressbar"
+     aria-valuemin="1" aria-valuemax="{{ steps }}" aria-valuenow="{{ step }}"
+     aria-label="{{ t('onboarding.progress', { step: step, steps: steps }) }}">
+    <div class="h-full rounded-full bg-foreground transition-[width] {{ widths[step - 1] }}"></div>
+</div>

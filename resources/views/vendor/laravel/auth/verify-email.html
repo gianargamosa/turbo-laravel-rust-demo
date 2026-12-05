@@ -1,0 +1,15 @@
+{{-- Overrides the framework's Jinja email, which this app's view engine doesn't render. The link is in `url`. --}}
+@extends ('mail.layout')
+
+@block ('content')
+    <h1>{{ t('auth.verify_email.mail.heading') }}</h1>
+    <p>{{ t('auth.verify_email.mail.intro', { app: app_name }) }}</p>
+
+    <x-mail.button url="{{ url }}">{{ t('auth.verify_email.mail.button') }}</x-mail.button>
+
+    <p>{{ t('auth.verify_email.mail.expires', { minutes: minutes }) }}</p>
+@endblock
+
+@block ('subcopy')
+    <x-mail.subcopy>{{ t('auth.mail.button_fallback') }} <a href="{{ url }}">{{ url }}</a></x-mail.subcopy>
+@endblock

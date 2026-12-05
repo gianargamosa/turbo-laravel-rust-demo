@@ -1,5 +1,5 @@
-{#- The top of a page in the shell. Pages put their own title in after it. -#}
+{{-- The top of a page in the shell. Pages put their own title in after it. --}}
 <button type="button" hidden class="-ml-2 grid size-8 place-items-center rounded-lg text-foreground/80 hover:bg-accent"
-        aria-label="{{ t("layout.sidebar.show") }}" title="{{ t("layout.sidebar.show") }}" data-sidebar-target="opener" data-action="sidebar#expand">
-    {{ icon("panel-left", class="size-[18px] shrink-0") }}
+        aria-label="{{ t('layout.sidebar.show') }}" title="{{ t('layout.sidebar.show') }}" data-sidebar-target="opener" data-action="sidebar#expand">
+    {{ icon('panel-left', { class: 'size-[18px] shrink-0' }) }}
 </button>

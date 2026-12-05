@@ -1,39 +1,37 @@
-{% extends "layouts.app" %}
+@extends ('layouts.app')
 
-{#- One onboarding step: a heading, a bar for how far along the user is, a question, and its
-    form. Steps set `step` and fill `heading`, `question`, `fields`, and `actions`. -#}
-{% set steps = 2 %}
+{{-- One onboarding step: a heading, a bar for how far along the user is, a question, and its
+    form. Steps fill `progress` with `onboarding._progress`, and `heading`, `question`, `fields`,
+    and `actions`. --}}
 
-{#- A step tall enough to scroll keeps the same width as one that doesn't. -#}
-{% block head %}<style>html { scrollbar-gutter: stable; }</style>{% endblock %}
+{{-- A step tall enough to scroll keeps the same width as one that doesn't. --}}
+@block ('head')<style>html { scrollbar-gutter: stable; }</style>@endblock
 
-{% block content %}
+@block ('content')
     <div class="flex min-h-svh flex-col bg-background p-6 md:p-10">
         <a href="/" class="self-start">
             <img src="/images/synopsis.svg" alt="{{ app_name }}" class="h-7 w-auto">
         </a>
 
-        {#- Anchored to the top rather than centered, so the heading and bar stay put between
-            steps of different heights. -#}
+        {{-- Anchored to the top rather than centered, so the heading and bar stay put between
+            steps of different heights. --}}
         <div class="flex w-full max-w-md flex-col self-center pt-16 pb-10 md:pt-24">
-            <h1 class="text-xl font-medium text-foreground">{% block heading %}{% endblock %}</h1>
+            <h1 class="text-xl font-medium text-foreground">@block ('heading')@endblock</h1>
 
-            <div class="mt-6 h-0.5 w-full rounded-full bg-border" role="progressbar"
-                 aria-valuemin="1" aria-valuemax="{{ steps }}" aria-valuenow="{{ step }}"
-                 aria-label="{{ t("onboarding.progress", step=step, steps=steps) }}">
-                <div class="h-full rounded-full bg-foreground transition-[width]" style="width: {{ (step / steps * 100) | round }}%"></div>
-            </div>
+            @block ('progress')
+            @endblock
 
-            <form action="{% block action %}{% endblock %}" method="POST" class="mt-6 flex flex-col">
+            {{-- Each step is updated at its own URL, where a form without an action submits. --}}
+            <form method="POST" class="mt-6 flex flex-col">
                 {{ csrf_field() }}
-                <input type="hidden" name="_method" value="PUT">
+                {{ method_field('PUT') }}
 
-                <p class="text-sm text-muted-foreground">{% block question %}{% endblock %}</p>
+                <p class="text-sm text-muted-foreground">@block ('question')@endblock</p>
 
-                <div class="mt-6">{% block fields %}{% endblock %}</div>
+                <div class="mt-6">@block ('fields')@endblock</div>
 
-                <div class="mt-10 flex gap-3">{% block actions %}{% endblock %}</div>
+                <div class="mt-10 flex gap-3">@block ('actions')@endblock</div>
             </form>
         </div>
     </div>
-{% endblock %}
+@endblock

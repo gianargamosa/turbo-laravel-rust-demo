@@ -2,8 +2,8 @@
 //! [LobeHub's icons](https://lobehub.com/icons) as an inline `<svg>`:
 //!
 //! ```html
-//! {{ logo("claude-color") }}
-//! {{ logo("openai", class="size-5") }}
+//! {{ logo('claude-color') }}
+//! {{ logo('openai', { class: 'size-5' }) }}
 //! ```
 //!
 //! The default `class` is `size-4`. Logos without `-color` are drawn in `currentColor`, so they
@@ -11,18 +11,27 @@
 //! logo.
 
 use laravel::embed::Embedded;
-use laravel::view::minijinja::value::Kwargs;
-use laravel::view::minijinja::{Error, ErrorKind, Value};
+use serde_json::Value as Json;
+use stencil::Value;
 
 /// The icons from the `@lobehub/icons-static-svg` npm package, embedded so a deployed binary has
 /// them.
 static LOBEHUB: Embedded = laravel::embed!("node_modules/@lobehub/icons-static-svg/icons");
 
-pub fn logo(name: &str, attributes: Kwargs) -> Result<Value, Error> {
-    let class: Option<String> = attributes.get("class")?;
-    attributes.assert_all_used()?;
+pub fn logo<'a>(args: &[Value<'a>]) -> Result<Value<'a>, String> {
+    let name = args
+        .first()
+        .and_then(Value::as_str)
+        .ok_or("`logo` needs a logo's name")?;
+    let mut class = None;
+    for (key, value) in crate::icons::options(args.get(1), "logo")? {
+        match (key.as_str(), value) {
+            ("class", Json::String(value)) => class = Some(value.clone()),
+            _ => return Err(format!("`logo` has no option `{key}`, only `class`")),
+        }
+    }
 
-    let unknown = || Error::new(ErrorKind::InvalidOperation, format!("there's no logo called `{name}`"));
+    let unknown = || format!("there's no logo called `{name}`");
 
     if !name
         .bytes()
@@ -47,7 +56,7 @@ pub fn logo(name: &str, attributes: Kwargs) -> Result<Value, Error> {
     let children = without_title(&file[open_end + 1..close]);
     let class = escape(class.as_deref().unwrap_or("size-4"));
 
-    Ok(Value::from_safe_string(format!(
+    Ok(Value::safe(format!(
         r#"<svg class="{class}"{kept} aria-hidden="true">{children}</svg>"#
     )))
 }

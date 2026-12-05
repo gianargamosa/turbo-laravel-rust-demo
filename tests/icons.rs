@@ -1,19 +1,17 @@
 use app::icons::icon;
 use app::models::User;
 use laravel::testing::prelude::*;
-use laravel::view::minijinja::Value;
-use laravel::view::minijinja::value::Kwargs;
+use serde_json::{Value as Json, json};
+use stencil::Value;
 
-fn render(name: &str, attributes: &[(&str, Value)]) -> String {
-    let attributes = Kwargs::from_iter(attributes.iter().map(|(key, value)| (*key, value.clone())));
-
-    icon(name, attributes).unwrap().to_string()
+fn render(name: &str, options: Json) -> String {
+    icon(&[Value::from(name), Value::owned(options)]).unwrap().to_text()
 }
 
 #[test]
 fn renders_a_lucide_icon_as_inline_svg() {
     assert_eq!(
-        render("house", &[]),
+        render("house", json!(null)),
         concat!(
             r#"<svg class="size-4 lucide lucide-house" xmlns="http://www.w3.org/2000/svg" width="24" height="24""#,
             r#" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round""#,
@@ -25,19 +23,19 @@ fn renders_a_lucide_icon_as_inline_svg() {
 }
 
 #[test]
-fn keyword_arguments_are_svg_attributes() {
+fn options_are_svg_attributes() {
     let svg = render(
         "trash",
-        &[
-            ("class", Value::from("size-3 text-red-600")),
-            ("size", Value::from(16)),
-            ("stroke_width", Value::from(2)),
-            ("stroke", Value::from("red")),
-            ("aria_hidden", Value::from(false)),
-            ("aria_label", Value::from("Delete")),
-            ("focusable", Value::from(true)),
-            ("data_action", Value::from("click->chat#remove")),
-        ],
+        json!({
+            "class": "size-3 text-red-600",
+            "size": 16,
+            "stroke_width": 2,
+            "stroke": "red",
+            "aria_hidden": false,
+            "aria_label": "Delete",
+            "focusable": true,
+            "data_action": "click->chat#remove",
+        }),
     );
 
     assert!(
@@ -55,7 +53,7 @@ fn keyword_arguments_are_svg_attributes() {
 
 #[test]
 fn attribute_values_are_escaped() {
-    let svg = render("x", &[("class", Value::from(r#""><script>"#))]);
+    let svg = render("x", json!({ "class": r#""><script>"# }));
 
     assert!(
         svg.starts_with(r#"<svg class="&quot;&gt;&lt;script&gt; lucide lucide-x""#),
@@ -66,9 +64,9 @@ fn attribute_values_are_escaped() {
 #[test]
 fn an_unknown_icon_fails_the_render() {
     for name in ["no-such-icon", "../../Cargo", "House"] {
-        let error = icon(name, Kwargs::from_iter(Vec::<(&str, Value)>::new())).unwrap_err();
+        let error = icon(&[Value::from(name)]).unwrap_err();
 
-        assert!(error.to_string().contains("no Lucide icon"), "{error}");
+        assert!(error.contains("no Lucide icon"), "{error}");
     }
 }
 

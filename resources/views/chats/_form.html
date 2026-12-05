@@ -1,93 +1,94 @@
-{% import "turbo::macros" as turbo %}
-{% call turbo.frame("new_message") %}
-    <form action="{{ route("chats::messages::store", chat) }}" method="POST" enctype="multipart/form-data"
+<x-turbo.frame id="new_message">
+    <form action="{{ route('chats::messages::store', chat) }}" method="POST" enctype="multipart/form-data"
           class="rounded-2xl border border-border bg-background shadow-[0_2px_8px_rgb(0_0_0_/_0.04)] focus-within:border-input">
         {{ csrf_field() }}
         <input type="file" name="files[]" multiple hidden
                accept="image/jpeg,image/png,image/gif,image/webp,application/pdf,text/plain,text/markdown,text/csv,.txt,.md,.csv"
                data-chat-target="picker" data-action="change->chat#attach">
-        <ul class="flex flex-wrap gap-2 px-4 pt-3 empty:hidden" data-chat-target="files" aria-label="{{ t("chats.form.attached_files") }}"></ul>
+        <ul class="flex flex-wrap gap-2 px-4 pt-3 empty:hidden" data-chat-target="files" aria-label="{{ t('chats.form.attached_files') }}"></ul>
         <template data-chat-target="chip">
             <li class="flex max-w-60 items-center gap-2 rounded-lg border border-border bg-muted py-1 pr-1 pl-1 text-sm">
                 <img data-preview hidden alt="" class="size-7 shrink-0 rounded object-cover">
-                <span data-icon class="grid size-7 shrink-0 place-items-center rounded bg-background text-muted-foreground">{{ icon("file-text", class="size-4 shrink-0") }}</span>
+                <span data-icon class="grid size-7 shrink-0 place-items-center rounded bg-background text-muted-foreground">{{ icon('file-text', { class: 'size-4 shrink-0' }) }}</span>
                 <span data-name class="truncate"></span>
-                <button type="button" data-action="chat#remove" data-label="{{ t("chats.form.remove_file") }}" class="grid size-6 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-foreground/5">
-                    {{ icon("x", class="size-3.5 shrink-0") }}
+                <button type="button" data-action="chat#remove" data-label="{{ t('chats.form.remove_file') }}" class="grid size-6 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-foreground/5">
+                    {{ icon('x', { class: 'size-3.5 shrink-0' }) }}
                 </button>
             </li>
         </template>
-        <label for="message_content" class="sr-only">{{ t("chats.form.message_label") }}</label>
+        <label for="message_content" class="sr-only">{{ t('chats.form.message_label') }}</label>
         <textarea
             id="message_content"
             name="content"
             rows="1"
-            placeholder="{{ t("chats.form.placeholder", app=app_name) }}"
+            placeholder="{{ t('chats.form.placeholder', { app: app_name }) }}"
             class="block max-h-48 w-full resize-none bg-transparent px-5 pt-4 pb-3 placeholder:text-muted-foreground focus:outline-none"
             data-chat-target="input"
             data-action="keydown->chat#submitOnEnter input->chat#change"
-        >{{ old("content", "") }}</textarea>
+        >{{ old('content', '') }}</textarea>
         <div class="flex items-center justify-between px-3 pb-3" data-controller="model-picker"
-             data-model-picker-url-value="{{ route("chats::model::update", chat) }}">
-            {%- set chosen = old("provider", provider) %}
-            {%- set current = providers | selectattr("provider", "equalto", chosen) | first %}
-            {% if current %}
+             data-model-picker-url-value="{{ route('chats::model::update', chat) }}">
+            @let chosen = old('provider', provider)
+            @let current = providers | where:'provider':chosen | first
+            @if (current)
                 <div class="relative min-w-0" data-controller="dropdown">
                     <input type="hidden" name="provider" value="{{ current.provider }}" data-model-picker-target="input">
                     <button type="button" class="flex h-8 min-w-0 max-w-72 items-center gap-1.5 rounded-lg px-2.5 text-sm text-foreground/80 hover:bg-accent aria-expanded:bg-accent"
-                            aria-haspopup="menu" aria-expanded="false" aria-label="{{ t("chats.form.model") }}"
+                            aria-haspopup="menu" aria-expanded="false" aria-label="{{ t('chats.form.model') }}"
                             data-dropdown-target="button" data-action="dropdown#toggle model-picker#focusChosen">
-                        <span class="contents" data-model-picker-target="logo">{{ logo(current.logo, class="size-4 shrink-0") }}</span>
+                        <span class="contents" data-model-picker-target="logo">{{ logo(current.logo, { class: 'size-4 shrink-0' }) }}</span>
                         <span class="truncate" data-model-picker-target="label">{{ current.label }}</span>
-                        {{ icon("chevron-down", class="size-3.5 shrink-0 text-muted-foreground") }}
+                        {{ icon('chevron-down', { class: 'size-3.5 shrink-0 text-muted-foreground' }) }}
                     </button>
-                    <div hidden role="menu" aria-label="{{ t("chats.form.model") }}"
+                    <div hidden role="menu" aria-label="{{ t('chats.form.model') }}"
                          class="absolute bottom-full left-0 z-20 mb-2 w-72 rounded-xl border border-border bg-background p-1 shadow-lg"
                          data-dropdown-target="menu" data-action="keydown->model-picker#navigate">
-                        <p class="px-2.5 pt-2 pb-1 text-xs font-medium text-muted-foreground">{{ t("chats.form.model") }}</p>
-                        {% for option in providers %}
+                        <p class="px-2.5 pt-2 pb-1 text-xs font-medium text-muted-foreground">{{ t('chats.form.model') }}</p>
+                        @for (option of providers)
                             <button type="button" role="menuitemradio"
-                                    data-model-picker-provider-param="{{ option.provider }}" aria-checked="{{ "true" if option.provider == current.provider else "false" }}"{% if not option.available %} disabled{% endif %}
+                                    data-model-picker-provider-param="{{ option.provider }}" aria-checked="{{ option.provider == current.provider }}" disabled="{{ !option.available }}"
                                     class="group flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left hover:bg-accent focus:bg-accent focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
                                     data-model-picker-target="option" data-model-picker-label-param="{{ option.label }}" data-model-picker-web-param="{{ option.web }}"
                                     data-action="model-picker#choose dropdown#close">
-                                <span class="grid size-8 shrink-0 place-items-center rounded-lg border border-border bg-background" data-logo>{{ logo(option.logo, class="size-4 shrink-0") }}</span>
+                                <span class="grid size-8 shrink-0 place-items-center rounded-lg border border-border bg-background" data-logo>{{ logo(option.logo, { class: 'size-4 shrink-0' }) }}</span>
                                 <span class="min-w-0 flex-1">
                                     <span class="block font-medium">{{ option.label }}</span>
                                     <span class="block truncate text-sm text-muted-foreground">{{ option.model }}</span>
                                 </span>
-                                {% if option.available %}
-                                    {{ icon("check", class="size-4 shrink-0 invisible group-aria-checked:visible") }}
-                                {% else %}
-                                    <span class="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">{{ t("chats.form.no_api_key") }}</span>
-                                {% endif %}
+                                @if (option.available)
+                                    {{ icon('check', { class: 'size-4 shrink-0 invisible group-aria-checked:visible' }) }}
+                                @else
+                                    <span class="shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">{{ t('chats.form.no_api_key') }}</span>
+                                @endif
                             </button>
-                        {% endfor %}
+                        @endfor
                     </div>
                 </div>
-            {% else %}
+            @else
                 <span></span>
-            {% endif %}
+            @endif
             <div class="flex shrink-0 items-center gap-1.5">
-                {%- set searching = old("web", chat.web) %}
+                @let searching = old('web', chat.web)
                 <label class="grid size-8 cursor-pointer place-items-center rounded-lg text-foreground/80 hover:bg-accent has-checked:bg-primary/10 has-checked:text-primary has-disabled:hidden has-focus-visible:outline-2 has-focus-visible:outline-ring"
-                       title="{{ t("chats.form.web_title") }}">
-                    <input type="checkbox" name="web" class="sr-only" data-model-picker-target="web" aria-label="{{ t("chats.form.web") }}"
-                           {%- if searching %} checked{% endif %}{% if current and not current.web %} disabled{% endif %}>
-                    {{ icon("globe", class="size-[18px] shrink-0") }}
+                       title="{{ t('chats.form.web_title') }}">
+                    <input type="checkbox" name="web" class="sr-only" data-model-picker-target="web" aria-label="{{ t('chats.form.web') }}"
+                           checked="{{ searching }}" disabled="{{ current && !current.web }}">
+                    {{ icon('globe', { class: 'size-[18px] shrink-0' }) }}
                 </label>
                 <button type="button" class="grid size-8 place-items-center rounded-lg text-foreground/80 hover:bg-accent"
-                        aria-label="{{ t("chats.form.attach_files") }}" title="{{ t("chats.form.attach_files_title") }}" data-action="chat#browse">
-                    {{ icon("paperclip", class="size-[18px] shrink-0") }}
+                        aria-label="{{ t('chats.form.attach_files') }}" title="{{ t('chats.form.attach_files_title') }}" data-action="chat#browse">
+                    {{ icon('paperclip', { class: 'size-[18px] shrink-0' }) }}
                 </button>
                 <button type="submit" class="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground"
-                        aria-label="{{ t("chats.form.send") }}" data-chat-target="submit"{% if not old("content", "") | trim %} disabled{% endif %}>
-                    {{ icon("arrow-up", class="size-4 shrink-0") }}
+                        aria-label="{{ t('chats.form.send') }}" data-chat-target="submit" disabled="{{ !(old('content', '') | trim) }}">
+                    {{ icon('arrow-up', { class: 'size-4 shrink-0' }) }}
                 </button>
             </div>
         </div>
     </form>
-    {% for field in ["content", "files", "provider", "web"] %}
-        {% if error(field) %}<p class="mt-2 px-1 text-sm text-destructive">{{ error(field)|t }}</p>{% endif %}
-    {% endfor %}
-{% endcall %}
+    @for (field of ['content', 'files', 'provider', 'web'])
+        @if (error(field))
+        <p class="mt-2 px-1 text-sm text-destructive">{{ error(field) | t }}</p>
+        @endif
+    @endfor
+</x-turbo.frame>

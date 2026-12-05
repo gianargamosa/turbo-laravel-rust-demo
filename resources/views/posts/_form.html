@@ -1,33 +1,33 @@
 <form action="{{ action }}" method="POST" class="space-y-4 rounded-lg border border-border p-5">
     {{ csrf_field() }}
-    {% if method != "POST" %}
-        <input type="hidden" name="_method" value="{{ method }}">
-    {% endif %}
+    @if (method != 'POST')
+        {{ method_field(method) }}
+    @endif
 
     <div>
-        <label for="title" class="block text-sm font-medium">{{ t("posts.form.title_label") }}</label>
+        <label for="title" class="block text-sm font-medium">{{ t('posts.form.title_label') }}</label>
         <input
             id="title"
             name="title"
-            value="{{ old("title", post.title if post is defined else "") }}"
+            value="{{ old('title', post ? post.title : '') }}"
             class="mt-1 w-full rounded-md border border-input px-3 py-2 text-sm"
         >
-        {% if error("title") %}<p class="mt-1 text-sm text-destructive">{{ error("title")|t }}</p>{% endif %}
+        @if (error('title'))<p class="mt-1 text-sm text-destructive">{{ error('title') | t }}</p>@endif
     </div>
 
     <div>
-        <label for="body" class="block text-sm font-medium">{{ t("posts.form.body_label") }}</label>
+        <label for="body" class="block text-sm font-medium">{{ t('posts.form.body_label') }}</label>
         <textarea
             id="body"
             name="body"
             rows="4"
             class="mt-1 w-full rounded-md border border-input px-3 py-2 text-sm"
-        >{{ old("body", post.body if post is defined else "") }}</textarea>
-        {% if error("body") %}<p class="mt-1 text-sm text-destructive">{{ error("body")|t }}</p>{% endif %}
+        >{{ old('body', post ? post.body : '') }}</textarea>
+        @if (error('body'))<p class="mt-1 text-sm text-destructive">{{ error('body') | t }}</p>@endif
     </div>
 
     <div class="flex items-center gap-4">
-        <button type="submit" class="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">{{ t("posts.form.save") }}</button>
-        <a href="{{ cancel }}" class="text-sm underline underline-offset-4">{{ t("posts.form.cancel") }}</a>
+        <button type="submit" class="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">{{ t('posts.form.save') }}</button>
+        <a href="{{ cancel }}" class="text-sm underline underline-offset-4">{{ t('posts.form.cancel') }}</a>
     </div>
 </form>

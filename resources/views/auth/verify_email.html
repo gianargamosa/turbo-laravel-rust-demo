@@ -1,19 +1,19 @@
-{% extends "auth.layout" %}
+@extends ('auth.layout')
 
-{% block title %}{{ t("auth.verify_email.title") }} - {{ app_name }}{% endblock %}
-{% block heading %}{{ t("auth.verify_email.heading") }}{% endblock %}
-{% block description %}{{ t("auth.verify_email.description", email=email) }}{% endblock %}
+@block ('title'){{ t('auth.verify_email.title') }} - {{ app_name }}@endblock
+@block ('heading'){{ t('auth.verify_email.heading') }}@endblock
+@block ('description'){{ t('auth.verify_email.description', { email: email }) }}@endblock
 
-{% block form %}
-    <form action="{{ route("email_verification::store") }}" method="POST">
+@block ('form')
+    <form action="{{ route('email_verification::store') }}" method="POST">
         {{ csrf_field() }}
-        {% with label = t("auth.verify_email.resend") %}{% include "auth._button" %}{% endwith %}
+        @include ('auth._button', { label: t('auth.verify_email.resend') })
     </form>
-{% endblock %}
+@endblock
 
-{% block corner %}
-    <form action="{{ route("sessions::destroy") }}" method="POST">
+@block ('corner')
+    <form action="{{ route('sessions::destroy') }}" method="POST">
         {{ csrf_field() }}
-        <button type="submit" class="text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{{ t("auth.verify_email.log_out") }}</button>
+        <button type="submit" class="text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{{ t('auth.verify_email.log_out') }}</button>
     </form>
-{% endblock %}
+@endblock

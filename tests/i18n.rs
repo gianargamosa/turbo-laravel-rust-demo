@@ -1,7 +1,11 @@
-use app::i18n::{negotiate, template_filter, template_function, translate};
+use app::i18n::{negotiate, template_function, translate};
 use laravel::testing::prelude::*;
-use laravel::view::minijinja::Value;
-use laravel::view::minijinja::value::Kwargs;
+use serde_json::json;
+use stencil::Value;
+
+fn t(args: &[Value<'_>]) -> String {
+    template_function(args).unwrap().to_text()
+}
 
 #[test]
 fn the_browser_s_first_language_the_app_has_wins() {
@@ -23,21 +27,23 @@ fn messages_fill_in_their_placeholders() {
         "Welcome back, Ada."
     );
 
-    let kwargs = Kwargs::from_iter([("name", Value::from("Ada"))]);
     assert_eq!(
-        template_function("onboarding.flash.done", kwargs).unwrap(),
+        t(&[
+            Value::from("onboarding.flash.done"),
+            Value::owned(json!({ "name": "Ada" }))
+        ]),
         "You're all set, Ada."
     );
 }
 
 #[test]
-fn the_filter_translates_keys_and_keeps_other_messages() {
+fn the_pipe_translates_keys_and_keeps_other_messages() {
     assert_eq!(
-        template_filter("chats.errors.message_required".into()),
+        t(&[Value::from("chats.errors.message_required")]),
         "Write a message or attach a file."
     );
     assert_eq!(
-        template_filter("The title field is required.".into()),
+        t(&[Value::from("The title field is required.")]),
         "The title field is required."
     );
 }
