@@ -16,6 +16,9 @@ pub struct Chat {
     pub title: Option<String>,
     /// The provider chosen in the chat's composer, for its replies.
     pub ai_provider: Option<String>,
+    /// Whether the chat's replies may search the web.
+    #[default]
+    pub web: bool,
     /// The connected Page, Instagram account, or WhatsApp number the chat came in on, if any.
     pub channel_id: Option<i64>,
     /// Who the chat is with on the channel: their ID on Messenger or Instagram, or their WhatsApp number.
@@ -49,12 +52,13 @@ impl Chat {
         Ok(about_sources.chain(about_posts).collect())
     }
 
-    /// Answer the chat with `provider` from now on, and start `user`'s new chats with it too.
-    pub async fn choose(&mut self, user: &mut User, provider: Provider) -> laravel::Result<()> {
+    /// Answer the chat with `provider` from now on, searching the web when `web` is on, and
+    /// start `user`'s new chats with that provider too.
+    pub async fn choose(&mut self, user: &mut User, provider: Provider, web: bool) -> laravel::Result<()> {
         let name = Some(provider.as_str());
 
-        if self.ai_provider.as_deref() != name {
-            update!(self { ai_provider: name }).await?;
+        if self.ai_provider.as_deref() != name || self.web != web {
+            update!(self { ai_provider: name, web }).await?;
         }
         if user.ai_provider.as_deref() != name {
             update!(user { ai_provider: name }).await?;

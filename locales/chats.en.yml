@@ -8,6 +8,7 @@ chats:
     errors:
         provider_unavailable: 'Choose a model the app has an API key for.'
         message_required: 'Write a message or attach a file.'
+        web_unsupported: "This model can't search the web. Turn off web search, or pick another model below."
         documents_unsupported: "This model can't read documents. Attach images, or pick another model below."
         file_type: 'Attach images (JPEG, PNG, GIF, WebP), PDFs, or text, Markdown, or CSV files.'
     index:
@@ -20,6 +21,7 @@ chats:
         generating: 'Generating'
         greeting: 'Hi %{name}, how can I help today?'
         suggestions: 'Suggested questions'
+        scroll_down: 'Scroll to the newest message'
     form:
         remove_file: 'Remove %{name}'
         model: 'Model'
@@ -30,6 +32,8 @@ chats:
         attach_files: 'Attach files'
         attach_files_title: 'Attach images, PDFs, or text files'
         send: 'Send'
+        web: 'Search'
+        web_title: "Let the assistant search the web when the knowledge base doesn't cover a question"
     message:
         attached_files: 'Attached files'
         kinds:
@@ -39,6 +43,7 @@ chats:
             text: 'Text'
             file: 'File'
         thinking: 'Thinking…'
+        sources: 'Sources'
         failed: "The reply couldn't be finished."
     step:
         summary:

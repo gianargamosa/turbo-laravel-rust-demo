@@ -4,7 +4,7 @@ use laravel::prelude::*;
 use laravel::view::View;
 
 use crate::http::flash;
-use crate::http::handlers::sessions;
+use crate::http::handlers::auth::sessions;
 use crate::i18n::t;
 use crate::models::User;
 

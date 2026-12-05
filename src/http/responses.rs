@@ -6,12 +6,38 @@ use std::pin::pin;
 use laravel::http::sse::{Event, EventStream};
 use laravel::prelude::*;
 use laravel::stream::{Stream, TryStreamExt};
-use laravel::view::IntoViewData;
+use laravel::view::{IntoViewData, View};
 use turbo::TurboStream;
 
 use crate::agents;
-use crate::models::{Chat, Message};
+use crate::models::{Channel, Chat, Message, User};
+use crate::services::assistant::Assistant;
 use crate::services::assistant::Progress;
+
+/// A chat's page: its messages, the composer, and questions to start an empty chat with.
+pub async fn chat_page(user: &User, assistant: &Assistant, chat: &Chat) -> laravel::Result<View> {
+    let messages = chat.conversation().await?;
+    let channel = match chat.channel_id {
+        Some(id) => Channel::find(id).await?,
+        None => None,
+    };
+    let starters = match messages.is_empty() && channel.is_none() {
+        true => Chat::starters().await?,
+        false => Vec::new(),
+    };
+
+    Ok(view(
+        "chats.show",
+        data! {
+            messages,
+            starters,
+            channel,
+            providers => assistant.options(),
+            provider => assistant.provider_for(chat, user),
+            chat,
+        },
+    ))
+}
 
 /// An assistant's reply, streamed into its chat page as Turbo Streams sent as server-sent events.
 /// `<turbo-stream-source>` applies each as it arrives.
@@ -48,6 +74,8 @@ impl ReplyStream {
                         .view("chats._step", step(&message, &call, None)),
                     Progress::Called(call, result) => TurboStream::replace(step_id(&message, &call))
                         .view("chats._step", step(&message, &call, Some(&result))),
+                    Progress::Cited(citation) => TurboStream::append(format!("{}_citations", message_id(&message)))
+                        .view("chats._citation", data! { citation }),
                     Progress::Finished(message) => replace(&chat, &message),
                 };
 

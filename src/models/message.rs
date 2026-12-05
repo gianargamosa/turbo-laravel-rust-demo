@@ -1,4 +1,4 @@
-use laravel::db::values;
+use laravel::db::{Json, values};
 use laravel::model::{BelongsTo, Faker, HasMany, IntoCreate, create, factory, model};
 use laravel::prelude::*;
 use laravel::time::Timestamp;
@@ -23,6 +23,22 @@ pub enum Status {
     Failed,
 }
 
+/// A web page a reply cites.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Citation {
+    pub url: String,
+    pub title: Option<String>,
+}
+
+impl From<ai::Citation> for Citation {
+    fn from(citation: ai::Citation) -> Self {
+        Self {
+            url: citation.url,
+            title: citation.title,
+        }
+    }
+}
+
 #[model]
 pub struct Message {
     pub id: i64,
@@ -32,6 +48,9 @@ pub struct Message {
     pub status: Status,
     /// Meta's ID for a message that came in on a channel, so a webhook Meta sends again is ignored.
     pub external_id: Option<String>,
+    /// The web pages a reply drew on, when the chat searched the web.
+    #[default]
+    pub citations: Json<Vec<Citation>>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 

@@ -14,6 +14,8 @@ pub struct SupportAssistant {
     pub history: Vec<Message>,
     pub provider: Option<Provider>,
     pub model: Option<String>,
+    /// Lets the assistant search the web too, when the chat turned it on.
+    pub web: Option<ai::WebSearch>,
 }
 
 impl SupportAssistant {
@@ -27,17 +29,30 @@ impl SupportAssistant {
 
 impl Agent for SupportAssistant {
     fn instructions(&self) -> String {
-        "You're the customer support assistant. Answer customers' questions from the knowledge base.\n\n\
-         - Before answering a question about the product, its features, pricing, accounts, orders, \
-         shipping, refunds, or policies, call search_knowledge. If the passages don't answer it, search \
-         again with other words.\n\
-         - Answer only from what the knowledge base says. Don't fill gaps from general knowledge or \
-         guess: when it doesn't cover the question, say you don't know and suggest contacting the \
-         support team.\n\
-         - End with the titles of the sources you used, as \"Sources: ...\".\n\
-         - You can also list and read the blog's posts.\n\
-         - Keep answers short and friendly."
-            .into()
+        let grounding = match self.web {
+            None => {
+                "- Answer only from what the knowledge base says. Don't fill gaps from general knowledge or \
+                 guess: when it doesn't cover the question, say you don't know and suggest contacting the \
+                 support team."
+            }
+            Some(_) => {
+                "- Answer from the knowledge base first. When it doesn't cover the question, or the question \
+                 needs current information, search the web, and say which parts of the answer come from \
+                 the web. Don't guess: when neither answers it, say you don't know and suggest contacting \
+                 the support team."
+            }
+        };
+
+        format!(
+            "You're the customer support assistant. Answer customers' questions from the knowledge base.\n\n\
+             - Before answering a question about the product, its features, pricing, accounts, orders, \
+             shipping, refunds, or policies, call search_knowledge. If the passages don't answer it, search \
+             again with other words.\n\
+             {grounding}\n\
+             - End with the titles of the sources you used, as \"Sources: ...\".\n\
+             - You can also list and read the blog's posts.\n\
+             - Keep answers short and friendly."
+        )
     }
 
     fn messages(&self) -> Vec<Message> {
@@ -45,7 +60,12 @@ impl Agent for SupportAssistant {
     }
 
     fn tools(&self) -> Tools {
-        Tools::new().tool(SearchKnowledge).tool(ListPosts).tool(ReadPost)
+        let tools = Tools::new().tool(SearchKnowledge).tool(ListPosts).tool(ReadPost);
+
+        match &self.web {
+            Some(search) => tools.provider_tool(search.clone()),
+            None => tools,
+        }
     }
 
     fn provider(&self) -> Option<Provider> {

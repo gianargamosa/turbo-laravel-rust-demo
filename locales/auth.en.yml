@@ -6,8 +6,10 @@ auth:
         signed_out: "You've signed out."
         reset_link_sent: "If that email has an account, we've sent it a password reset link."
         password_reset: 'Your password has been reset. Log in with your new password.'
+        one_time_password_sent: "If that email has an account, we've sent it a one-time password."
     errors:
         failed: 'These credentials do not match our records.'
+        one_time_password: 'That one-time password is wrong or has expired.'
     fields:
         name:
             label: 'Name'
@@ -20,6 +22,8 @@ auth:
         password_confirmation:
             label: 'Confirm password'
             placeholder: 'Confirm password'
+        one_time_password:
+            label: 'One-time password'
     login:
         title: 'Log in'
         heading: 'Log in to your account'
@@ -27,6 +31,7 @@ auth:
         remember: 'Remember me'
         submit: 'Log in'
         forgot_password: 'Forgot your password?'
+        one_time_password: 'Email me a one-time password instead'
         no_account: "Don't have an account?"
         sign_up: 'Sign up'
     register:
@@ -48,3 +53,24 @@ auth:
         heading: 'Reset password'
         description: 'Please enter your new password below'
         submit: 'Reset password'
+    one_time_password:
+        title: 'Log in with a one-time password'
+        heading: 'Log in with a one-time password'
+        description: "Enter your email and we'll send you a one-time password"
+        submit: 'Email me a one-time password'
+        return: 'Or, return to'
+        log_in_with_password: 'log in with a password'
+        mail:
+            subject: 'Your %{app} one-time password'
+            heading: 'Your one-time password'
+            intro: 'Enter this password to log in. It works once, for the next %{minutes} minutes.'
+            ignore: "If you didn't ask for one, you can ignore this email."
+    enter_one_time_password:
+        title: 'Enter your one-time password'
+        heading: 'Check your email'
+        description: 'Enter the 6-digit code we sent to your email'
+        submit: 'Log in'
+        resend: 'Resend code'
+        resend_in: 'Resend code in %{seconds}s'
+        wrong_email: 'Wrong email?'
+        use_another: 'Use another one'

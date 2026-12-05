@@ -6,9 +6,10 @@ import ModelPickerController from '../controllers/model_picker_controller';
 
 let application;
 
-function option(provider, label, { checked = false, disabled = false } = {}) {
+function option(provider, label, { checked = false, disabled = false, web = true } = {}) {
   return `<button type="button" role="menuitemradio" aria-checked="${checked}" ${disabled ? 'disabled' : ''}
         data-model-picker-target="option" data-model-picker-provider-param="${provider}" data-model-picker-label-param="${label}"
+        data-model-picker-web-param="${web}"
         data-action="model-picker#choose dropdown#close">${label}</button>`;
 }
 
@@ -23,8 +24,9 @@ async function render() {
                 ${option('anthropic', 'Anthropic')}
                 ${option('openai', 'OpenAI', { checked: true })}
                 ${option('gemini', 'Gemini', { disabled: true })}
-                ${option('deepseek', 'DeepSeek')}
+                ${option('deepseek', 'DeepSeek', { web: false })}
             </div>
+            <input type="checkbox" name="web" checked data-model-picker-target="web">
         </form>
     `;
 
@@ -32,6 +34,7 @@ async function render() {
 
   return {
     input: document.querySelector('input'),
+    web: document.querySelector('[name="web"]'),
     button: document.querySelector('[data-dropdown-target="button"]'),
     label: document.querySelector('[data-model-picker-target="label"]'),
     menu: document.querySelector('[role="menu"]'),
@@ -80,6 +83,18 @@ describe('model picker', () => {
     expect(options.deepseek.getAttribute('aria-checked')).toBe('true');
     expect(options.openai.getAttribute('aria-checked')).toBe('false');
     expect(menu.hidden).toBe(true);
+  });
+
+  it('offers web search only with the models that can search', async () => {
+    const { button, web, options } = await render();
+
+    button.click();
+    options.deepseek.click();
+    expect(web.disabled).toBe(true);
+
+    button.click();
+    options.anthropic.click();
+    expect(web.disabled).toBe(false);
   });
 
   it('moves between the models with a key, skipping those without one', async () => {

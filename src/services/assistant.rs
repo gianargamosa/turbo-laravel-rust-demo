@@ -4,13 +4,16 @@ use ai::{
 };
 use laravel::config::Section;
 use laravel::container::singleton;
+use laravel::db::Json;
 use laravel::model::update;
+use laravel::prelude::Inject;
 use laravel::stream::{Stream, TryStreamExt, try_stream};
 
 use crate::agents::SupportAssistant;
 use serde::Serialize;
 
-use crate::models::{Chat, Message, Status, User};
+use crate::models::{Chat, Citation, Message, Status, User};
+use crate::services::web::WebSearch;
 
 /// Writes the blog assistant's replies in chats, with the provider chosen in each chat's composer
 /// and that provider's configured model.
@@ -18,6 +21,7 @@ use crate::models::{Chat, Message, Status, User};
 pub struct Assistant {
     default: Provider,
     options: Vec<ProviderOption>,
+    web: WebSearch,
 }
 
 /// A provider a chat may use, as the composer offers it.
@@ -28,6 +32,8 @@ pub struct ProviderOption {
     pub model: String,
     /// Whether the app has an API key for it.
     pub available: bool,
+    /// Whether it can search the web.
+    pub web: bool,
 }
 
 /// How a reply is coming along.
@@ -39,6 +45,8 @@ pub enum Progress {
     Calling(ToolCall),
     /// A tool the assistant called answered.
     Called(ToolCall, ToolResult),
+    /// The reply cites a web page, once per page.
+    Cited(Citation),
     /// The reply, saved as done, or as failed with whatever text it had.
     Finished(Message),
 }
@@ -52,7 +60,7 @@ const LISTED: [Provider; 4] = [
 ];
 
 #[singleton]
-async fn assistant(config: Section<AiConfig>) -> laravel::Result<Assistant> {
+async fn assistant(config: Section<AiConfig>, web: Inject<WebSearch>) -> laravel::Result<Assistant> {
     let default: Provider = config.provider.parse()?;
     let config = laravel::config();
     let option = |provider, label, key: &Option<String>, model: &str| ProviderOption {
@@ -60,6 +68,7 @@ async fn assistant(config: Section<AiConfig>) -> laravel::Result<Assistant> {
         label,
         model: model.to_owned(),
         available: key.as_deref().is_some_and(|key| !key.is_empty()),
+        web: WebSearch::supports(provider),
     };
     let anthropic = config.section::<AnthropicConfig>();
     let openai = config.section::<OpenAiConfig>();
@@ -94,6 +103,7 @@ async fn assistant(config: Section<AiConfig>) -> laravel::Result<Assistant> {
             .into_iter()
             .filter(|option| option.available || LISTED.contains(&option.provider))
             .collect(),
+        web: (*web).clone(),
     })
 }
 
@@ -150,6 +160,7 @@ impl Assistant {
             history: Vec::new(),
             provider: Some(provider),
             model: Some(self.model(provider).to_owned()),
+            web: self.web.tool(provider, chat.web),
         };
 
         try_stream! {
@@ -169,6 +180,7 @@ impl Assistant {
 
             let mut text = String::new();
             let mut calls: Vec<ToolCall> = Vec::new();
+            let mut citations: Vec<Citation> = Vec::new();
             let outcome: laravel::Result<AgentResponse> = match agent.prompt(question.content).attachments(question.attachments).stream().await {
                 Err(error) => Err(error),
                 Ok(mut events) => loop {
@@ -184,6 +196,11 @@ impl Assistant {
                             calls.push(call.clone());
                             yield Progress::Calling(call);
                         }
+                        Ok(Some(StreamEvent::Citation(citation))) => {
+                            let citation = Citation::from(citation);
+                            citations.push(citation.clone());
+                            yield Progress::Cited(citation);
+                        }
                         Ok(Some(StreamEvent::ToolResult(result))) => {
                             if let Some(call) = calls.iter().find(|call| call.id == result.id) {
                                 yield Progress::Called(call.clone(), result);
@@ -195,13 +212,17 @@ impl Assistant {
             };
 
             let (content, status) = match outcome {
-                Ok(response) => (response.text, Status::Done),
+                Ok(response) => {
+                    citations = response.citations.into_iter().map(Citation::from).collect();
+                    (response.text, Status::Done)
+                }
                 Err(error) => {
                     laravel::report(error);
                     (text, Status::Failed)
                 }
             };
-            update!(reply { content, status }).await?;
+            let citations = Json(citations);
+            update!(reply { content, status, citations }).await?;
 
             yield Progress::Finished(reply);
         }

@@ -11,7 +11,8 @@ async function render(message = '') {
   document.body.innerHTML = `
         <main data-controller="chat">
             <span hidden data-chat-target="status">Generating</span>
-            <div id="messages" data-chat-target="messages"></div>
+            <div id="messages" data-chat-target="messages" data-action="scroll->chat#track"></div>
+            <button type="button" hidden data-chat-target="scrollDown" data-action="chat#scrollDown">Scroll down</button>
             <form>
                 <textarea data-chat-target="input" data-action="keydown->chat#submitOnEnter input->chat#change">${message}</textarea>
                 <button type="submit" data-chat-target="submit">Send</button>
@@ -29,9 +30,15 @@ async function render(message = '') {
     messages: document.getElementById('messages'),
     input: document.querySelector('textarea'),
     status: document.querySelector('[data-chat-target="status"]'),
+    scrollDown: document.querySelector('[data-chat-target="scrollDown"]'),
     submit: document.querySelector('[data-chat-target="submit"]'),
     requestSubmit,
   };
+}
+
+function scroll(element, top) {
+  element.scrollTop = top;
+  element.dispatchEvent(new Event('scroll'));
 }
 
 function press(input, options = {}) {
@@ -101,6 +108,39 @@ describe('chat', () => {
     await tick();
 
     expect(messages.scrollTop).toBe(640);
+  });
+
+  it('stops following replies when scrolled up, and offers to scroll back down', async () => {
+    const { messages, scrollDown } = await render();
+    Object.defineProperty(messages, 'scrollHeight', { configurable: true, value: 1000 });
+    Object.defineProperty(messages, 'clientHeight', { configurable: true, value: 400 });
+    const scrollTo = vi.fn();
+    messages.scrollTo = scrollTo;
+    scroll(messages, 600);
+
+    scroll(messages, 200);
+    expect(scrollDown.hidden).toBe(false);
+
+    Object.defineProperty(messages, 'scrollHeight', { configurable: true, value: 1200 });
+    messages.insertAdjacentHTML('beforeend', '<p>More of the reply</p>');
+    await tick();
+    expect(messages.scrollTop).toBe(200);
+
+    scrollDown.click();
+    expect(scrollTo).toHaveBeenCalledWith({ top: 1200, behavior: 'smooth' });
+    expect(scrollDown.hidden).toBe(true);
+  });
+
+  it('hides the button again at the bottom', async () => {
+    const { messages, scrollDown } = await render();
+    Object.defineProperty(messages, 'scrollHeight', { configurable: true, value: 1000 });
+    Object.defineProperty(messages, 'clientHeight', { configurable: true, value: 400 });
+    scroll(messages, 600);
+    scroll(messages, 100);
+
+    scroll(messages, 580);
+
+    expect(scrollDown.hidden).toBe(true);
   });
 
   it('shows the status while a reply streams in', async () => {

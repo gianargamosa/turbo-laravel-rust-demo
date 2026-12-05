@@ -1,12 +1,18 @@
 import { Controller } from '@hotwired/stimulus';
 
-// Keeps the newest message in view while replies stream in, shows the "Generating" status while
-// any reply is still streaming, sends on Enter (Shift+Enter adds a line), and lists the files
-// chosen to send, which can be removed before sending.
+// How close to the bottom, in pixels, still counts as at the bottom.
+const NEAR_BOTTOM = 80;
+
+// Keeps the newest message in view while replies stream in, unless the reader scrolled up, when a
+// button offers to scroll back down. Shows the "Generating" status while any reply is still
+// streaming, sends on Enter (Shift+Enter adds a line), and lists the files chosen to send, which
+// can be removed before sending.
 export default class extends Controller {
-  static targets = ['messages', 'input', 'status', 'submit', 'picker', 'files', 'chip'];
+  static targets = ['messages', 'input', 'status', 'submit', 'picker', 'files', 'chip', 'scrollDown'];
 
   connect() {
+    this.following = true;
+    this.lastScrollTop = 0;
     this.observer = new MutationObserver(() => this.refresh());
     this.observer.observe(this.messagesTarget, { childList: true, subtree: true, characterData: true });
     this.refresh();
@@ -27,10 +33,41 @@ export default class extends Controller {
   }
 
   refresh() {
-    this.messagesTarget.scrollTop = this.messagesTarget.scrollHeight;
+    if (this.following) {
+      this.messagesTarget.scrollTop = this.messagesTarget.scrollHeight;
+    }
 
     if (this.hasStatusTarget) {
       this.statusTarget.hidden = this.messagesTarget.querySelector('turbo-stream-source') === null;
+    }
+
+    this.updateScrollDown();
+  }
+
+  // Scrolling up stops following new text, and reaching the bottom again resumes it. Only an
+  // upward scroll stops it, so the smooth scroll down doesn't.
+  track() {
+    const { scrollTop, scrollHeight, clientHeight } = this.messagesTarget;
+
+    if (scrollHeight - scrollTop - clientHeight <= NEAR_BOTTOM) {
+      this.following = true;
+    } else if (scrollTop < this.lastScrollTop) {
+      this.following = false;
+    }
+
+    this.lastScrollTop = scrollTop;
+    this.updateScrollDown();
+  }
+
+  scrollDown() {
+    this.following = true;
+    this.messagesTarget.scrollTo({ top: this.messagesTarget.scrollHeight, behavior: 'smooth' });
+    this.updateScrollDown();
+  }
+
+  updateScrollDown() {
+    if (this.hasScrollDownTarget) {
+      this.scrollDownTarget.hidden = this.following;
     }
   }
 

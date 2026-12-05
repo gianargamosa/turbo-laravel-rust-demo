@@ -12,6 +12,6 @@ pub use channel::{Channel, ChannelFactory, ChannelPolicy, Platform};
 pub use chat::{Chat, ChatFactory, ChatPolicy};
 pub use comment::{Comment, CommentFactory};
 pub use knowledge::{KnowledgeChunk, KnowledgeSource, KnowledgeSourceFactory, SourceKind, SourceStatus};
-pub use message::{Message, MessageFactory, Role, Status};
+pub use message::{Citation, Message, MessageFactory, Role, Status};
 pub use post::{Post, PostFactory};
 pub use user::{User, UserFactory};

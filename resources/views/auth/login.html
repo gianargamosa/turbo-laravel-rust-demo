@@ -23,6 +23,7 @@
         </label>
 
         {% with label = t("auth.login.submit") %}{% include "auth._button" %}{% endwith %}
+        <a href="{{ route("one_time_passwords::create") }}" class="-mt-2 text-center text-sm text-muted-foreground underline decoration-foreground/20 underline-offset-[6px] hover:decoration-current">{{ t("auth.login.one_time_password") }}</a>
     </form>
 {% endblock %}
 

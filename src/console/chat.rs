@@ -24,6 +24,7 @@ async fn chat(
         history: Vec::new(),
         provider: provider.map(|name| name.parse()).transpose()?,
         model,
+        web: None,
     };
 
     if let Some(prompt) = prompt {

@@ -3,11 +3,10 @@ use laravel::http::middleware::LimitUploads;
 use laravel::prelude::*;
 use laravel::routing::resource;
 
+use crate::http::handlers::auth::{one_time_passwords, password_reset, registrations, sessions};
 use crate::http::handlers::channels::callback;
 use crate::http::handlers::settings::{password, profile};
-use crate::http::handlers::{
-    attachments, channels, chats, help, knowledge, password_reset, posts, registrations, sessions, settings, welcome,
-};
+use crate::http::handlers::{attachments, channels, chats, help, knowledge, posts, settings, welcome};
 use crate::http::middleware::share_sidebar;
 
 pub fn routes(route: &mut Router) {
@@ -25,6 +24,11 @@ pub fn routes(route: &mut Router) {
         route.post("/forgot-password", password_reset::store);
         route.get("/reset-password/{token}", password_reset::edit);
         route.post("/reset-password", password_reset::update);
+        route.get("/one-time-password", one_time_passwords::create);
+        route.post("/one-time-password", one_time_passwords::store);
+        route.get("/one-time-password/enter", one_time_passwords::edit);
+        route.post("/one-time-password/enter", one_time_passwords::update);
+        route.post("/one-time-password/resend", one_time_passwords::resends::store);
     });
 
     route.middleware(Authenticate).group(|route| {

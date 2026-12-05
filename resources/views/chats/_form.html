@@ -27,11 +27,11 @@
             data-chat-target="input"
             data-action="keydown->chat#submitOnEnter input->chat#change"
         >{{ old("content", "") }}</textarea>
-        <div class="flex items-center justify-between px-3 pb-3">
+        <div class="flex items-center justify-between px-3 pb-3" data-controller="model-picker">
             {%- set chosen = old("provider", provider) %}
             {%- set current = providers | selectattr("provider", "equalto", chosen) | first %}
             {% if current %}
-                <div class="relative min-w-0" data-controller="dropdown model-picker">
+                <div class="relative min-w-0" data-controller="dropdown">
                     <input type="hidden" name="provider" value="{{ current.provider }}" data-model-picker-target="input">
                     <button type="button" class="flex h-8 min-w-0 max-w-72 items-center gap-1.5 rounded-full px-2.5 text-sm text-foreground/80 hover:bg-accent aria-expanded:bg-accent"
                             aria-haspopup="menu" aria-expanded="false" aria-label="{{ t("chats.form.model") }}"
@@ -48,7 +48,7 @@
                             <button type="button" role="menuitemradio"
                                     data-model-picker-provider-param="{{ option.provider }}" aria-checked="{{ "true" if option.provider == current.provider else "false" }}"{% if not option.available %} disabled{% endif %}
                                     class="group flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left hover:bg-accent focus:bg-accent focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
-                                    data-model-picker-target="option" data-model-picker-label-param="{{ option.label }}"
+                                    data-model-picker-target="option" data-model-picker-label-param="{{ option.label }}" data-model-picker-web-param="{{ option.web }}"
                                     data-action="model-picker#choose dropdown#close">
                                 <span class="min-w-0 flex-1">
                                     <span class="block font-medium">{{ option.label }}</span>
@@ -67,6 +67,14 @@
                 <span></span>
             {% endif %}
             <div class="flex shrink-0 items-center gap-1.5">
+                {%- set searching = old("web", chat.web) %}
+                <label class="flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-sm text-foreground/80 hover:bg-accent has-checked:bg-primary/10 has-checked:text-primary has-disabled:hidden"
+                       title="{{ t("chats.form.web_title") }}">
+                    <input type="checkbox" name="web" class="sr-only" data-model-picker-target="web"
+                           {%- if searching %} checked{% endif %}{% if current and not current.web %} disabled{% endif %}>
+                    {{ icon("globe", class="size-4 shrink-0") }}
+                    <span>{{ t("chats.form.web") }}</span>
+                </label>
                 <button type="button" class="grid size-8 place-items-center rounded-full text-foreground/80 hover:bg-accent"
                         aria-label="{{ t("chats.form.attach_files") }}" title="{{ t("chats.form.attach_files_title") }}" data-action="chat#browse">
                     {{ icon("paperclip", class="size-[18px] shrink-0") }}
@@ -78,7 +86,7 @@
             </div>
         </div>
     </form>
-    {% for field in ["content", "files", "provider"] %}
+    {% for field in ["content", "files", "provider", "web"] %}
         {% if error(field) %}<p class="mt-2 px-1 text-sm text-destructive">{{ error(field)|t }}</p>{% endif %}
     {% endfor %}
 {% endcall %}
