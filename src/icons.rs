@@ -15,8 +15,8 @@
 use std::fmt::Write;
 
 use laravel::embed::Embedded;
+use nang::Value;
 use serde_json::Value as Json;
-use stencil::Value;
 
 /// The icons from the `lucide-static` npm package, embedded so a deployed binary has them.
 static LUCIDE: Embedded = laravel::embed!("node_modules/lucide-static/icons");

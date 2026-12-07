@@ -1,16 +1,16 @@
 use std::path::{Path, PathBuf};
 
-use app::views::Stencil;
+use app::views::Nang;
 use laravel::testing::prelude::*;
 
 #[laravel::test]
 async fn every_view_parses(_app: Application) {
-    let stencil = Stencil::new();
+    let nang = Nang::new();
     let failures: Vec<String> = walk(Path::new("resources/views"))
         .into_iter()
         .filter_map(|path| {
             let source = std::fs::read_to_string(&path).unwrap();
-            let error = stencil.check(&path.display().to_string(), &source).err()?;
+            let error = nang.check(&path.display().to_string(), &source).err()?;
             Some(error.to_string())
         })
         .collect();
@@ -42,8 +42,8 @@ async fn every_component_a_view_uses_exists(_app: Application) {
     );
 }
 
-/// A package's views are Jinja, which stencil can't render, so each one the app names needs a
-/// stencil override. The framework's auth emails are covered by the tests that send them.
+/// A package's views are Jinja, which nang can't render, so each one the app names needs a
+/// nang override. The framework's auth emails are covered by the tests that send them.
 #[laravel::test]
 async fn every_package_view_the_app_renders_is_overridden(_app: Application) {
     let mut missing = Vec::new();
@@ -65,7 +65,7 @@ async fn every_package_view_the_app_renders_is_overridden(_app: Application) {
     }
     assert!(
         missing.is_empty(),
-        "package views without a stencil override: {missing:#?}"
+        "package views without a nang override: {missing:#?}"
     );
 }
 

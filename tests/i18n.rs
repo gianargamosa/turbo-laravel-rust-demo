@@ -1,7 +1,7 @@
 use app::i18n::{negotiate, template_function, translate};
 use laravel::testing::prelude::*;
+use nang::Value;
 use serde_json::json;
-use stencil::Value;
 
 fn t(args: &[Value<'_>]) -> String {
     template_function(args).unwrap().to_text()

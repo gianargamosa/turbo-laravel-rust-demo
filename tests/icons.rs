@@ -1,8 +1,8 @@
 use app::icons::icon;
 use app::models::User;
 use laravel::testing::prelude::*;
+use nang::Value;
 use serde_json::{Value as Json, json};
-use stencil::Value;
 
 fn render(name: &str, options: Json) -> String {
     icon(&[Value::from(name), Value::owned(options)]).unwrap().to_text()

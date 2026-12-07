@@ -8,7 +8,7 @@ use crate::models::User;
 use crate::routes;
 use crate::services::meta::MetaConfig;
 use crate::social::Facebook;
-use crate::views::Stencil;
+use crate::views::Nang;
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
@@ -23,7 +23,7 @@ pub fn configure() -> ApplicationBuilder {
             providers.add(ai::AiServiceProvider);
         })
         .with_views(|views, _| {
-            views.engine("html", Stencil::new());
+            views.engine("html", Nang::new());
         })
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();

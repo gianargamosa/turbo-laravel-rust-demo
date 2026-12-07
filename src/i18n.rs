@@ -6,8 +6,8 @@
 use laravel::context::{self, Context};
 use laravel::http::{Next, middleware};
 use laravel::prelude::*;
+use nang::Value;
 use serde_json::Value as Json;
-use stencil::Value;
 
 /// The locale used when the browser asks for none the app has, and for a missing translation.
 pub const FALLBACK: &str = "en";

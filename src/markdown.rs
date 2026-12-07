@@ -1,7 +1,7 @@
 //! The `markdown` template filter, for the assistant's replies: `{{ message.content | markdown }}`.
 
 use markdown::Options;
-use stencil::Value;
+use nang::Value;
 
 /// Render GitHub-flavored Markdown. Raw HTML in the text is escaped and links with protocols such
 /// as `javascript:` are dropped, so a reply can't put markup or scripts on the page.

@@ -1,9 +1,0 @@
-{%- if citation.url is startingwith("http") -%}
-<li>
-    <a href="{{ citation.url }}" target="_blank" rel="noopener noreferrer" data-turbo="false" title="{{ citation.url }}"
-       class="flex max-w-64 items-center gap-1.5 rounded-full border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground hover:bg-accent hover:text-foreground">
-        {{ icon("globe", class="size-3.5 shrink-0") }}
-        <span class="truncate">{{ citation.title or citation.url }}</span>
-    </a>
-</li>
-{%- endif -%}

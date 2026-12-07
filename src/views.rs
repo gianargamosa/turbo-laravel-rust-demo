@@ -1,8 +1,8 @@
-//! Renders the app's `.html` views with [stencil](../crates/stencil). A package's views, named
+//! Renders the app's `.html` views with [nang](https://github.com/gianargamosa/nang). A package's views, named
 //! `package::view`, are written in Jinja's syntax, so the app overrides each one it renders with
-//! a stencil view at `resources/views/vendor/<package>/`, as the framework's two auth emails are.
+//! a nang view at `resources/views/vendor/<package>/`, as the framework's two auth emails are.
 //!
-//! Views get the framework's helpers in stencil's syntax, where options are an object after the
+//! Views get the framework's helpers in nang's syntax, where options are an object after the
 //! other arguments: `route('posts::show', post)`, `csrf_field()`, `method_field('DELETE')`,
 //! `old('email', '')`, `error('email', { form: 'login' })`, `session('notice')`,
 //! `vite(['resources/js/app.js'])`, `url('/about')`, `dom_id('post', post)`, and the app's `t`,
@@ -14,24 +14,24 @@ use std::sync::{Arc, PoisonError, RwLock, Weak};
 
 use laravel::session::Session;
 use laravel::view::{Engine, Html, TemplateError, ViewFinder};
+use nang::{Environment, Loader, Options, Value};
 use serde_json::{Map, Value as Json};
-use stencil::{Environment, Loader, Options, Value};
 
 use crate::routes::names;
 use crate::{i18n, icons, logos, markdown};
 
-type Templates = HashMap<String, Arc<stencil::Template>>;
+type Templates = HashMap<String, Arc<nang::Template>>;
 
 /// The most a view may render, so a loop over runaway data fails instead of exhausting memory.
 const MAX_OUTPUT: usize = 16 * 1024 * 1024;
 
-pub struct Stencil {
+pub struct Nang {
     environment: Environment,
     /// Parsed templates for each application, which tests may run several of at once.
     cache: RwLock<Vec<(Weak<ViewFinder>, Templates)>>,
 }
 
-impl Stencil {
+impl Nang {
     #[must_use]
     pub fn new() -> Self {
         let mut environment = Environment::new();
@@ -42,7 +42,7 @@ impl Stencil {
         }
     }
 
-    fn cached(&self, finder: &Arc<ViewFinder>, name: &str) -> Option<Arc<stencil::Template>> {
+    fn cached(&self, finder: &Arc<ViewFinder>, name: &str) -> Option<Arc<nang::Template>> {
         let cache = self.cache.read().unwrap_or_else(PoisonError::into_inner);
         cache
             .iter()
@@ -50,7 +50,7 @@ impl Stencil {
             .and_then(|(_, templates)| templates.get(name).cloned())
     }
 
-    fn remember(&self, finder: &Arc<ViewFinder>, name: &str, template: &Arc<stencil::Template>) {
+    fn remember(&self, finder: &Arc<ViewFinder>, name: &str, template: &Arc<nang::Template>) {
         let mut cache = self.cache.write().unwrap_or_else(PoisonError::into_inner);
         cache.retain(|(app, _)| app.strong_count() > 0);
         let index = match cache
@@ -67,24 +67,24 @@ impl Stencil {
     }
 }
 
-impl Stencil {
+impl Nang {
     /// Parses a view without rendering it, which reports syntax errors and unknown helpers.
     ///
     /// # Errors
     ///
     /// Fails with the line of the first error.
-    pub fn check(&self, name: &str, source: &str) -> Result<(), stencil::Error> {
+    pub fn check(&self, name: &str, source: &str) -> Result<(), nang::Error> {
         self.environment.parse(name, source).map(drop)
     }
 }
 
-impl Default for Stencil {
+impl Default for Nang {
     fn default() -> Self {
         Self::new()
     }
 }
 
-impl Engine for Stencil {
+impl Engine for Nang {
     fn render(&self, view: &laravel::view::Template<'_>) -> laravel::Result<Html> {
         let views = Views { engine: self, view };
         let template = views.load(view.name()).map_err(|error| views.error(&error))?;
@@ -119,12 +119,12 @@ impl Engine for Stencil {
 
 /// Finds and parses the views a render names, reading them again on every render in debug mode.
 struct Views<'v, 't> {
-    engine: &'v Stencil,
+    engine: &'v Nang,
     view: &'v laravel::view::Template<'t>,
 }
 
 impl Loader for Views<'_, '_> {
-    fn load(&self, name: &str) -> Result<Arc<stencil::Template>, stencil::Error> {
+    fn load(&self, name: &str) -> Result<Arc<nang::Template>, nang::Error> {
         let finder = self.view.finder();
         if !self.view.debug()
             && let Some(template) = self.engine.cached(finder, name)
@@ -132,7 +132,7 @@ impl Loader for Views<'_, '_> {
             return Ok(template);
         }
 
-        let missing = |error: &dyn std::fmt::Display| stencil::Error::new(error.to_string(), name);
+        let missing = |error: &dyn std::fmt::Display| nang::Error::new(error.to_string(), name);
         let file = finder.find_with(name, &["html"]).map_err(|error| missing(&error))?;
         let source = file.contents().map_err(|error| missing(&error))?;
         let template = self
@@ -140,10 +140,10 @@ impl Loader for Views<'_, '_> {
             .environment
             .parse(name, &source)
             .map_err(|error| match name.split_once("::") {
-                Some((package, view)) => stencil::Error::new(
+                Some((package, view)) => nang::Error::new(
                     format!(
                         "`{name}` is the {package} package's Jinja view, which this app doesn't render: \
-                         override it with a stencil view at resources/views/vendor/{package}/{}.html ({error})",
+                         override it with a nang view at resources/views/vendor/{package}/{}.html ({error})",
                         view.replace('.', "/")
                     ),
                     name,
@@ -160,7 +160,7 @@ impl Loader for Views<'_, '_> {
 
 impl Views<'_, '_> {
     /// The error at its view's file and line, for the debug page.
-    fn error(&self, error: &stencil::Error) -> laravel::Error {
+    fn error(&self, error: &nang::Error) -> laravel::Error {
         let file = self.view.finder().find_with(error.template(), &["html"]).ok();
         let path = file
             .as_ref()

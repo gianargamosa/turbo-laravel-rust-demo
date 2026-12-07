@@ -1,6 +1,6 @@
 use app::logos::logo;
+use nang::Value;
 use serde_json::{Value as Json, json};
-use stencil::Value;
 
 fn render(name: &str, options: Json) -> String {
     logo(&[Value::from(name), Value::owned(options)]).unwrap().to_text()
