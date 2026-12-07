@@ -1,0 +1,22 @@
+{{-- The language menu. Its pick is kept in a cookie, over the browser's own language. --}}
+<div class="relative" data-controller="dropdown">
+    <button type="button" class="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground hover:text-foreground"
+            aria-haspopup="menu" aria-expanded="false" aria-label="{{ t('layout.locales.label') }}" data-dropdown-target="button" data-action="dropdown#toggle">
+        {{ t('layout.locales.' + locale) }}
+        {{ icon('chevron-down', { class: 'size-3.5 text-muted-foreground shrink-0' }) }}
+    </button>
+    <form hidden role="menu" action="{{ route('locale::update') }}" method="POST"
+          class="absolute top-full right-0 z-20 mt-1 w-40 rounded-xl border border-border bg-popover p-1 shadow-lg" data-dropdown-target="menu">
+        {{ csrf_field() }}
+        {{ method_field('PUT') }}
+        @for (option of ['en', 'ko'])
+            <button type="submit" name="locale" value="{{ option }}" lang="{{ option }}" role="menuitemradio" aria-checked="{{ option == locale ? 'true' : 'false' }}"
+                    class="flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-sm hover:bg-accent">
+                {{ t('layout.locales.' + option) }}
+                @if (option == locale)
+                    {{ icon('check', { class: 'size-4 text-muted-foreground shrink-0' }) }}
+                @endif
+            </button>
+        @endfor
+    </form>
+</div>

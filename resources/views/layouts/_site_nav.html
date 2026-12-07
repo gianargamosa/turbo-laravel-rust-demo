@@ -1,0 +1,6 @@
+{{-- The links at the top right of the public pages. --}}
+<nav class="flex items-center gap-2">
+    <a href="{{ route('blog::show', 'threat-detection') }}" class="rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground hover:text-foreground"
+       aria-current="{{ article == 'threat_detection' ? 'page' : null }}">{{ t('blog.nav') }}</a>
+    @include ('layouts._locale')
+</nav>

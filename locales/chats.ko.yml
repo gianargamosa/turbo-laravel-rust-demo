@@ -1,0 +1,57 @@
+_version: 1
+chats:
+    starters:
+        knowledge: '지식 베이스에서 “%{title}”에 대해 뭐라고 하나요?'
+    flash:
+        deleted: '채팅을 삭제했습니다.'
+    errors:
+        provider_unavailable: '앱에 API 키가 있는 모델을 선택하세요.'
+        message_required: '메시지를 입력하거나 파일을 첨부하세요.'
+        web_unsupported: '이 모델은 웹을 검색할 수 없습니다. 웹 검색을 끄거나 아래에서 다른 모델을 선택하세요.'
+        documents_unsupported: '이 모델은 문서를 읽을 수 없습니다. 이미지를 첨부하거나 아래에서 다른 모델을 선택하세요.'
+        file_type: '이미지(JPEG, PNG, GIF, WebP), PDF 또는 텍스트, Markdown, CSV 파일을 첨부하세요.'
+    show:
+        untitled: '새 채팅'
+        generating: '생성 중'
+        greeting: '안녕하세요 %{name}님, 무엇을 도와드릴까요?'
+        suggestions: '추천 질문'
+        scroll_down: '최신 메시지로 이동'
+    form:
+        remove_file: '%{name} 삭제'
+        model: '모델'
+        no_api_key: 'API 키 없음'
+        attached_files: '첨부 파일'
+        message_label: '메시지'
+        placeholder: '%{app}에게 물어보세요...'
+        attach_files: '파일 첨부'
+        attach_files_title: '이미지, PDF 또는 텍스트 파일 첨부'
+        send: '보내기'
+        web: '웹 검색'
+        web_title: '지식 베이스에 없는 질문은 어시스턴트가 웹을 검색하도록 허용'
+    message:
+        attached_files: '첨부 파일'
+        kinds:
+            pdf: 'PDF'
+            markdown: 'Markdown'
+            csv: 'CSV'
+            text: '텍스트'
+            file: '파일'
+        thinking: '생각 중…'
+        sources: '출처'
+        failed: '답변을 끝까지 작성하지 못했습니다.'
+    step:
+        summary:
+            posts:
+                one: '게시글 1개'
+                other: '게시글 %{count}개'
+            not_found: '찾을 수 없음'
+            nothing_found: '결과 없음'
+        list_posts:
+            running: '최신 게시글 목록을 가져오는 중'
+            done: '최신 게시글 목록을 가져왔습니다'
+        search_knowledge:
+            running: '지식 베이스에서 “%{query}” 검색 중'
+            done: '지식 베이스에서 “%{query}” 검색함'
+        read_post:
+            running: '게시글 #%{id} 읽는 중'
+            done: '게시글 #%{id} 읽음'

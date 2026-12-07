@@ -157,6 +157,15 @@
     body {
         @apply bg-background text-foreground;
     }
+
+    /* Pretendard is built on Inter, so Latin text looks the same in Korean pages. Korean breaks
+       between words, not inside them. */
+    html:lang(ko) {
+        --font-sans:
+            'Pretendard Variable', 'Pretendard', 'Inter', ui-sans-serif, system-ui, 'Apple SD Gothic Neo',
+            'Malgun Gothic', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+        word-break: keep-all;
+    }
 }
 
 /* Text that a highlight sweeps across while something is still working, such as "Thinking...". */

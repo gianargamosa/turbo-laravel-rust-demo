@@ -1,0 +1,48 @@
+@extends ('legal.layout')
+
+@block ('title'){{ t('legal.terms.title') }} - {{ app_name }}@endblock
+@block ('heading'){{ t('legal.terms.title') }}@endblock
+
+@block ('body')
+    <p class="text-muted-foreground">{{ t('legal.terms.intro', { app: app_name }) }}</p>
+
+    <section>
+        <h2 class="font-medium">{{ t('legal.terms.accounts.title') }}</h2>
+        <p class="mt-1 text-muted-foreground">{{ t('legal.terms.accounts.body', { app: app_name }) }}</p>
+    </section>
+
+    <section>
+        <h2 class="font-medium">{{ t('legal.terms.use.title') }}</h2>
+        <p class="mt-1 text-muted-foreground">{{ t('legal.terms.use.body', { app: app_name }) }}</p>
+    </section>
+
+    <section>
+        <h2 class="font-medium">{{ t('legal.terms.content.title') }}</h2>
+        <p class="mt-1 text-muted-foreground">{{ t('legal.terms.content.body', { app: app_name }) }}</p>
+    </section>
+
+    <section>
+        <h2 class="font-medium">{{ t('legal.terms.ai.title') }}</h2>
+        <p class="mt-1 text-muted-foreground">{{ t('legal.terms.ai.body', { app: app_name }) }}</p>
+    </section>
+
+    <section>
+        <h2 class="font-medium">{{ t('legal.terms.availability.title') }}</h2>
+        <p class="mt-1 text-muted-foreground">{{ t('legal.terms.availability.body', { app: app_name }) }}</p>
+    </section>
+
+    <section>
+        <h2 class="font-medium">{{ t('legal.terms.termination.title') }}</h2>
+        <p class="mt-1 text-muted-foreground">{{ t('legal.terms.termination.body', { app: app_name }) }}</p>
+    </section>
+
+    <section>
+        <h2 class="font-medium">{{ t('legal.terms.changes.title') }}</h2>
+        <p class="mt-1 text-muted-foreground">{{ t('legal.terms.changes.body', { app: app_name }) }}</p>
+    </section>
+
+    <section>
+        <h2 class="font-medium">{{ t('legal.terms.contact.title') }}</h2>
+        <p class="mt-1 text-muted-foreground">{{ t('legal.terms.contact.body', { app: app_name }) }}</p>
+    </section>
+@endblock

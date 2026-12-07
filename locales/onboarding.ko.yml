@@ -1,0 +1,28 @@
+_version: 1
+onboarding:
+    progress: '%{steps}단계 중 %{step}단계'
+    next: '다음'
+    back: '이전'
+    finish: '시작하기'
+    flash:
+        done: '준비가 끝났습니다, %{name}님.'
+    errors:
+        role_required: '가장 잘 맞는 역할을 선택하세요.'
+    name:
+        title: '이름'
+        heading: '시작하기 전에 자기소개를 부탁드려요'
+        question: '어떻게 불러 드릴까요?'
+        label: '이름'
+    role:
+        title: '역할'
+        heading: '하시는 일을 알려 주세요'
+        question: '주된 역할은 무엇인가요?'
+        options:
+            support: '고객 지원'
+            success: '고객 성공'
+            sales: '영업'
+            marketing: '마케팅'
+            operations: '운영'
+            engineering: '엔지니어링'
+            founder: '창업자 또는 임원'
+            other: '기타'

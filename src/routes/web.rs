@@ -7,11 +7,17 @@ use crate::http::handlers::auth::{email_verification, one_time_passwords, passwo
 use crate::http::handlers::channels::callback;
 use crate::http::handlers::onboarding::{name, role};
 use crate::http::handlers::settings::{password, profile};
-use crate::http::handlers::{attachments, channels, chats, help, knowledge, posts, settings, welcome};
+use crate::http::handlers::{
+    attachments, blog, channels, chats, help, knowledge, locale, posts, privacy, settings, terms, welcome,
+};
 use crate::http::middleware::{require_onboarding, share_sidebar};
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
+    resource!(privacy::{show}).single();
+    resource!(terms::{show}).single();
+    resource!(locale::{update}).single();
+    route.get("/blog/{article}", blog::show);
 
     resource!(posts);
     resource!(posts::comments).scope_bindings();

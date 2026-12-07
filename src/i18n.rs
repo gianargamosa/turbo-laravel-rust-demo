@@ -14,6 +14,9 @@ pub const FALLBACK: &str = "en";
 
 const LOCALE: &str = "locale";
 
+/// The cookie that keeps the language a visitor picked in the switcher.
+pub const COOKIE: &str = "locale";
+
 /// Translate `key` into the request's locale, filling `%{name}` placeholders from `name = value`.
 macro_rules! t {
     ($key:expr $(,)?) => {
@@ -26,11 +29,14 @@ macro_rules! t {
 
 pub(crate) use t;
 
-/// Pick the request's locale from its `Accept-Language` header, and share it with the views for
-/// `<html lang>`.
+/// Pick the request's locale from the language the visitor picked, or else their
+/// `Accept-Language` header, and share it with the views for `<html lang>` and the switcher.
 #[middleware]
 pub async fn set_locale(request: Request, next: Next) -> Response {
-    let locale = negotiate(request.header("accept-language").unwrap_or_default());
+    let locale = request
+        .cookie(COOKIE)
+        .filter(|picked| is_available(picked))
+        .unwrap_or_else(|| negotiate(request.header("accept-language").unwrap_or_default()));
 
     context::add_hidden(LOCALE, &locale);
     laravel::view::share(LOCALE, locale);
@@ -55,6 +61,12 @@ pub fn negotiate(accept_language: &str) -> String {
         })
         .map(|locale| locale.to_string())
         .unwrap_or_else(|| FALLBACK.to_owned())
+}
+
+pub fn is_available(locale: &str) -> bool {
+    rust_i18n::available_locales!()
+        .iter()
+        .any(|available| *available == locale)
 }
 
 /// The locale of the current request, or the fallback outside of one.

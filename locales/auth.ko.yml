@@ -1,0 +1,95 @@
+_version: 1
+auth:
+    mail:
+        button_fallback: '버튼이 작동하지 않으면 이 URL을 브라우저에 붙여 넣으세요:'
+    flash:
+        registered: '계정이 준비되었습니다. 이메일을 확인해 인증해 주세요.'
+        welcome_back: '다시 오신 것을 환영합니다, %{name}님.'
+        signed_out: '로그아웃되었습니다.'
+        reset_link_sent: '해당 이메일로 가입된 계정이 있다면 비밀번호 재설정 링크를 보냈습니다.'
+        password_reset: '비밀번호가 재설정되었습니다. 새 비밀번호로 로그인하세요.'
+        verification_link_sent: '새 인증 링크를 이메일로 보냈습니다.'
+        email_verified: '이메일이 인증되었습니다.'
+        verification_link_invalid: '인증 링크가 만료되었거나 올바르지 않습니다. 새 링크를 받아 주세요.'
+        one_time_password_sent: '해당 이메일로 가입된 계정이 있다면 일회용 비밀번호를 보냈습니다.'
+    errors:
+        failed: '입력한 정보와 일치하는 계정이 없습니다.'
+        one_time_password: '일회용 비밀번호가 틀렸거나 만료되었습니다.'
+    fields:
+        email:
+            label: '이메일 주소'
+        password:
+            label: '비밀번호'
+            placeholder: '비밀번호'
+        password_confirmation:
+            label: '비밀번호 확인'
+            placeholder: '비밀번호 확인'
+        one_time_password:
+            label: '일회용 비밀번호'
+            digit: '%{count}자리 중 %{position}번째 숫자'
+    login:
+        title: '로그인'
+        heading: '계정에 로그인'
+        description: '아래에 이메일과 비밀번호를 입력해 로그인하세요'
+        remember: '로그인 상태 유지'
+        submit: '로그인'
+        forgot_password: '비밀번호를 잊으셨나요?'
+        one_time_password: '대신 일회용 비밀번호를 이메일로 받기'
+        no_account: '계정이 없으신가요?'
+        sign_up: '가입하기'
+    register:
+        title: '회원가입'
+        heading: '계정 만들기'
+        description: '이메일과 비밀번호를 입력해 계정을 만드세요'
+        submit: '계정 만들기'
+        have_account: '이미 계정이 있으신가요?'
+        log_in: '로그인'
+    forgot_password:
+        title: '비밀번호 찾기'
+        heading: '비밀번호 찾기'
+        description: '이메일을 입력하면 비밀번호 재설정 링크를 보내 드립니다'
+        submit: '재설정 링크 보내기'
+        return: '또는'
+        log_in: '로그인으로 돌아가기'
+    reset_password:
+        title: '비밀번호 재설정'
+        heading: '비밀번호 재설정'
+        description: '아래에 새 비밀번호를 입력하세요'
+        submit: '비밀번호 재설정'
+        mail:
+            heading: '비밀번호 재설정'
+            intro: '%{app} 계정의 비밀번호 재설정 요청을 받았습니다. 아래 버튼을 눌러 새 비밀번호를 정하세요.'
+            button: '비밀번호 재설정'
+            expires: '이 링크는 %{minutes}분 후에 만료됩니다. 재설정을 요청하지 않았다면 이 이메일을 무시하셔도 됩니다.'
+    one_time_password:
+        title: '일회용 비밀번호로 로그인'
+        heading: '일회용 비밀번호로 로그인'
+        description: '이메일을 입력하면 일회용 비밀번호를 보내 드립니다'
+        submit: '일회용 비밀번호 받기'
+        return: '또는'
+        log_in_with_password: '비밀번호로 로그인'
+        mail:
+            subject: '%{app} 일회용 비밀번호'
+            heading: '일회용 비밀번호'
+            intro: '이 비밀번호를 입력해 로그인하세요. 앞으로 %{minutes}분 동안 한 번만 사용할 수 있습니다.'
+            ignore: '요청하지 않았다면 이 이메일을 무시하셔도 됩니다.'
+    enter_one_time_password:
+        title: '일회용 비밀번호 입력'
+        heading: '이메일을 확인하세요'
+        description: '이메일로 보내 드린 6자리 코드를 입력하세요'
+        submit: '로그인'
+        resend: '코드 다시 보내기'
+        resend_in: '%{seconds}초 후 다시 보내기'
+        wrong_email: '이메일이 틀렸나요?'
+        use_another: '다른 이메일 사용'
+    verify_email:
+        title: '이메일 인증'
+        heading: '이메일 인증'
+        description: '%{email}(으)로 인증 링크를 보냈습니다. 링크를 열어 계정을 사용하세요.'
+        resend: '인증 이메일 다시 보내기'
+        mail:
+            heading: '이메일 주소 인증'
+            intro: '아래 버튼을 눌러 %{app} 계정의 이메일 주소를 인증하세요.'
+            button: '이메일 주소 인증'
+            expires: '이 링크는 %{minutes}분 후에 만료됩니다. 계정을 만들지 않았다면 이 이메일을 무시하셔도 됩니다.'
+        log_out: '로그아웃'

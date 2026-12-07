@@ -1,0 +1,52 @@
+_version: 1
+layout:
+    chat_title: '채팅'
+    confirm:
+        title: '계속하시겠어요?'
+        cancel: '취소'
+        button: '확인'
+    flash:
+        dismiss: '닫기'
+    locales:
+        label: '언어'
+        en: 'English'
+        ko: '한국어'
+    menu:
+        settings: '설정'
+        sign_out: '로그아웃'
+    sidebar:
+        show: '사이드바 보기'
+        hide: '사이드바 숨기기'
+        knowledge: '지식'
+        channels: '채널'
+        chats: '채팅'
+        untitled_chat: '새 채팅'
+        new_chat: '새 채팅'
+        help: '도움말 및 지원'
+        settings: '설정'
+        delete_chat:
+            title: '채팅을 삭제할까요?'
+            button: '채팅 삭제'
+            confirm: '이 채팅이 삭제됩니다. 되돌릴 수 없습니다.'
+            confirm_titled: '“%{title}” 채팅과 메시지가 삭제됩니다. 되돌릴 수 없습니다.'
+            label: '%{title} 삭제'
+            this_chat: '이 채팅'
+help:
+    title: '도움말 및 지원'
+    abilities:
+        title: '어시스턴트가 할 수 있는 일'
+        before: '고객의 질문에 '
+        link: '지식 베이스'
+        after: '(문서, FAQ, 파일, 웹 페이지)를 바탕으로 답합니다. 답하기 전에 자료를 검색하고, 사용한 출처를 밝히며, 자료에 없는 질문은 추측하지 않고 없다고 알려 줍니다. 블로그 게시글도 읽을 수 있으며, 답을 쓰는 동안 각 검색을 단계로 보여 줍니다.'
+    examples:
+        title: '이렇게 물어보세요'
+        none: '지식 소스를 추가하면 관련 질문이 여기에 표시됩니다.'
+    tips:
+        title: '팁'
+        keys:
+            enter: 'Enter'
+            shift: 'Shift'
+            send: ' 키로 메시지를 보내고, '
+            new_line: ' 키로 줄을 바꿉니다.'
+        memory: '각 채팅은 자체 대화를 기억합니다. 새 주제는 새 채팅에서 시작하세요.'
+        delete: '사이드바의 채팅에 마우스를 올리면 삭제할 수 있습니다.'

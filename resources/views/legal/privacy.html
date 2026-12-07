@@ -1,0 +1,43 @@
+@extends ('legal.layout')
+
+@block ('title'){{ t('legal.privacy.title') }} - {{ app_name }}@endblock
+@block ('heading'){{ t('legal.privacy.title') }}@endblock
+
+@block ('body')
+    <p class="text-muted-foreground">{{ t('legal.privacy.intro', { app: app_name }) }}</p>
+
+    <section>
+        <h2 class="font-medium">{{ t('legal.privacy.collect.title') }}</h2>
+        <p class="mt-1 text-muted-foreground">{{ t('legal.privacy.collect.body', { app: app_name }) }}</p>
+    </section>
+
+    <section>
+        <h2 class="font-medium">{{ t('legal.privacy.use.title') }}</h2>
+        <p class="mt-1 text-muted-foreground">{{ t('legal.privacy.use.body', { app: app_name }) }}</p>
+    </section>
+
+    <section>
+        <h2 class="font-medium">{{ t('legal.privacy.ai.title') }}</h2>
+        <p class="mt-1 text-muted-foreground">{{ t('legal.privacy.ai.body', { app: app_name }) }}</p>
+    </section>
+
+    <section>
+        <h2 class="font-medium">{{ t('legal.privacy.sharing.title') }}</h2>
+        <p class="mt-1 text-muted-foreground">{{ t('legal.privacy.sharing.body', { app: app_name }) }}</p>
+    </section>
+
+    <section>
+        <h2 class="font-medium">{{ t('legal.privacy.retention.title') }}</h2>
+        <p class="mt-1 text-muted-foreground">{{ t('legal.privacy.retention.body', { app: app_name }) }}</p>
+    </section>
+
+    <section>
+        <h2 class="font-medium">{{ t('legal.privacy.rights.title') }}</h2>
+        <p class="mt-1 text-muted-foreground">{{ t('legal.privacy.rights.body', { app: app_name }) }}</p>
+    </section>
+
+    <section>
+        <h2 class="font-medium">{{ t('legal.privacy.contact.title') }}</h2>
+        <p class="mt-1 text-muted-foreground">{{ t('legal.privacy.contact.body', { app: app_name }) }}</p>
+    </section>
+@endblock

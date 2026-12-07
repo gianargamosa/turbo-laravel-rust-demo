@@ -1,11 +1,15 @@
 pub mod attachments;
 pub mod auth;
+pub mod blog;
 pub mod channels;
 pub mod chats;
 pub mod help;
 pub mod knowledge;
+pub mod locale;
 pub mod onboarding;
 pub mod posts;
+pub mod privacy;
 pub mod settings;
+pub mod terms;
 pub mod webhooks;
 pub mod welcome;

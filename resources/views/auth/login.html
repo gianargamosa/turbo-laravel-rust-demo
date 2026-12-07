@@ -19,7 +19,11 @@
                  :link="{ href: route('password_reset::create'), text: t('auth.login.forgot_password') }" required :quiet="failed" />
 
         <label class="flex items-center gap-2 text-sm font-medium text-foreground">
-            <input type="checkbox" name="remember" value="true" class="size-[1.125rem] rounded-[.3rem] border-input accent-primary shadow-xs">
+            <span class="grid shrink-0 place-items-center">
+                <input type="checkbox" name="remember" value="true"
+                       class="peer col-start-1 row-start-1 size-[1.125rem] appearance-none rounded-[.3rem] border border-border bg-background shadow-xs checked:border-primary checked:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                <svg class="pointer-events-none col-start-1 row-start-1 hidden size-3 text-primary-foreground peer-checked:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
             {{ t('auth.login.remember') }}
         </label>
 

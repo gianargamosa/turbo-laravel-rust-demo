@@ -54,5 +54,50 @@ async fn pages_declare_the_negotiated_language(app: Application) {
         .header("accept-language", "en-US,en;q=0.9")
         .await
         .assert_ok()
+        .assert_see_html(r#"<html lang="en">"#)
+        .assert_dont_see_html("pretendard");
+}
+
+#[laravel::test]
+async fn korean_browsers_get_korean_pages(app: Application) {
+    assert_eq!(negotiate("ko-KR,ko;q=0.9,en;q=0.8"), "ko");
+
+    app.get("/login")
+        .header("accept-language", "ko-KR,ko;q=0.9")
+        .await
+        .assert_ok()
+        .assert_see_html(r#"<html lang="ko">"#)
+        .assert_see("계정에 로그인")
+        .assert_see_html("pretendardvariable-dynamic-subset")
+        .assert_see("개인정보 처리방침");
+}
+
+#[laravel::test]
+async fn the_switcher_keeps_the_picked_language(app: Application) {
+    app.put("/locale")
+        .header("referer", "/")
+        .form([("locale", "ko")])
+        .await
+        .assert_redirect_to("/")
+        .assert_cookie("locale", "ko");
+
+    app.get("/")
+        .header("accept-language", "en-US")
+        .cookie("locale", "ko")
+        .await
+        .assert_see_html(r#"<html lang="ko">"#)
+        .assert_see_html(r#"value="ko" lang="ko" role="menuitemradio" aria-checked="true""#);
+}
+
+#[laravel::test]
+async fn the_switcher_only_takes_languages_the_app_has(app: Application) {
+    app.put("/locale")
+        .form([("locale", "fr")])
+        .await
+        .assert_invalid(&["locale"]);
+
+    app.get("/")
+        .cookie("locale", "fr")
+        .await
         .assert_see_html(r#"<html lang="en">"#);
 }

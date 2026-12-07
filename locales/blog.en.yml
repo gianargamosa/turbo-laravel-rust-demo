@@ -1,0 +1,10 @@
+_version: 1
+blog:
+    nav: 'Threat Detection'
+    label: 'Blog'
+    threat_detection:
+        title: 'AI threat detection for defense networks'
+        summary: 'How AI can help cleared analysts find patient, state-backed intruders, without giving the model or the adversary the final say.'
+        author: 'Rework Technologies'
+        date: 'December 6, 2026'
+        read_time: '8 min read'

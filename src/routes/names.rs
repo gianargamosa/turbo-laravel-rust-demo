@@ -11,7 +11,9 @@ use serde_json::Value as Json;
 use crate::http::handlers::auth::{email_verification, one_time_passwords, password_reset, registrations, sessions};
 use crate::http::handlers::onboarding::name;
 use crate::http::handlers::settings::{password, profile};
-use crate::http::handlers::{attachments, channels, chats, help, knowledge, posts, settings};
+use crate::http::handlers::{
+    attachments, blog, channels, chats, help, knowledge, locale, posts, privacy, settings, terms,
+};
 
 macro_rules! named {
     ($($name:literal => $handler:path),* $(,)?) => {
@@ -36,6 +38,7 @@ macro_rules! named {
 
 named! {
     "attachments::show" => attachments::show,
+    "blog::show" => blog::show,
     "channels::index" => channels::index,
     "channels::create" => channels::create,
     "channels::destroy" => channels::destroy,
@@ -56,6 +59,7 @@ named! {
     "knowledge::update" => knowledge::update,
     "knowledge::destroy" => knowledge::destroy,
     "knowledge::reindexes::store" => knowledge::reindexes::store,
+    "locale::update" => locale::update,
     "name::edit" => name::edit,
     "one_time_passwords::create" => one_time_passwords::create,
     "one_time_passwords::store" => one_time_passwords::store,
@@ -73,6 +77,7 @@ named! {
     "posts::destroy" => posts::destroy,
     "posts::comments::store" => posts::comments::store,
     "posts::comments::destroy" => posts::comments::destroy,
+    "privacy::show" => privacy::show,
     "profile::update" => profile::update,
     "registrations::create" => registrations::create,
     "registrations::store" => registrations::store,
@@ -81,6 +86,7 @@ named! {
     "sessions::store" => sessions::store,
     "sessions::destroy" => sessions::destroy,
     "settings::show" => settings::show,
+    "terms::show" => terms::show,
 }
 
 /// The listed name that `name` ends, or an error when it ends more than one.

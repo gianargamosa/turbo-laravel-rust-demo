@@ -1,0 +1,26 @@
+_version: 1
+settings:
+    title: '설정'
+    profile:
+        title: '프로필'
+        description: '이름과 이메일 주소를 변경하세요'
+        name: '이름'
+        email: '이메일'
+        submit: '저장'
+        updated: '프로필을 변경했습니다.'
+        confirm:
+            title: '비밀번호 확인'
+            description: '이메일 주소를 바꾸려면 비밀번호를 입력하세요.'
+            password: '비밀번호'
+            cancel: '취소'
+            submit: '확인'
+    password:
+        title: '비밀번호 변경'
+        description: '계정을 안전하게 지키려면 길고 무작위적인 비밀번호를 사용하세요'
+        current: '현재 비밀번호'
+        new: '새 비밀번호'
+        confirmation: '비밀번호 확인'
+        submit: '저장'
+        updated: '비밀번호를 변경했습니다.'
+    errors:
+        password_incorrect: '비밀번호가 올바르지 않습니다.'

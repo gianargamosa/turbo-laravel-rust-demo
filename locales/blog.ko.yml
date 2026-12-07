@@ -1,0 +1,10 @@
+_version: 1
+blog:
+    nav: '위협 탐지'
+    label: '블로그'
+    threat_detection:
+        title: '국방 네트워크를 위한 AI 위협 탐지'
+        summary: 'AI에게도, 적에게도 최종 결정권을 주지 않으면서, 인가된 분석가가 끈질긴 국가 배후 침입자를 찾도록 돕는 방법을 소개합니다.'
+        author: 'Rework Technologies'
+        date: '2026년 12월 6일'
+        read_time: '8분 분량'

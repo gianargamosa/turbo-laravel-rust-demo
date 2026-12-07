@@ -7,6 +7,10 @@ layout:
         button: 'Confirm'
     flash:
         dismiss: 'Dismiss'
+    locales:
+        label: 'Language'
+        en: 'English'
+        ko: '한국어'
     menu:
         settings: 'Settings'
         sign_out: 'Sign out'

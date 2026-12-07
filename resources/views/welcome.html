@@ -5,8 +5,13 @@
         <div id="sky" class="absolute inset-0 bg-[url(/images/sky.webp)] bg-cover bg-top bg-no-repeat opacity-20"></div>
         <canvas id="terrain" aria-hidden="true" class="pointer-events-none absolute inset-0 size-full"></canvas>
 
-        <header class="absolute top-6 left-6 md:top-10 md:left-10">
+        <header class="absolute top-6 right-6 left-6 flex items-center justify-between gap-4 md:top-10 md:right-10 md:left-10">
             <img src="/images/synopsis.svg" alt="{{ app_name }}" class="h-7 w-auto">
+            @include ('layouts._site_nav')
         </header>
+
+        <div class="absolute right-6 bottom-6 left-6 md:bottom-10">
+            @include ('legal._footer')
+        </div>
     </div>
 @endblock

@@ -182,6 +182,7 @@ fn globals(view: &laravel::view::Template<'_>) -> Map<String, Json> {
     let mut globals = Map::new();
     globals.insert("app_name".into(), Json::from(config.app.name.clone()));
     globals.insert("app_url".into(), Json::from(config.app.url.clone()));
+    globals.insert("year".into(), Json::from(laravel::now().year()));
     globals.insert(
         "mail_logo".into(),
         serde_json::to_value(&config.mail.logo).unwrap_or_default(),
