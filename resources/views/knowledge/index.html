@@ -10,9 +10,9 @@
 @block ('main')
     <x-turbo.stream-from channel="knowledge" />
 
-    <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-border px-6">
+    <header class="flex h-12 shrink-0 items-center gap-2.5 border-b border-border px-4">
         @include ('layouts._header')
-        {{ icon('library', { class: 'size-[18px] shrink-0' }) }}
+        {{ icon('library', { class: 'size-4 shrink-0' }) }}
         <h1 class="font-medium">{{ t('knowledge.index.title') }}</h1>
         <a href="{{ route('knowledge::create') }}" class="ml-auto flex h-8 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90">
             {{ icon('plus', { class: 'size-4 shrink-0' }) }} {{ t('knowledge.index.add') }}
@@ -20,7 +20,7 @@
     </header>
 
     <div class="overflow-y-auto">
-        <div class="mx-auto max-w-2xl space-y-10 px-8 py-12">
+        <div class="mx-auto max-w-2xl space-y-10 p-6 lg:p-10">
             <section>
                 <h2 class="font-medium">{{ t('knowledge.index.sources') }}</h2>
                 <p class="mt-1 text-muted-foreground">{{ t('knowledge.index.intro') }}</p>

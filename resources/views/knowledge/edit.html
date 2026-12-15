@@ -3,16 +3,16 @@
 @block ('title'){{ t('knowledge.edit.title', { title: source.title }) }} - {{ app_name }}@endblock
 
 @block ('main')
-    <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-border px-6">
+    <header class="flex h-12 shrink-0 items-center gap-2.5 border-b border-border px-4">
         @include ('layouts._header')
         <a href="{{ route('knowledge::show', source) }}" class="grid size-8 place-items-center rounded-lg text-foreground/80 hover:bg-accent" aria-label="{{ t('knowledge.edit.back') }}">
-            {{ icon('arrow-left', { class: 'size-[18px] shrink-0' }) }}
+            {{ icon('arrow-left', { class: 'size-4 shrink-0' }) }}
         </a>
         <h1 class="truncate font-medium">{{ t('knowledge.edit.heading') }}</h1>
     </header>
 
     <div class="overflow-y-auto">
-        <form action="{{ route('knowledge::update', source) }}" method="POST" class="mx-auto max-w-2xl space-y-8 px-8 py-12">
+        <form action="{{ route('knowledge::update', source) }}" method="POST" class="mx-auto max-w-2xl space-y-8 p-6 lg:p-10">
             {{ csrf_field() }}
             {{ method_field('PUT') }}
 

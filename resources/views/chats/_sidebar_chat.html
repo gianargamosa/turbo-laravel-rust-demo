@@ -1,9 +1,9 @@
 @let current = chat && item.id == chat.id
 <div id="sidebar_{{ dom_id('chat', item) }}" class="group relative">
     <a href="{{ route('chats::show', item) }}"
-       class="flex items-center gap-3 rounded-lg py-2 pr-9 pl-2.5 {{ current ? 'bg-sidebar-accent' : 'hover:bg-sidebar-accent' }}"
+       class="my-px flex h-8 items-center gap-3 rounded-lg pr-9 pl-2.5 font-medium {{ current ? 'bg-sidebar-accent' : 'hover:bg-sidebar-accent' }}"
        aria-current="{{ current ? 'page' : null }}">
-        {{ icon(item.channel_id ? 'message-square-share' : 'message-circle', { class: 'size-[18px] ' + (current ? 'text-brand' : 'text-foreground/80') + ' shrink-0' }) }}
+        {{ icon(item.channel_id ? 'message-square-share' : 'message-circle', { class: 'size-4 ' + (current ? 'text-brand' : 'text-foreground/80') + ' shrink-0' }) }}
         <span id="{{ dom_id('chat', item) }}_title" class="truncate">{{ item.title || t('layout.sidebar.untitled_chat') }}</span>
     </a>
     <form action="{{ route('chats::destroy', item) }}" method="POST" data-turbo-confirm="{{ item.title ? t('layout.sidebar.delete_chat.confirm_titled', { title: item.title }) : t('layout.sidebar.delete_chat.confirm') }}"

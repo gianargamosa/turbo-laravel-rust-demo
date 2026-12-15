@@ -4,17 +4,17 @@
 
 @block ('main')
     @let kind = old('kind', 'text')
-    <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-border px-6">
+    <header class="flex h-12 shrink-0 items-center gap-2.5 border-b border-border px-4">
         @include ('layouts._header')
         <a href="{{ route('knowledge::index') }}" class="grid size-8 place-items-center rounded-lg text-foreground/80 hover:bg-accent" aria-label="{{ t('knowledge.back') }}">
-            {{ icon('arrow-left', { class: 'size-[18px] shrink-0' }) }}
+            {{ icon('arrow-left', { class: 'size-4 shrink-0' }) }}
         </a>
         <h1 class="font-medium">{{ t('knowledge.create.title') }}</h1>
     </header>
 
     <div class="overflow-y-auto">
         <form action="{{ route('knowledge::store') }}" method="POST" enctype="multipart/form-data"
-              class="mx-auto max-w-2xl space-y-8 px-8 py-12" data-controller="source-form">
+              class="mx-auto max-w-2xl space-y-8 p-6 lg:p-10" data-controller="source-form">
             {{ csrf_field() }}
 
             <fieldset>

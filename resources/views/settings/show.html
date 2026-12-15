@@ -3,14 +3,14 @@
 @block ('title'){{ t('settings.title') }} - {{ app_name }}@endblock
 
 @block ('main')
-    <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-border px-6">
+    <header class="flex h-12 shrink-0 items-center gap-2.5 border-b border-border px-4">
         @include ('layouts._header')
-        {{ icon('settings', { class: 'size-[18px] shrink-0' }) }}
+        {{ icon('settings', { class: 'size-4 shrink-0' }) }}
         <h1 class="font-medium">{{ t('settings.title') }}</h1>
     </header>
 
     <div class="overflow-y-auto">
-        <div class="mx-auto max-w-2xl space-y-10 px-8 py-12">
+        <div class="mx-auto max-w-2xl space-y-10 p-6 lg:p-10">
             <section>
                 <h2 class="font-medium">{{ t('settings.profile.title') }}</h2>
                 <p class="mt-1 text-muted-foreground">{{ t('settings.profile.description') }}</p>
@@ -32,7 +32,7 @@
                             aria-labelledby="confirm_password_title" aria-describedby="confirm_password_description"
                             class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-xl border border-border bg-background p-0 text-foreground shadow-xl backdrop:bg-black/30">
                         <div class="p-5">
-                            <h2 id="confirm_password_title" class="text-[15px] font-semibold">{{ t('settings.profile.confirm.title') }}</h2>
+                            <h2 id="confirm_password_title" class="text-base font-semibold">{{ t('settings.profile.confirm.title') }}</h2>
                             <p id="confirm_password_description" class="mt-1.5 text-sm text-muted-foreground">{{ t('settings.profile.confirm.description') }}</p>
                             <div class="mt-4">
                                 <x-field name="password" id="profile_password" :label="t('settings.profile.confirm.password')" type="password" autocomplete="current-password" required disabled form="profile" data-profile-form-target="password" />

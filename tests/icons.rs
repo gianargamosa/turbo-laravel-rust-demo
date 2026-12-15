@@ -78,7 +78,7 @@ async fn pages_render_icons(app: Application) -> laravel::Result<()> {
         .acting_as(&user)
         .await
         .assert_ok()
-        .assert_see_html(r#"<svg class="size-[18px] text-foreground/80 shrink-0 lucide lucide-circle-help""#)
+        .assert_see_html(r#"<svg class="size-4 text-foreground/80 shrink-0 lucide lucide-circle-help""#)
         .assert_see_html(r#"lucide lucide-panel-left""#);
 
     Ok(())

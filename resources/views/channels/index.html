@@ -3,9 +3,9 @@
 @block ('title'){{ t('channels.index.title') }} - {{ app_name }}@endblock
 
 @block ('main')
-    <header class="flex h-[60px] shrink-0 items-center gap-2.5 border-b border-border px-6">
+    <header class="flex h-12 shrink-0 items-center gap-2.5 border-b border-border px-4">
         @include ('layouts._header')
-        {{ icon('layout-grid-plus', { class: 'size-[18px] shrink-0' }) }}
+        {{ icon('layout-grid-plus', { class: 'size-4 shrink-0' }) }}
         <h1 class="font-medium">{{ t('channels.index.title') }}</h1>
         @if (configured)
             <a href="{{ route('channels::create') }}" data-turbo="false" class="ml-auto flex h-8 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90">
@@ -15,7 +15,7 @@
     </header>
 
     <div class="overflow-y-auto">
-        <div class="mx-auto max-w-2xl space-y-10 px-8 py-12">
+        <div class="mx-auto max-w-2xl space-y-10 p-6 lg:p-10">
             <section>
                 <h2 class="font-medium">{{ t('channels.index.accounts') }}</h2>
                 <p class="mt-1 text-muted-foreground">{{ t('channels.index.intro') }}</p>
