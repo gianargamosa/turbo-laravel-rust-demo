@@ -36,7 +36,7 @@ The commands below use the `laravel` CLI. Without it, run `cargo run -- <command
     ```shell
     laravel key:generate
     laravel migrate
-    laravel db:seed   # five sample posts
+    laravel db:seed   # a test user and five sample posts with comments
     ```
 
 2. **Turn on live updates.** Point broadcasting at Reverb and give it credentials in `.env`. Any values work locally:
